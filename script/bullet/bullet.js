@@ -82,6 +82,15 @@ export default class Bullet {
             this.invincible = 30;
         }
 
+        const dx = this.x - target.x;
+        const dy = this.y - target.y;
+        const distance = Math.hypot(dx, dy);
+
+        if (distance > 0) {
+            this.vx += (dx / distance) * target.recoil;
+            this.vy += (dy / distance) * target.recoil;
+        }
+
         this.config.armor -= target.penetration;
 
         return this.config.armor <= 0;

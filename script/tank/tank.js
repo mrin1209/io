@@ -386,7 +386,13 @@ export default class Tank {
     }
 
     getRequiredExp() {
-        return 100 + this.level * 25;
+        const level = this.level + 1;
+
+        return Math.round(
+            (40 / 9) *
+            Math.pow(1.06, level - 1) *
+            Math.min(31, level)
+        );
     }
 
     kill(target) {
