@@ -5,8 +5,8 @@ const Config = {
     },
 
     view: {
-        width: 1000,
-        height: 600,
+        width: 1400,
+        height: 780,
         chunk: 200,
         grid: 20,
     },
@@ -44,8 +44,8 @@ const Config = {
 console.log(Config.seed);
 
 if (Config.debug) {
-    Config.map.width = 1000;
-    Config.map.height = 1000;
+    Config.map.width = 10000;
+    Config.map.height = 10000;
     Config.max.tank = 0;
     Config.max.object = 0;
     Config.area.width = 0;

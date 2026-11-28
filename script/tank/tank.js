@@ -23,13 +23,13 @@ export default class Tank {
         this.baseRadius = 15;
 
         this.tank = {
-            speed  : 2,   // 移動速度
+            speed  : 4,   // 移動速度
             maxSpeed: 2,   // 最大速度
             armor  : 100, // 機体体力
             power  : 25,  // 機体攻撃力
             penetration : 25, // 弾丸攻撃力
-            acceleration: 1 / 60, // 機体加速率
-            deceleration: 1 / 60, // 機体減速率
+            acceleration: 1 / 30, // 機体加速率
+            deceleration: 1 / 30, // 機体減速率
             zoom   : 1, // ズーム率
             radius : this.baseRadius,  // 機体半径
             regeneration: 600, // 再生時間
@@ -46,27 +46,27 @@ export default class Tank {
                 y: 0,
                 angle: 0,
                 shot: 0,
-                reload : 60, // 連射速度
+                reload : 36, // 連射速度
                 aim    : 10, // 拡散角度
                 length : 15,  // 砲身長さ
                 radius   : 10, // 砲身太さ
                 count  : 1, // 同時発射数
-                recoil : 0.5, // 発射反動
+                recoil : 0.2, // 発射反動
             }
         ]
 
         this.bullet = [
             {
                 id: 1,
-                speed  : 2, // 弾丸速度
-                armor  : 10, // 弾丸耐久力
-                power  : 10, // 攻撃力
-                penetration : 10, // 弾丸攻撃力
-                duration: 120, // 初速持続時間
-                deceleration: 0.025, // 減速率
+                speed  : 4, // 弾丸速度
+                armor  : 20, // 弾丸耐久力
+                power  : 20, // 攻撃力
+                penetration : 20, // 弾丸攻撃力
+                duration: 150, // 初速持続時間
+                deceleration: 2 / 30, // 減速率
                 range  : 180, // 消滅時間
                 radius   : 10, // 弾丸半径
-                recoil : 0.5, // 着弾反動
+                recoil : 0.1, // 着弾反動
             }
         ]
 
@@ -532,7 +532,7 @@ export default class Tank {
         p.rectMode(p.CORNER);
 
         p.stroke(Color.gun.border);
-        p.strokeWeight(2);
+        p.strokeWeight(3);
         p.fill(Color.gun.fill);
 
         for (const gun of this.gun) {
@@ -589,7 +589,7 @@ export default class Tank {
         }
 
         p.stroke(this.color.border);
-        p.strokeWeight(2);
+        p.strokeWeight(3);
         p.fill(this.color.fill);
 
         p.circle(

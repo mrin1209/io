@@ -255,7 +255,7 @@ export default class WallManager {
         p.push();
         p.rectMode(p.CORNER);
         p.stroke(Color.wall.border);
-        p.strokeWeight(2);
+        p.strokeWeight(3);
         p.fill(...Color.wall.fill);
 
         for (const wall of this.walls) {

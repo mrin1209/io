@@ -14,8 +14,8 @@ export default class Bullet {
         this.p = p;
         this.x = x;
         this.y = y;
-        this.vx = vx;
-        this.vy = vy;
+        this.vx = vx / 2;
+        this.vy = vy / 2;
         this.angle = angle;
         this.color = color;
         this.owner = owner;
@@ -61,7 +61,7 @@ export default class Bullet {
         p.push();
 
         p.stroke(this.color.border);
-        p.strokeWeight(2);
+        p.strokeWeight(3);
         p.fill(this.color.fill);
 
         p.circle(
