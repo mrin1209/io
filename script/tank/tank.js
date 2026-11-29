@@ -325,7 +325,6 @@ export default class Tank {
     }
 
     hit(target) {
-        console.log(target);
         if (target.class === 'tank') {
             if (this.invincible > 0) return false;
             this.invincible = 30;

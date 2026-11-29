@@ -39,7 +39,7 @@ const Config = {
     seed: Math.floor(Math.random() * 900000) + 100000,
     random: null,
 
-    debug: true,
+    debug: false,
 };
 
 console.log(Config.seed);
