@@ -67,6 +67,7 @@ export default class Tank {
                 range  : 180, // 消滅時間
                 radius   : 10, // 弾丸半径
                 recoil : 0.1, // 着弾反動
+                type: 'normal',
             }
         ]
 

@@ -16,7 +16,7 @@ export default class Trap extends Tank {
                 aim    : 20, // 拡散角度
                 length : 20,  // 砲身サイズ
                 recoil : 0, // 発射反動
-                type: 'trap'
+                type: 'trap',
             },
         ]
 
@@ -27,10 +27,11 @@ export default class Trap extends Tank {
                 armor  : 100, // 弾丸耐久力
                 power  : 30, // 攻撃力
                 penetration : 100, // 弾丸攻撃力
-                duration: 30, // 初速持続時間
+                duration: 15, // 初速持続時間
                 deceleration: 2 / 30, // 減速率
                 range  : 600, // 消滅時間
                 recoil : 1, // 着弾反動
+                type: 'trap',
             }
         ]
 

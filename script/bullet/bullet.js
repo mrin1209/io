@@ -1,3 +1,6 @@
+import Normal from "./type/normal.js";
+import Trap from "./type/trap.js";
+
 export default class Bullet {
     constructor(
         p,
@@ -12,18 +15,37 @@ export default class Bullet {
         config
     ) {
         this.p = p;
-        this.x = x;
-        this.y = y;
-        this.vx = vx;
-        this.vy = vy;
-        this.angle = angle;
-        this.color = color;
         this.owner = owner;
         this.name = name;
-        this.config = { ...config };
         this.id = crypto.randomUUID();
 
-        this.count = 0;
+        this.armor = config.armor;
+        this.power = config.power;
+        this.penetration = config.penetration;
+        this.recoil = config.recoil;
+
+        this.types = {
+            normal: Normal,
+            trap: Trap,
+        };
+
+        const BulletClass = this.types[config.type];
+
+        this.bullet = new BulletClass(
+            p,
+            x,
+            y,
+            vx,
+            vy,
+            angle,
+            color,
+            config.speed,
+            config.range,
+            config.duration,
+            config.deceleration,
+            config.radius,
+        )
+
         this.invincible = 0;
         this.active = true;
         this.collisions = new Set();
@@ -34,43 +56,15 @@ export default class Bullet {
             this.invincible--;
         }
 
-        this.move();
-    }
-
-    move() {
         if (!this.active) return;
 
-        this.x += Math.cos(this.angle) * this.config.speed + this.vx;
-        this.y += Math.sin(this.angle) * this.config.speed + this.vy;
-
-        this.count++;
-
-        if (this.count >= this.config.range) {
+        if (!this.bullet.move()) {
             this.active = false;
-            return;
-        }
-
-        if (this.count > this.config.duration) {
-            this.config.speed = Math.max(0, this.config.speed - this.config.deceleration);
         }
     }
 
     draw() {
-        const p = this.p;
-
-        p.push();
-
-        p.stroke(this.color.border);
-        p.strokeWeight(3);
-        p.fill(this.color.fill);
-
-        p.circle(
-            this.x,
-            this.y,
-            this.config.radius * 2,
-        );
-
-        p.pop();
+        this.bullet.draw();
     }
 
     hit(target) {
@@ -82,18 +76,18 @@ export default class Bullet {
             this.invincible = 30;
         }
 
-        const dx = this.x - target.x;
-        const dy = this.y - target.y;
+        const dx = this.bullet.x - target.x;
+        const dy = this.bullet.y - target.y;
         const distance = Math.hypot(dx, dy);
 
         if (distance > 0) {
-            this.vx += (dx / distance) * target.recoil;
-            this.vy += (dy / distance) * target.recoil;
+            this.bullet.vx += (dx / distance) * target.recoil;
+            this.bullet.vy += (dy / distance) * target.recoil;
         }
 
-        this.config.armor -= target.penetration;
+        this.armor -= target.penetration;
 
-        return this.config.armor <= 0;
+        return this.armor <= 0;
     }
 
     kill(target) {
@@ -108,20 +102,20 @@ export default class Bullet {
         return {
             id: this.id,
             class: 'bullet',
-            x: this.x,
-            y: this.y,
-            vx: this.vx,
-            vy: this.vy,
-            angle: this.angle,
-            speed: this.config.speed,
-            radius: this.config.radius,
+            x: this.bullet.x,
+            y: this.bullet.y,
+            vx: this.bullet.vx,
+            vy: this.bullet.vy,
+            angle: this.bullet.angle,
+            speed: this.bullet.speed,
+            radius: this.bullet.radius,
             owner: this.owner,
             name: this.name,
             active: this.active,
-            power: this.config.power,
-            armor: this.config.armor,
-            penetration: this.config.penetration,
-            recoil: this.config.recoil,
+            power: this.power,
+            armor: this.armor,
+            penetration: this.penetration,
+            recoil: this.recoil,
         }
     }
 }
