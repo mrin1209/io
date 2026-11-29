@@ -51,7 +51,7 @@ export default class Tank {
                 length : 15,  // 砲身長さ
                 radius   : 10, // 砲身太さ
                 count  : 1, // 同時発射数
-                recoil : 0.2, // 発射反動
+                recoil : 0.1, // 発射反動
             }
         ]
 
@@ -486,7 +486,6 @@ export default class Tank {
 
             if (property === "power") {
                 this.tank.penetration = Math.round((this.tank.penetration + item.rate * item.direction * count) * 100) / 100;
-                this.tank.radius = Math.round((this.tank.radius + 0.75 * count) * 100) / 100;
             }
 
             if (property === "speed") {
@@ -504,13 +503,10 @@ export default class Tank {
 
                 if (property === "power") {
                     this.bullet[i].penetration = this.baseStats.bullet[i].penetration * (1 + item.rate * item.direction * item.count);
-                    this.bullet[i].radius = Math.round((this.bullet[i].radius + 0.25 * count) * 100) / 100;
                 }
 
                 if (property === "speed") {
-                    for (let i = 0; i < this.gun.length; i++) {
-                        this.gun[i].length = Math.round((this.gun[i].length + 0.25 * count) * 100) / 100;
-                    }
+
                 }
             }
         }

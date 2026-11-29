@@ -34,6 +34,14 @@ import Third from "../tank/tier4/Double/Third.js";
 import Burst from "../tank/tier4/Double/Burst.js";
 import CrossFire from "../tank/tier4/Diffusion/CrossFire.js";
 import Trinity from "../tank/tier4/Diffusion/Trinity.js";
+import Focus from "../tank/tier4/Hitting/Focus.js";
+import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
+import Oneshot from "../tank/tier5/Deadeye/Oneshot.js";
+import Laser from "../tank/tier5/Third/Laser.js";
+import Speedstar from "../tank/tier4/HighSpeed/Speedstar.js"
+import Lightning from "../tank/tier5/Speedstar/Lightning.js"
+import Broken from "../tank/tier4/Gunner/Broken.js"
+import Tritrap from "../tank/tier4/Trap/Tritrap.js"
 
 const Tanks = {
     tier1: {
@@ -83,7 +91,9 @@ const Tanks = {
         Machinegun: {
             Gatling: Gatling
         },
-        Hitting: {},
+        Hitting: {
+            Focus: Focus
+        },
         Quad: {
             Octopus: Octopus,
         },
@@ -92,7 +102,9 @@ const Tanks = {
         Rocket: {
             Booster: Booster,
         },
-        Gunner: {},
+        Gunner: {
+            Broken: Broken,
+        },
         Shotgun: {
             ShotRifle: ShotRifle,
             DoubleBarrel: DoubleBarrel,
@@ -108,7 +120,7 @@ const Tanks = {
             Trinity: Trinity,
         },
         Assassin: {
-            // Deadeye: Deadeye,
+            Deadeye: Deadeye,
         },
         Double: {
             Third: Third,
@@ -116,11 +128,12 @@ const Tanks = {
             Burst: Burst,
         },
         HighSpeed: {
-            // speedStar: SpeedStar,
+            Speedstar: Speedstar,
         },
         Trap: {
-            // triTrap: TriTrap,
-            // megaTrap: MegaTrap,
+            Tritrap: Tritrap,
+            // MegaTrap: MegaTrap,
+            // MicroTrap: MicroTrap,
             // hybrid: Hybrid,
         },
     },
@@ -129,11 +142,20 @@ const Tanks = {
         // Balkan
         Octopus: {
             Crown: Crown,
-        }
+        },
         // Barrage
         // Oneshot
         // Laser
         // Destroy
+        Deadeye: {
+            Oneshot: Oneshot,
+        },
+        Third: {
+            Laser: Laser,
+        },
+        Speedstar: {
+            Lightning: Lightning,
+        }
     }
 };
 

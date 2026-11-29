@@ -5,26 +5,11 @@ export default class Wide extends Tank {
     constructor(param) {
         super(param);
 
-        this.tank = {
-            ...this.tank,
-            zoom   : 1, // ズーム率
-            recoil : 1, // 接触反動
-        }
-
         this.gun = [
             {
                 ...this.gun[0],
-                id: 1,
-                x: 0,
-                y: 0,
-                angle: 0,
-                shot: 0,
-                reload : 30, // 連射速度
-                aim    : 30, // 拡散角度
-                length : 15,  // 砲身長さ
-                radius   : 10, // 砲身太さ
-                count  : 1, // 同時発射数
-                recoil : 0.75, // 発射反動
+                aim    : 25, // 拡散角度
+                recoil : 0.2, // 発射反動
                 type: 'wide',
             },
         ]
@@ -32,16 +17,8 @@ export default class Wide extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                id: 1,
-                speed  : 2, // 弾丸速度
-                armor  : 10, // 弾丸耐久力
-                power  : 10, // 攻撃力
-                penetration : 10, // 弾丸攻撃力
-                duration: 120, // 初速持続時間
-                deceleration: 0.025, // 減速率
-                range  : 180, // 消滅時間
-                radius   : 10, // 弾丸半径
-                recoil : 0.5, // 着弾反動
+                power  : 25, // 攻撃力
+                recoil : 0.2, // 着弾反動
             }
         ]
 

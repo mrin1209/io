@@ -1,0 +1,35 @@
+import Tank from "../../tank.js";
+import Color from "../../../config/color.js";
+
+export default class Speedstar extends Tank {
+    constructor(param) {
+        super(param);
+
+        this.tank = {
+            ...this.tank,
+            zoom   : 0.8, // ズーム率
+        }
+
+        this.gun = [
+            {
+                ...this.gun[0],
+                aim    : 5, // 拡散角度
+                length : 25,  // 砲身長さ
+                recoil : 0.3, // 発射反動
+                type: 'normal'
+            },
+        ]
+
+        this.bullet = [
+            {
+                ...this.bullet[0],
+                speed  : 8, // 弾丸速度
+                duration: 75, // 初速持続時間
+                recoil : 0.3, // 着弾反動
+            }
+        ]
+        this.previewColor = Color.yellow;
+
+        super.setup(param);
+    }
+}

@@ -5,45 +5,31 @@ export default class Machinegun extends Tank {
     constructor(param) {
         super(param);
 
-        this.tank = {
-            ...this.tank,
-            zoom   : 1, // ズーム率
-            recoil : 1, // 接触反動
-        }
-
         this.gun = [
-            [5, 0, 15],
-            [-5, 0, 15],
-            [15, 15, 10],
-            [-15, 15, 10],
+            [16, 8, 10],
+            [-16, 8, 10],
+            [6, 0, 15],
+            [-6, 0, 15],
         ].map(([y, shot, length]) => ({
             ...this.gun[0],
-            id: 1,
-            x: 0,
             y: y,
-            angle: 0,
             shot: shot,
-            reload : 30, // 連射速度
-            aim    : 10, // 拡散角度
+            reload : 16, // 連射速度
+            aim    : 20, // 拡散角度
             length : length,  // 砲身サイズ
-            count  : 1, // 同時発射数
-            recoil: 0.1, // 発射反動
+            radius   : 4, // 砲身太さ
+            recoil: 0.1 / 4 / 2, // 発射反動
             type: "normal",
         }));
 
         this.bullet = [
             {
                 ...this.bullet[0],
-                id: 1,
-                speed  : 5, // 弾丸速度
-                armor  : 2, // 弾丸耐久力
-                power  : 5, // 攻撃力
-                penetration : 5, // 弾丸攻撃力
-                duration: 30, // 初速持続時間
-                deceleration: 0.01, // 減速率
-                range  : 135, // 消滅時間
+                armor  : 20 / 4 / 2, // 弾丸耐久力
+                power  : 20 / 4 / 2, // 攻撃力
+                penetration : 20 / 4 / 2, // 弾丸攻撃力
                 radius   : 4, // 弾丸半径
-                recoil : 0.1, // 着弾反動
+                recoil : 0.1 / 4 / 2, // 着弾反動
             }
         ]
 

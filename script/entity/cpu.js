@@ -231,7 +231,7 @@ export default class Cpu {
 
         this.rotate(angle, 10);
 
-        return this.tank.shot();
+        return this.tank.shot(target.x, target.y);
     }
 
     rotate(angle, speed) {

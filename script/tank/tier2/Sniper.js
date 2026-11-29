@@ -8,23 +8,15 @@ export default class Sniper extends Tank {
         this.tank = {
             ...this.tank,
             zoom   : 0.9, // ズーム率
-            recoil : 1, // 接触反動
         }
 
         this.gun = [
             {
                 ...this.gun[0],
-                id: 1,
-                x: 0,
-                y: 0,
-                angle: 0,
-                shot: 0,
-                reload : 90, // 連射速度
-                aim    : 8, // 拡散角度
+                reload : 54, // 連射速度
+                aim    : 7.5, // 拡散角度
                 length : 20,  // 砲身長さ
-                radius   : 10, // 砲身太さ
-                count  : 1, // 同時発射数
-                recoil : 0.75, // 発射反動
+                recoil : 0.2, // 発射反動
                 type: 'normal',
             },
         ]
@@ -32,16 +24,12 @@ export default class Sniper extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                id: 1,
-                speed  : 2, // 弾丸速度
-                armor  : 10, // 弾丸耐久力
-                power  : 10, // 攻撃力
-                penetration : 10, // 弾丸攻撃力
-                duration: 120, // 初速持続時間
-                deceleration: 0.025, // 減速率
-                range  : 180, // 消滅時間
-                radius   : 10, // 弾丸半径
-                recoil : 0.5, // 着弾反動
+                speed  : 6, // 弾丸速度
+                armor  : 15, // 弾丸耐久力
+                power  : 25, // 攻撃力
+                penetration : 15, // 弾丸攻撃力
+                duration: 100, // 初速持続時間
+                recoil : 0.2, // 着弾反動
             }
         ]
 
