@@ -316,7 +316,6 @@ export default class Tank {
             this.vx,
             this.vy,
             angle,
-            this.color,
             this,
             this.name,
             {
@@ -326,6 +325,7 @@ export default class Tank {
     }
 
     hit(target) {
+        console.log(target);
         if (target.class === 'tank') {
             if (this.invincible > 0) return false;
             this.invincible = 30;
@@ -419,6 +419,10 @@ export default class Tank {
 
     death(target) {
         this.active = false;
+
+        if (this.type === 'player') {
+            this.color = Color.red;
+        }
 
         if (!target.active) {
             return true;

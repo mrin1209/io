@@ -23,7 +23,7 @@ export default class Input {
     }
 
     keyPressed(key) {
-
+        if (key === 'Escape') this.game.death();
     }
 
     keyReleased(key) {

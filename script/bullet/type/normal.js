@@ -6,7 +6,6 @@ export default class Normal {
         vx,
         vy,
         angle,
-        color,
         speed,
         range,
         duration,
@@ -19,7 +18,6 @@ export default class Normal {
         this.vx = vx;
         this.vy = vy;
         this.angle = angle;
-        this.color = color;
         this.speed = speed;
         this.range = range;
         this.duration = duration;
@@ -57,18 +55,10 @@ export default class Normal {
     draw() {
         const p = this.p;
 
-        p.push();
-
-        p.stroke(this.color.border);
-        p.strokeWeight(3);
-        p.fill(this.color.fill);
-
         p.circle(
             this.x,
             this.y,
             this.radius * 2,
         );
-
-        p.pop();
     }
 }

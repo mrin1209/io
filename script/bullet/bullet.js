@@ -9,7 +9,6 @@ export default class Bullet {
         vx,
         vy,
         angle,
-        color,
         owner,
         name,
         config
@@ -39,7 +38,6 @@ export default class Bullet {
             vx,
             vy,
             angle,
-            color,
             config.speed,
             config.range,
             config.duration,
@@ -65,7 +63,17 @@ export default class Bullet {
     }
 
     draw() {
+        const p = this.p;
+        
+        p.push();
+
+        p.stroke(this.owner.color.border);
+        p.strokeWeight(3);
+        p.fill(this.owner.color.fill);
+
         this.bullet.draw();
+
+        p.pop();
     }
 
     hit(target) {

@@ -1,6 +1,6 @@
 import Config from "../config/config.js";
 import Camera from "./camera.js";
-import Field from "./field.js";
+import Field from "../draw/field.js";
 import BulletManager from "../manager/bulletManager.js";
 import TankManager from "../manager/tankManager.js";
 import ObjectManager from "../manager/objectManager.js";
@@ -221,6 +221,10 @@ export default class Game {
         }
     }
 
+    death() {
+        this.tankManager.player.death(this.get());
+    }
+
     resize() {
         if (this.tankManager.player) {
             this.upgradeSystem.set(this.tankManager.player);
@@ -240,6 +244,13 @@ export default class Game {
         } else {
             this.tankManager.player.tank.tank.zoom -= zoomSpeed;
             this.tankManager.player.tank.baseZoom -= zoomSpeed;
+        }
+    }
+
+    get() {
+        return {
+            class: 'game',
+            active: true,
         }
     }
 }

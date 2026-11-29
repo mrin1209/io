@@ -8,7 +8,6 @@ export default class Trap {
         vx,
         vy,
         angle,
-        color,
         speed,
         range,
         duration,
@@ -20,11 +19,12 @@ export default class Trap {
         this.p = p;
         this.x = x;
         this.y = y;
+        this.vx = 0;
+        this.vy = 0;
         this.rx = 0;
         this.ry = 0;
-        this.moveAngle = angle;
+        this.angle = angle;
         this.drawAngle = this.random.get() * Math.PI * 2;
-        this.color = color;
         this.speed = speed;
         this.range = range;
         this.duration = duration;
@@ -35,8 +35,8 @@ export default class Trap {
     }
 
     move() {
-        this.x += Math.cos(this.moveAngle) * this.speed;
-        this.y += Math.sin(this.moveAngle) * this.speed;
+        this.x += Math.cos(this.angle) * this.speed;
+        this.y += Math.sin(this.angle) * this.speed;
         this.x += this.rx;
         this.y += this.ry;
 
@@ -82,21 +82,13 @@ export default class Trap {
         const p = this.p;
         const r = this.radius;
 
-        p.push();
-
         p.translate(this.x, this.y);
         p.rotate(this.drawAngle);
-
-        p.stroke(this.color.border);
-        p.strokeWeight(3);
-        p.fill(this.color.fill);
 
         p.triangle(
             r, 0,
             -r / 2, -r * Math.sqrt(3) / 2,
             -r / 2, r * Math.sqrt(3) / 2,
         );
-
-        p.pop();
     }
 }
