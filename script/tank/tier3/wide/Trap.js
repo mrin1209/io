@@ -29,8 +29,8 @@ export default class Trap extends Tank {
                 penetration : 100, // 弾丸攻撃力
                 duration: 15, // 初速持続時間
                 deceleration: 2 / 30, // 減速率
-                range  : 600, // 消滅時間
-                recoil : 1, // 着弾反動
+                range  : 1800, // 消滅時間
+                recoil : 0.02, // 着弾反動
                 type: 'trap',
             }
         ]

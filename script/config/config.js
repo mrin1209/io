@@ -37,15 +37,16 @@ const Config = {
     },
 
     seed: Math.floor(Math.random() * 900000) + 100000,
+    random: null,
 
-    debug: false,
+    debug: true,
 };
 
 console.log(Config.seed);
 
 if (Config.debug) {
-    Config.map.width = 10000;
-    Config.map.height = 10000;
+    Config.map.width = 2000;
+    Config.map.height = 2000;
     Config.max.tank = 0;
     Config.max.object = 0;
     Config.area.width = 0;

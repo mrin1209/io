@@ -1,8 +1,10 @@
-import Config from "../config/config.js"
+import Config from "../config/config.js";
 
 export default class Random {
     constructor(seed = Config.seed) {
-        this.seed = this.toSeed(seed);
+        if (Config.random == null) {
+            Config.random = this.toSeed(seed);
+        }
     }
 
     toSeed(seed) {
@@ -21,9 +23,9 @@ export default class Random {
     }
 
     get(min = 0, max = 1) {
-        this.seed = (this.seed * 16807) % 2147483647;
+        Config.random = (Config.random * 16807) % 2147483647;
 
-        const value = (this.seed - 1) / 2147483646;
+        const value = (Config.random - 1) / 2147483646;
 
         return min + value * (max - min);
     }

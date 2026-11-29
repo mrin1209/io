@@ -34,7 +34,7 @@ export default class Tritrap extends Tank {
                 duration: 15, // 初速持続時間
                 deceleration: 2 / 30, // 減速率
                 range  : 600, // 消滅時間
-                recoil : 1, // 着弾反動
+                recoil : 0.02, // 着弾反動
                 type: 'trap',
             }
         ]

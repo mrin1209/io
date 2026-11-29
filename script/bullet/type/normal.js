@@ -46,6 +46,14 @@ export default class Normal {
         return true;
     }
 
+    hit(owner, target) {
+        if (target.class === 'bullet') {
+            return owner.id === target.owner.get().id;
+        }
+
+        return false;
+    }
+
     draw() {
         const p = this.p;
 

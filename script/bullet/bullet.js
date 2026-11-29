@@ -24,6 +24,7 @@ export default class Bullet {
         this.penetration = config.penetration;
         this.recoil = config.recoil;
 
+        this.type = config.type;
         this.types = {
             normal: Normal,
             trap: Trap,
@@ -68,6 +69,8 @@ export default class Bullet {
     }
 
     hit(target) {
+        if (this.bullet.hit(this.owner.get(), target)) return;
+
         if (target.class !== "wall") {
             if (this.collisions.has(target.id)) return false;
             this.collisions.add(target.id);
@@ -116,6 +119,7 @@ export default class Bullet {
             armor: this.armor,
             penetration: this.penetration,
             recoil: this.recoil,
+            type: this.type,
         }
     }
 }

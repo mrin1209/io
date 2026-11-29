@@ -48,8 +48,6 @@ export default class BulletManager {
                 const dataB = bulletB.get();
                 if (!dataB.active) continue;
 
-                if (bulletA.owner.get().id === bulletB.owner.get().id) continue;
-
                 if (this.collision.circleCircle(dataA,dataB)){
                     if (bulletA.hit(dataB)) {
                         bulletB.kill(dataA);
