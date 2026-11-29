@@ -148,34 +148,46 @@ export default class ObjectManager {
     }
     
 
-    spawn() {
-        const position = this.spawnPosition();
-        if (!position) return;
+    spawn(target) {
+        let position;
+        let exp;
 
-        let candidates;
-        let weights;
+        if (target) {
+            position = {
+                x: target.x,
+                y: target.y,
+            };
 
-        if (position.level === 1) {
-            candidates = [0, 50, 150, 350];
-            weights = [53, 40, 10, 2];
-        } else if (position.level === 2) {
-            candidates = [0, 50, 150, 350];
-            weights = [10, 50, 30, 10];
+            exp = target.totalExp;
         } else {
-            candidates = [350, 750, 1550];
-            weights = [90, 9, 1];
-        }
+            position = this.spawnPosition();
+            if (!position) return;
 
-        let random = this.random.get() * weights.reduce((a, b) => a + b);
+            let candidates;
+            let weights;
 
-        let exp = candidates[candidates.length - 1];
+            if (position.level === 1) {
+                candidates = [0, 50, 150, 350];
+                weights = [53, 40, 10, 2];
+            } else if (position.level === 2) {
+                candidates = [0, 50, 150, 350];
+                weights = [10, 50, 30, 10];
+            } else {
+                candidates = [350, 750, 1550];
+                weights = [90, 9, 1];
+            }
 
-        for (let i = 0; i < weights.length; i++) {
-            random -= weights[i];
+            let random = this.random.get() * weights.reduce((a, b) => a + b);
 
-            if (random < 0) {
-                exp = candidates[i];
-                break;
+            exp = candidates[candidates.length - 1];
+
+            for (let i = 0; i < weights.length; i++) {
+                random -= weights[i];
+
+                if (random < 0) {
+                    exp = candidates[i];
+                    break;
+                }
             }
         }
 

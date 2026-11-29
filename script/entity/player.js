@@ -45,7 +45,7 @@ export default class Player {
     }
 
     death(target) {
-        this.tank.death(target);
+        return this.tank.death(target);
     }
 
     upgrade(TankClass) {

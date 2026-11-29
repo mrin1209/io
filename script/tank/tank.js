@@ -419,6 +419,10 @@ export default class Tank {
 
     death(target) {
         this.active = false;
+
+        if (!target.active) {
+            return true;
+        }
     }
 
     levelUp(token = true) {

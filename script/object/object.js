@@ -155,7 +155,11 @@ export default class Object {
             this.rx = Math.max(-this.object.maxSpeed, Math.min(this.object.maxSpeed, this.rx + Math.cos(target.angle) * target.recoil));
             this.ry = Math.max(-this.object.maxSpeed, Math.min(this.object.maxSpeed, this.ry + Math.sin(target.angle) * target.recoil));
 
-            this.object.health -= target.power;
+            if (target.owner.active) {
+                this.object.health -= target.power;
+            } else {
+                this.object.health = Math.max(1, this.object.health - target.power);
+            }
         }
 
         if (target.class === 'tank') {
@@ -171,7 +175,11 @@ export default class Object {
                 this.ry += (dy / distance) * target.recoil;
             }
 
-            this.object.health -= target.power;
+            if (target.active) {
+                this.object.health -= target.power;
+            } else {
+                this.object.health = Math.max(1, this.object.health - target.power);
+            }
         }
 
         if (target.class === 'object') {
@@ -187,7 +195,11 @@ export default class Object {
                 this.ry += (dy / distance) * target.recoil;
             }
 
-            this.object.health -= this.object.power;
+            if (target.active) {
+                this.object.health -= target.power;
+            } else {
+                this.object.health = Math.max(1, this.object.health - target.power);
+            }
         }
 
         this.object.regeneration = 300;

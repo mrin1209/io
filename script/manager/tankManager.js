@@ -83,7 +83,9 @@ export default class TankManager {
                 if (this.collision.circleCircle(dataA, dataB)) {
                     if (tankA.hit(dataB)) {
                         tankB.kill(dataA);
-                        tankA.death(dataB);
+                        if (tankA.death(dataB)) {
+                            this.objectManager.spawn(dataA);
+                        }
 
                         this.logSystem.tackle(dataB, dataA);
                         this.scoreSystem.set();
@@ -103,7 +105,9 @@ export default class TankManager {
 
                     if (tankB.hit(dataA)) {
                         tankA.kill(dataB);
-                        tankB.death(dataA);
+                        if (tankB.death(dataA)) {
+                            this.objectManager.spawn(dataB);
+                        }
 
                         this.logSystem.tackle(dataA, dataB);
                         this.scoreSystem.set();
@@ -143,7 +147,9 @@ export default class TankManager {
 
                     if (tank.hit(bulletData)) {
                         bullet.owner.kill(tankData);
-                        tank.death(ownerData);
+                        if (tank.death(ownerData)) {
+                            this.objectManager.spawn(tankData);
+                        }
 
                         this.logSystem.kill(ownerData, tankData);
                         this.scoreSystem.set();
@@ -188,7 +194,9 @@ export default class TankManager {
 
                     if (tank.hit(objectData)) {
                         object.kill(tankData);
-                        tank.death(objectData);
+                        if (tank.death(objectData)) {
+                            this.objectManager.spawn(tankData);
+                        }
 
                         this.logSystem.destruction(tankData);
                         this.scoreSystem.set();
