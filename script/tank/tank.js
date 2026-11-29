@@ -532,8 +532,6 @@ export default class Tank {
         p.fill(Color.gun.fill);
 
         for (const gun of this.gun) {
-            const bullet = this.bullet.find(item => item.id === gun.id);
-
             p.push();
             p.translate(gun.x, gun.y);
             p.rotate(gun.angle * Math.PI / 180);

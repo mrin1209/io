@@ -14,8 +14,8 @@ export default class Bullet {
         this.p = p;
         this.x = x;
         this.y = y;
-        this.vx = vx / 2;
-        this.vy = vy / 2;
+        this.vx = vx;
+        this.vy = vy;
         this.angle = angle;
         this.color = color;
         this.owner = owner;
