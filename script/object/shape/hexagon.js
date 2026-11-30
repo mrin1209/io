@@ -8,7 +8,7 @@ export default class Hexagon {
         this.radius = 30;
         this.size = this.radius * 2;
 
-        this.armor = 100;
+        this.armor = 400;
         this.power = 30;
         this.penetration = 75;
         this.recoil = 1;

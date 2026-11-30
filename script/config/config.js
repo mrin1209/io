@@ -28,7 +28,7 @@ const Config = {
 
     max: {
         tank: 20,
-        object: 200,
+        object: 500,
     },
 
     wall: {

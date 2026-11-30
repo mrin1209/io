@@ -8,7 +8,7 @@ export default class Heptagon {
         this.radius = 35;
         this.size = this.radius * 2;
 
-        this.armor = 200;
+        this.armor = 800;
         this.power = 40;
         this.penetration = 80;
         this.recoil = 1.2;

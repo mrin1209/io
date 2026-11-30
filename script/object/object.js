@@ -37,7 +37,7 @@ export default class Object {
             new Hexagon(p),
             new Heptagon(p),
             new Octagon(p),
-            // new Star(p),
+            new Star(p),
         ];
 
         this.shapeIndex = 0;

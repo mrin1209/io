@@ -49,7 +49,7 @@ export default class Log {
     }
 
     object(target) {
-        this.add(`八角形が出現した。exp: ${target.totalExp}`, Color.pink);
+        this.add(`スターが出現した。exp: ${target.totalExp}`, Color.pink);
     }
 
     error() {
