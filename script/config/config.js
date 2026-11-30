@@ -36,7 +36,8 @@ const Config = {
         margin: 2,
     },
 
-    seed: Math.floor(Math.random() * 900000) + 100000,
+    // seed: Math.floor(Math.random() * 900000) + 100000,
+    seed: 685251,
     random: null,
 
     debug: false,

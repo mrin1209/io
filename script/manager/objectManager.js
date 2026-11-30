@@ -69,7 +69,7 @@ export default class ObjectManager {
                         objectB.kill(dataA);
                         objectA.death(dataB);
 
-                        if (objectB.shapeIndex === 7) {
+                        if (objectB.shapeIndex === objectB.shapes.length - 1) {
                             if (!objectB.lastShape && !objectA.lastShape) {
                                 objectB.lastShape = true;
                                 this.logSystem.object(dataB);
@@ -79,7 +79,7 @@ export default class ObjectManager {
                         objectA.kill(dataB);
                         objectB.death(dataA);
 
-                        if (objectA.shapeIndex === 7) {
+                        if (objectA.shapes === objectA.shapes.length - 1) {
                             if (!objectA.lastShape && !objectB.lastShape) {
                                 objectA.lastShape = true;
                                 this.logSystem.object(dataA);
@@ -168,13 +168,13 @@ export default class ObjectManager {
 
             if (position.level === 1) {
                 candidates = [0, 50, 150, 350];
-                weights = [53, 40, 10, 2];
+                weights = [54, 40, 5, 1];
             } else if (position.level === 2) {
                 candidates = [0, 50, 150, 350];
-                weights = [10, 50, 30, 10];
+                weights = [1, 40, 54, 5];
             } else {
                 candidates = [350, 750, 1550];
-                weights = [90, 9, 1];
+                weights = [94, 5, 1];
             }
 
             let random = this.random.get() * weights.reduce((a, b) => a + b);

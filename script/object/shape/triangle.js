@@ -8,7 +8,7 @@ export default class Triangle {
         this.radius = 15;
         this.size = this.radius * 2;
 
-        this.armor = 50;
+        this.armor = 100;
         this.power = 15;
         this.penetration = 15;
         this.recoil = 0.4;

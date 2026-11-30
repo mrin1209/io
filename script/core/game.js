@@ -222,7 +222,10 @@ export default class Game {
     }
 
     death() {
-        this.tankManager.player.death(this.get());
+        const tank = this.tankManager.player;
+
+        this.objectManager.spawn(tank.get());
+        tank.death(this.get());
     }
 
     resize() {

@@ -201,7 +201,7 @@ export default class TankManager {
                         this.logSystem.destruction(tankData);
                         this.scoreSystem.set();
 
-                        if (object.shapeIndex === 7) {
+                        if (object.shapeIndex === object.shapes.length - 1) {
                             this.logSystem.object(objectData);
                         }
                     }
