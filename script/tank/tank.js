@@ -212,8 +212,8 @@ export default class Tank {
             )
         ) {
             this.x = px;
-            vx *= -1;
-            this.rx *= -1;
+            vx = -vx * wallManager.get().recoil;
+            this.rx = -this.rx * wallManager.get().recoil;
         }
 
         const py = this.y;
@@ -236,8 +236,8 @@ export default class Tank {
             )
         ) {
             this.y = py;
-            vy *= -1;
-            this.ry *= -1;
+            vy = -vy * wallManager.get().recoil;
+            this.ry = -this.ry * wallManager.get().recoil;
         }
 
         this.vx = vx;

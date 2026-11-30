@@ -288,6 +288,7 @@ export default class WallManager {
             class: 'wall',
             power: 1000,
             penetration: 1000,
+            recoil: 0.5,
         }
     }
 }

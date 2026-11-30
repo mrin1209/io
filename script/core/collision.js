@@ -75,6 +75,7 @@ export default class Collision {
             class: 'wall',
             power: 10,
             penetration: 10,
+            recoil: 0.5,
         }
     }
 }
