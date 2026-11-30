@@ -7,8 +7,7 @@ export default class ShotRifle extends Tank {
 
         this.tank = {
             ...this.tank,
-            zoom   : 1, // ズーム率
-            recoil : 1, // 接触反動
+            zoom   : 0.9, // ズーム率
         }
 
         this.gun = [
@@ -18,37 +17,25 @@ export default class ShotRifle extends Tank {
         ].map(([id, aim, type]) => ({
             ...this.gun[0],
             id: id,
-            x: 0,
-            y: 0,
-            angle: 0,
-            shot: 0,
-            reload: 60,
+            reload: 90,
             aim: aim,
-            length: 20,
-            count: 1,
-            recoil: 0.5,
+            length: 25,
             type: type,
         }));
 
         this.bullet = [
-            [1, 6, 135],
-            [2, 5.5, 150],
-            [3, 5, 165],
+            [1, 6, 160],
+            [2, 5.75, 170],
+            [3, 5.5, 180],
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
             speed: speed,
-            armor: 10,
-            power: 10,
-            penetration: 10,
-            duration: 30,
-            deceleration: 0.01,
             range: range,
-            radius: 10,
-            recoil: 0.5,
+            duration: 100, // 初速持続時間
         }));
 
-        this.previewColor = Color.yellow;
+        this.previewColor = Color.red;
 
         super.setup(param);
     }

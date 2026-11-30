@@ -7,6 +7,7 @@ import Pentagon from "./shape/pentagon.js";
 import Hexagon from "./shape/hexagon.js";
 import Heptagon from "./shape/heptagon.js";
 import Octagon from "./shape/octagon.js";
+import Star from "./shape/star.js";
 import Random from "../core/random.js";
 
 export default class Object {
@@ -35,7 +36,8 @@ export default class Object {
             new Pentagon(p),
             new Hexagon(p),
             new Heptagon(p),
-            new Octagon(p)
+            new Octagon(p),
+            // new Star(p),
         ];
 
         this.shapeIndex = 0;

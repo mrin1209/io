@@ -26,7 +26,7 @@ import Octopus from "../tank/tier4/Quad/Octopus.js"
 import Booster from "../tank/tier4/Rocket/Booster.js"
 import ShotRifle from "../tank/tier4/Shotgun/ShotRifle.js"
 import DoubleBarrel from "../tank/tier4/Shotgun/DoubleBarrel.js"
-import MicroShotgun from "../tank/tier4/Shotgun/MicroShotgun.js"
+import MicroShot from "../tank/tier4/Shotgun/MicroShot.js"
 import Gardener from "../tank/tier4/Shotgun/Gardener.js"
 import Crown from "../tank/tier5/Octopus/Crown.js";
 import Mix from "../tank/tier4/Diffusion/Mix.js";
@@ -42,6 +42,9 @@ import Speedstar from "../tank/tier4/HighSpeed/Speedstar.js"
 import Lightning from "../tank/tier5/Speedstar/Lightning.js"
 import Broken from "../tank/tier4/Gunner/Broken.js"
 import Tritrap from "../tank/tier4/Trap/Tritrap.js"
+import Launcher from "../tank/tier4/Cannon/Launcher.js"
+import Destroy from "../tank/tier5/Launcher/Destroy.js"
+import Blitz from "../tank/tier5/Burst/Blitz.js"
 
 const Tanks = {
     tier1: {
@@ -70,15 +73,15 @@ const Tanks = {
         },
         Wide: {
             Gunner: Gunner,
-            Shotgun: Shotgun,
             Diffusion: Diffusion,
+            Shotgun: Shotgun,
             Trap: Trap,
         },
         Sniper: {
             Assassin: Assassin,
-            Cannon: Cannon,
             highSpeed: HighSpeed,
             Double: Double,
+            Cannon: Cannon,
         },
     },
     tier4: {
@@ -106,13 +109,13 @@ const Tanks = {
             Broken: Broken,
         },
         Shotgun: {
-            ShotRifle: ShotRifle,
             DoubleBarrel: DoubleBarrel,
-            MicroShotgun: MicroShotgun,
             Gardener: Gardener,
+            MicroShot: MicroShot,
+            ShotRifle: ShotRifle,
         },
         Cannon: {
-            // Launcher: Launcher,
+            Launcher: Launcher,
         },
         Diffusion: {
             CrossFire: CrossFire,
@@ -146,7 +149,9 @@ const Tanks = {
         // Barrage
         // Oneshot
         // Laser
-        // Destroy
+        Launcher: {
+            Destroy: Destroy,
+        },
         Deadeye: {
             Oneshot: Oneshot,
         },
@@ -155,6 +160,9 @@ const Tanks = {
         },
         Speedstar: {
             Lightning: Lightning,
+        },
+        Burst: {
+            Blitz: Blitz
         }
     }
 };

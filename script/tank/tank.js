@@ -72,7 +72,7 @@ export default class Tank {
         ]
 
         this.id = crypto.randomUUID();
-        this.level = 0;
+        this.level = 1;
         this.exp = 0;
         this.totalExp = 0;
         this.upgradeToken = 0;
@@ -386,7 +386,7 @@ export default class Tank {
     }
 
     getRequiredExp() {
-        const level = this.level + 1;
+        const level = this.level;
 
         return Math.round(
             (40 / 9) *
