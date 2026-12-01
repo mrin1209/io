@@ -14,6 +14,7 @@ export default class Name {
 
     draw(target) {
         if (!target) return;
+        if (target.get().class !== 'tank') return;
         const tank = target.get();
 
         const p = this.p;

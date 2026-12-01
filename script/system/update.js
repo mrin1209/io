@@ -36,6 +36,7 @@ export default class Update {
 
     draw(tank) {
         if (!tank) return;
+        if (tank.get().class !== 'tank') return;
         if (tank.get().type === 'player') {
             this.player = tank;
         }

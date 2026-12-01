@@ -14,6 +14,9 @@ import Level from "../draw/level.js"
 import Health from "../draw/health.js";
 import Name from "../draw/name.js";
 
+// 死んだらオブジェクトを観戦
+// オブジェクトで死んだ時ターゲットがいればターゲットを観戦
+
 export default class Game {
     constructor(p) {
         this.p = p;

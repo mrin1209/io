@@ -204,7 +204,7 @@ export default class ObjectManager {
     }
 
     spawnPosition() {
-        const maxAttempts = 200;
+        const maxAttempts = 1;
 
         const wallRadius = 50;
         const objectRadius = 50;

@@ -67,6 +67,7 @@ export default class Upgrade {
     draw(tank) {
         if (!this.tanks) return;
         if (!tank) return;
+        if (tank.get().class !== 'tank') return;
         if (!tank.get().upgradeToken) return;
 
         const p = this.p;

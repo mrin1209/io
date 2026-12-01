@@ -194,8 +194,36 @@ export default class TankManager {
 
                     if (tank.hit(objectData)) {
                         object.kill(tankData);
+                        let player;
+
                         if (tank.death(objectData)) {
-                            this.objectManager.spawn(tankData);
+                            player = this.objectManager.spawn(tankData);
+                        }
+
+                        if (tankData.type === 'player') {
+                            if (objectData.active) {
+                                this.changeWatch(object);
+                            } else {
+                                this.changeWatch(player);
+                            }
+                        } else if (this.watch && tankData.id === this.watch.get().id) {
+                            if (tankData.target) {
+                                if (tankData.target.get().active) {
+                                    this.changeWatch(tankData.target);
+                                } else {
+                                    if (objectData.active) {
+                                        this.changeWatch(object);
+                                    } else {
+                                        this.changeWatch(player);
+                                    }
+                                }
+                            } else {
+                                if (objectData.active) {
+                                    this.changeWatch(object);
+                                } else {
+                                    this.changeWatch(player);
+                                }
+                            }
                         }
 
                         this.logSystem.destruction(tankData);
@@ -220,14 +248,17 @@ export default class TankManager {
 
         if (this.player) {
             this.watch = null;
-        }
+        } else {
+            if (this.watch) {
+                const watchData = this.watch?.get();
 
-        if (
-            this.watch &&
-            this.watch.get().type === 'player' &&
-            !this.watch.get().active
-        ) {
-            this.setWatch();
+                if (
+                    watchData.type === 'player' ||
+                    !watchData.active
+                ) {
+                    this.setWatch();
+                }
+            }
         }
     }
 
@@ -433,7 +464,7 @@ export default class TankManager {
     }
 
     spawnPosition() {
-        const maxAttempts = 2000;
+        const maxAttempts = 200;
 
         const wallRadius = 15;
         const tankRadius = 400;

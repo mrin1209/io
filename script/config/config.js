@@ -1,7 +1,7 @@
 const Config = {
     map: {
-        width: 8000,
-        height: 8000,
+        width: 5000,
+        height: 5000,
     },
 
     view: {
@@ -12,13 +12,13 @@ const Config = {
     },
 
     area: {
-        width: 800,
-        height: 800,
+        width: 1000,
+        height: 1000,
     },
 
     spawn: {
-        width: 4000,
-        height: 4000,
+        width: 3000,
+        height: 3000,
     },
 
     canvas: {
@@ -28,12 +28,12 @@ const Config = {
 
     tank: {
         max: 20,
-        spawn: 1,
+        spawn: 0.01,
     },
 
     object: {
-        max: 500,
-        spawn: 1,
+        max: 200,
+        spawn: 0.01,
     },
 
     wall: {
@@ -41,20 +41,21 @@ const Config = {
         margin: 2,
     },
 
-    seed: Math.floor(Math.random() * 900000) + 100000,
+    // seed: Math.floor(Math.random() * 900000) + 100000,
     // seed: 685251,
+    seed: 697386,
     random: null,
 
-    debug: false,
+    debug: true,
 };
 
 console.log(Config.seed);
 
 if (Config.debug) {
-    Config.map.width = 2000;
-    Config.map.height = 2000;
+    Config.map.width = 1000;
+    Config.map.height = 1000;
     Config.tank.max = 0;
-    Config.object.max = 0;
+    Config.object.max = 10;
     Config.area.width = 0;
     Config.area.height = 0;
     Config.spawn.width = 0;
