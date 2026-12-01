@@ -313,7 +313,6 @@ export default class TankManager {
                     name: name,
                     type: 'player',
                     ...(Config.debug && {
-                        level: 0,
                         upgradeToken: 5,
                         updateToken: 70,
                     }),

@@ -396,15 +396,20 @@ export default class Tank {
     }
 
     kill(target) {
+        let exp = 0;
+
         if (target.class === 'object') {
-            this.exp += target.totalExp + 50;
-            this.totalExp += target.totalExp + 50;
+            exp = target.totalExp + 32;
         }
 
         if (target.class === 'tank') {
-            this.exp += target.totalExp + 100;
-            this.totalExp += target.totalExp + 100;
+            exp = target.totalExp + 100;
         }
+
+        exp = Math.min(exp, 38518);
+
+        this.exp += exp;
+        this.totalExp += exp;
 
         if (this.target && target.id === this.target.get().id) {
             this.target = null;
@@ -520,6 +525,7 @@ export default class Tank {
         }
 
         if (Config.debug && group === "level") {
+            this.totalExp += this.getRequiredExp();
             this.levelUp();
         }
     }

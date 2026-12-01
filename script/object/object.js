@@ -253,7 +253,7 @@ export default class Object {
     }
 
     getRequiredExp() {
-        return 50 * Math.pow(2, this.level - 1);
+        return 32 * Math.pow(2, this.level - 1);
     }
 
     levelUp() {
