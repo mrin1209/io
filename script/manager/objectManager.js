@@ -79,7 +79,7 @@ export default class ObjectManager {
                         objectA.kill(dataB);
                         objectB.death(dataA);
 
-                        if (objectA.shapes === objectA.shapes.length - 1) {
+                        if (objectA.shapeIndex === objectA.shapes.length - 1) {
                             if (!objectA.lastShape && !objectB.lastShape) {
                                 objectA.lastShape = true;
                                 this.logSystem.object(dataA);
