@@ -11,6 +11,7 @@ export default class ObjectManager {
         upgradeSystem,
         scoreSystem,
         logSystem,
+        watchSystem,
     ) {
         this.p = p;
         this.objects = [];
@@ -20,6 +21,7 @@ export default class ObjectManager {
         this.upgradeSystem = upgradeSystem;
         this.scoreSystem = scoreSystem;
         this.logSystem = logSystem;
+        this.watchSystem = watchSystem;
 
         this.collision = new Collision();
         this.random = new Random();
@@ -69,6 +71,10 @@ export default class ObjectManager {
                         objectB.kill(dataA);
                         objectA.death(dataB);
 
+                        if (this.watchSystem.watch && dataA.id === this.watchSystem.watch.get().id) {
+                            this.watchSystem.changeWatch(objectB);
+                        }
+
                         if (objectB.shapeIndex === objectB.shapes.length - 1) {
                             if (!objectB.lastShape && !objectA.lastShape) {
                                 objectB.lastShape = true;
@@ -78,6 +84,10 @@ export default class ObjectManager {
                     } else if (objectB.hit(dataA)) {
                         objectA.kill(dataB);
                         objectB.death(dataA);
+
+                        if (this.watchSystem.watch && dataB.id === this.watchSystem.watch.get().id) {
+                            this.watchSystem.changeWatch(objectA);
+                        }
 
                         if (objectA.shapeIndex === objectA.shapes.length - 1) {
                             if (!objectA.lastShape && !objectB.lastShape) {
@@ -108,6 +118,10 @@ export default class ObjectManager {
                     if (object.hit(bulletData)) {
                         bullet.owner.kill(objectData);
                         object.death(bulletData);
+
+                        if (this.watchSystem.watch && objectData.id === this.watchSystem.watch.get().id) {
+                            this.watchSystem.changeWatch(bullet.owner);
+                        }
 
                         this.scoreSystem.set();
 

@@ -14,6 +14,7 @@ export default class TankManager {
         upgradeSystem,
         scoreSystem,
         logSystem,
+        watchSystem
     ) {
         this.p = p;
         this.tanks = [];
@@ -24,6 +25,7 @@ export default class TankManager {
         this.upgradeSystem = upgradeSystem;
         this.scoreSystem = scoreSystem;
         this.logSystem = logSystem;
+        this.watchSystem = watchSystem;
         
         this.collision = new Collision();
         this.random = new Random();
@@ -90,12 +92,14 @@ export default class TankManager {
                         this.logSystem.tackle(dataB, dataA);
                         this.scoreSystem.set();
 
-                        if (this.watch && dataA.id === this.watch.get().id) {
-                            this.changeWatch(tankB);
+                        if (this.watchSystem.watch && dataA.id === this.watch.watchSystem.get().id) {
+                            this.watchSystem.changeWatch(tankB);
+                            this.logSystem.watch(dataB);
                         }
 
                         if (dataA.type === 'player') {
-                            this.changeWatch(tankB);
+                            this.watchSystem.changeWatch(tankB);
+                            this.logSystem.watch(dataB);
                         }
 
                         if (dataB.type === 'player') {
@@ -112,12 +116,14 @@ export default class TankManager {
                         this.logSystem.tackle(dataA, dataB);
                         this.scoreSystem.set();
 
-                        if (this.watch && dataB.id === this.watch.get().id) {
-                            this.changeWatch(tankA);
+                        if (this.watchSystem.watch && dataB.id === this.watchSystem.watch.get().id) {
+                            this.watchSystem.changeWatch(tankA);
+                            this.logSystem.watch(tankA);
                         }
 
                         if (dataB.type === 'player') {
-                            this.changeWatch(tankA);
+                            this.watchSystem.changeWatch(tankA);
+                            this.logSystem.watch(tankA);
                         }
 
                         if (dataA.type === 'player') {
@@ -154,12 +160,14 @@ export default class TankManager {
                         this.logSystem.kill(ownerData, tankData);
                         this.scoreSystem.set();
 
-                        if (this.watch && tankData.id === this.watch.get().id) {
-                            this.changeWatch(bullet.owner);
+                        if (this.watchSystem.watch && tankData.id === this.watchSystem.watch.get().id) {
+                            this.watchSystem.changeWatch(bullet.owner);
+                            this.logSystem.watch(ownerData);
                         }
 
                         if (tankData.type === 'player') {
-                            this.changeWatch(bullet.owner);
+                            this.watchSystem.changeWatch(bullet.owner);
+                            this.logSystem.watch(ownerData);
                         }
 
                         if (ownerData.type === 'player') {
@@ -202,26 +210,27 @@ export default class TankManager {
 
                         if (tankData.type === 'player') {
                             if (objectData.active) {
-                                this.changeWatch(object);
+                                this.watchSystem.changeWatch(object);
                             } else {
-                                this.changeWatch(player);
+                                this.watchSystem.changeWatch(player);
                             }
-                        } else if (this.watch && tankData.id === this.watch.get().id) {
+                        } else if (this.watchSystem.watch && tankData.id === this.watchSystem.watch.get().id) {
                             if (tankData.target) {
                                 if (tankData.target.get().active) {
-                                    this.changeWatch(tankData.target);
+                                    this.watchSystem.changeWatch(tankData.target);
+                                    this.logSystem.watch(tankData.target.get());
                                 } else {
                                     if (objectData.active) {
-                                        this.changeWatch(object);
+                                        this.watchSystem.changeWatch(object);
                                     } else {
-                                        this.changeWatch(player);
+                                        this.watchSystem.changeWatch(player);
                                     }
                                 }
                             } else {
                                 if (objectData.active) {
-                                    this.changeWatch(object);
+                                    this.watchSystem.changeWatch(object);
                                 } else {
-                                    this.changeWatch(player);
+                                    this.watchSystem.changeWatch(player);
                                 }
                             }
                         }
@@ -247,16 +256,19 @@ export default class TankManager {
         this.remove();
 
         if (this.player) {
-            this.watch = null;
+            this.watchSystem.watch = null;
         } else {
-            if (this.watch) {
-                const watchData = this.watch?.get();
+            if (this.watchSystem.watch) {
+                const watchData = this.watchSystem.watch?.get();
 
                 if (
                     watchData.type === 'player' ||
                     !watchData.active
                 ) {
-                    this.setWatch();
+                    const tank = this.watchSystem.setWatch();
+                    if (tank) {
+                        this.logSystem.watch(tank.get());
+                    }
                 }
             }
         }
@@ -309,9 +321,9 @@ export default class TankManager {
 
         this.change(newTank);
 
-        if (this.watch) {
-            if (newTank.get().id === this.watch.get().id) {
-                this.watch = newTank;
+        if (this.watchSystem.watch) {
+            if (newTank.get().id === this.watchSystem.watch.get().id) {
+                this.watchSystem.watch = newTank;
             }
         }
 
@@ -508,35 +520,5 @@ export default class TankManager {
         }
 
         return null;
-    }
-
-    changeWatch(tank) {
-        if (!tank) return;
-        if (!tank.get().active) return;
-        if (tank.get().type === 'player') return;
-
-        this.watch = tank;
-        this.player = null;
-
-        this.logSystem.watch(this.watch.get());
-    }
-
-    setWatch() {
-        this.watch = this.tanks
-            .filter(tank =>
-                tank.get().active &&
-                tank.get().type === 'cpu'
-            )
-            .sort((a, b) =>
-                b.get().level - a.get().level
-            )[0] ?? null;
-
-        if (this.watch) {
-            this.logSystem.watch(this.watch.get());
-        }
-    }
-
-    clearWatch() {
-        this.watch = null;
     }
 }

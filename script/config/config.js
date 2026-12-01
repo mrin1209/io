@@ -46,7 +46,7 @@ const Config = {
     seed: 697386,
     random: null,
 
-    debug: true,
+    debug: false,
 };
 
 console.log(Config.seed);

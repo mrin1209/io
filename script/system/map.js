@@ -2,12 +2,19 @@ import Color from "../config/color.js";
 import Config from "../config/config.js";
 
 export default class map {
-    constructor(p, wallManager, tankManager, objectManager) {
+    constructor(
+        p,
+        wallManager,
+        tankManager,
+        objectManager,
+        watchSystem
+    ) {
         this.p = p;
 
         this.wallManager = wallManager;
         this.tankManager = tankManager;
         this.objectManager = objectManager;
+        this.watchSystem = watchSystem;
 
         this.layout = {
             padding: 10,
@@ -82,6 +89,18 @@ export default class map {
             );
         }
 
+        for (const object of this.objectManager.objects) {
+            if (!object.get().active) continue;
+
+            p.fill(object.shape.color.border);
+
+            p.circle(
+                object.get().x,
+                object.get().y,
+                this.layout.marker / this.scale
+            );
+        }
+
         for (const tank of this.tankManager.tanks) {
             if (!tank.get().active || tank.get().type !== "cpu") continue;
 
@@ -108,8 +127,8 @@ export default class map {
             }
         }
 
-        if (this.tankManager.watch) {
-            const watch = this.tankManager.watch.get();
+        if (this.watchSystem.watch) {
+            const watch = this.watchSystem.watch.get();
 
             if (watch.active) {
                 p.fill(Color.map.watch);

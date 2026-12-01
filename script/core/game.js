@@ -10,7 +10,8 @@ import UpgradeSystem from "../system/upgrade.js";
 import UpdateSystem from "../system/update.js";
 import ScoreSystem from "../system/score.js";
 import MapSystem from "../system/map.js";
-import Level from "../draw/level.js"
+import WatchSystem from "../system/watch.js";
+import Level from "../draw/level.js";
 import Health from "../draw/health.js";
 import Name from "../draw/name.js";
 
@@ -33,6 +34,8 @@ export default class Game {
 
         this.scoreSystem = new ScoreSystem(this.p);
 
+        this.watchSystem = new WatchSystem(this.p);
+
         this.bulletManager = new BulletManager(
             this.p,
             this.wallManager,
@@ -45,6 +48,7 @@ export default class Game {
             this.upgradeSystem,
             this.scoreSystem,
             this.logSystem,
+            this.watchSystem,
         );
 
         this.tankManager = new TankManager(
@@ -55,6 +59,7 @@ export default class Game {
             this.upgradeSystem,
             this.scoreSystem,
             this.logSystem,
+            this.watchSystem,
         );
 
         this.scoreSystem.tankManager = this.tankManager;
@@ -63,7 +68,8 @@ export default class Game {
             this.p,
             this.wallManager,
             this.tankManager,
-            this.objectManager
+            this.objectManager,
+            this.watchSystem
         );
 
         this.drawLevel = new Level(this.p);
@@ -114,7 +120,7 @@ export default class Game {
 
         p.push();
 
-        const tank = this.tankManager.player ?? this.tankManager.watch;
+        const tank = this.tankManager.player ?? this.watchSystem.watch;
         const view = this.camera.run(tank ? tank.get() : {
             x: Config.map.width / 2,
             y: Config.map.height / 2,
@@ -219,9 +225,9 @@ export default class Game {
             );
             if (!tank) return;
 
-            this.tankManager.changeWatch(tank);
+            this.watchSystem.changeWatch(tank);
         } else {
-            this.tankManager.clearWatch();
+            this.watchSystem.clearWatch();
         }
     }
 
