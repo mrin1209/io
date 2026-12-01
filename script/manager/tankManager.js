@@ -340,7 +340,7 @@ export default class TankManager {
         this.logSystem.spawn(tank.get());
         this.scoreSystem.set();
 
-        return true;
+        return tank;
     }
 
     target(tank) {

@@ -168,10 +168,10 @@ export default class ObjectManager {
 
             if (position.level === 1) {
                 candidates = [0, 50, 150, 350];
-                weights = [54, 40, 5, 1];
+                weights = [50, 40, 9, 1];
             } else if (position.level === 2) {
                 candidates = [0, 50, 150, 350];
-                weights = [1, 40, 54, 5];
+                weights = [1, 40, 50, 9];
             } else {
                 candidates = [350, 750, 1550];
                 weights = [94, 5, 1];
@@ -199,6 +199,8 @@ export default class ObjectManager {
         );
 
         this.objects.push(object);
+
+        return object;
     }
 
     spawnPosition() {

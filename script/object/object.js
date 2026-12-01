@@ -310,6 +310,7 @@ export default class Object {
         return {
             id: this.id,
             class: 'object',
+            name: this.shape.constructor.name,
             x: this.x,
             y: this.y,
             recoil: this.shape.recoil,

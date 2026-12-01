@@ -224,8 +224,15 @@ export default class Game {
     death() {
         const tank = this.tankManager.player;
 
-        this.objectManager.spawn(tank.get());
+        const object = this.objectManager.spawn(tank.get());
         tank.death(this.get());
+
+        if (object.shapeIndex === object.shapes.length - 1) {
+            if (!object.lastShape) {
+                object.lastShape = true;
+                this.logSystem.object(object.get());
+            }
+        }
     }
 
     resize() {

@@ -49,7 +49,7 @@ export default class Log {
     }
 
     object(target) {
-        this.add(`スターが出現した。exp: ${target.totalExp}`, Color.pink);
+        this.add(`${target.name}が出現した。exp: ${target.totalExp >= 1000 ? (target.totalExp / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : target.totalExp}`, Color.pink);
     }
 
     error() {
