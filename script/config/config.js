@@ -27,7 +27,7 @@ const Config = {
     },
 
     tank: {
-        max: 20,
+        max: 10,
         spawn: 0.01,
     },
 

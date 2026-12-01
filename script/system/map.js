@@ -18,10 +18,10 @@ export default class map {
 
         this.layout = {
             padding: 10,
-            size: 180,
+            size: 150,
             textSize: 14,
             strokeWeight: 3,
-            marker: 5,
+            marker: 4,
             height: 20,
         };
 
@@ -89,17 +89,17 @@ export default class map {
             );
         }
 
-        for (const object of this.objectManager.objects) {
-            if (!object.get().active) continue;
+        // for (const object of this.objectManager.objects) {
+        //     if (!object.get().active) continue;
 
-            p.fill(object.shape.color.border);
+        //     p.fill(object.shape.color.border);
 
-            p.circle(
-                object.get().x,
-                object.get().y,
-                this.layout.marker / this.scale
-            );
-        }
+        //     p.circle(
+        //         object.get().x,
+        //         object.get().y,
+        //         3 / this.scale
+        //     );
+        // }
 
         for (const tank of this.tankManager.tanks) {
             if (!tank.get().active || tank.get().type !== "cpu") continue;
