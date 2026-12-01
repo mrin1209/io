@@ -336,7 +336,7 @@ export default class TankManager {
     }
 
     spawn(name) {
-        const position = this.spawnPosition();
+        const position = this.position();
         if (!position) return false;
 
         if (Config.debug) {
@@ -475,7 +475,7 @@ export default class TankManager {
             });
     }
 
-    spawnPosition() {
+    position() {
         const maxAttempts = 200;
 
         const wallRadius = 15;

@@ -47,22 +47,22 @@ export default class map {
 
         // マップ内の情報表示
         p.resetMatrix();
-        p.textAlign(p.LEFT, p.CENTER);
+        p.textAlign(p.RIGHT, p.CENTER);
         p.textSize(this.layout.textSize);
         p.stroke(Color.name.stroke);
         p.strokeWeight(this.layout.strokeWeight);
         p.fill(Color.name.color);
 
         p.text(
-            `Tanks: ${this.tankManager.tanks.length}`,
-            x,
-            y - this.layout.height / 2 - this.layout.padding * 2
+            `Objects: ${this.objectManager.objects.length}`,
+            p.width - this.layout.padding,
+            y - this.layout.height / 2
         );
 
         p.text(
-            `Objects: ${this.objectManager.objects.length}`,
-            x,
-            y - this.layout.padding
+            `Tanks: ${this.tankManager.tanks.length}`,
+            p.width - this.layout.padding,
+            y - this.layout.height - this.layout.height / 2
         );
 
         // マップ背景

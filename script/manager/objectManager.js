@@ -174,7 +174,7 @@ export default class ObjectManager {
 
             exp = target.totalExp;
         } else {
-            position = this.spawnPosition();
+            position = this.position();
             if (!position) return;
 
             let candidates;
@@ -217,7 +217,7 @@ export default class ObjectManager {
         return object;
     }
 
-    spawnPosition() {
+    position() {
         const maxAttempts = 1;
 
         const wallRadius = 50;
