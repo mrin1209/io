@@ -2,17 +2,20 @@ import Color from "../config/color.js";
 import Config from "../config/config.js";
 
 export default class map {
-    constructor(p, wallManager, tankManager) {
+    constructor(p, wallManager, tankManager, objectManager) {
         this.p = p;
 
         this.wallManager = wallManager;
         this.tankManager = tankManager;
+        this.objectManager = objectManager;
 
         this.layout = {
             padding: 10,
             size: 180,
+            textSize: 14,
             strokeWeight: 3,
             marker: 5,
+            height: 20,
         };
 
         this.scale = Math.min(
@@ -22,8 +25,6 @@ export default class map {
     }
 
     draw() {
-        if (!this.tankManager.watch && !this.tankManager.player) return;
-        
         const p = this.p;
 
         const width = Config.map.width * this.scale;
@@ -36,6 +37,26 @@ export default class map {
 
         // カメラの影響を受けない画面座標に戻す
         p.resetMatrix();
+
+        // マップ内の情報表示
+        p.resetMatrix();
+        p.textAlign(p.LEFT, p.CENTER);
+        p.textSize(this.layout.textSize);
+        p.stroke(Color.name.stroke);
+        p.strokeWeight(this.layout.strokeWeight);
+        p.fill(Color.name.color);
+
+        p.text(
+            `Tanks: ${this.tankManager.tanks.length}`,
+            x,
+            y - this.layout.height / 2 - this.layout.padding * 2
+        );
+
+        p.text(
+            `Objects: ${this.objectManager.objects.length}`,
+            x,
+            y - this.layout.padding
+        );
 
         // マップ背景
         p.rectMode(p.CORNER);

@@ -29,7 +29,7 @@ export default class Status {
     update(key) {
         const item = this.items.find(item => item.key === key);
 
-        if (!item || item.count >= Config.max.status) return null;
+        if (!item || item.count >= item.max) return null;
 
         item.count++;
 

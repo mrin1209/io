@@ -35,7 +35,7 @@ export default class TankManager {
     }
 
     setup() {
-        while (this.tanks.length < Config.max.tank) {
+        while (this.tanks.length < Config.tank.max) {
             this.spawn();
         }
     }
@@ -46,8 +46,8 @@ export default class TankManager {
         ).length;
 
         if (
-            cpuCount < Config.max.tank &&
-            this.random.get() < 0.01
+            cpuCount < Config.tank.max &&
+            this.random.get() < Config.tank.spawn
         ) {
             this.spawn();
         }
@@ -437,7 +437,10 @@ export default class TankManager {
 
         const wallRadius = 15;
         const tankRadius = 400;
-        const objectRadius = 40;
+        const objectRadius = 50;
+
+        const margin = Config.wall.margin * Config.view.chunk;
+        const spawnMargin = margin + wallRadius;
 
         const centerX = Config.map.width / 2;
         const centerY = Config.map.height / 2;
@@ -446,15 +449,8 @@ export default class TankManager {
         const areaH = Config.spawn.height;
 
         for (let i = 0; i < maxAttempts; i++) {
-            const x = this.random.get(
-                wallRadius,
-                Config.map.width - wallRadius
-            );
-
-            const y = this.random.get(
-                wallRadius,
-                Config.map.height - wallRadius
-            );
+            const x = this.random.get(spawnMargin, Config.map.width - spawnMargin);
+            const y = this.random.get(spawnMargin, Config.map.height - spawnMargin);
 
             const insideYellowArea =
                 Math.abs(x - centerX) < areaW / 2 &&

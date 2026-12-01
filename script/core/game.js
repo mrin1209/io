@@ -59,7 +59,8 @@ export default class Game {
         this.mapSystem = new MapSystem(
             this.p,
             this.wallManager,
-            this.tankManager
+            this.tankManager,
+            this.objectManager
         );
 
         this.drawLevel = new Level(this.p);

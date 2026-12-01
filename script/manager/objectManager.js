@@ -26,15 +26,15 @@ export default class ObjectManager {
     }
 
     setup() {
-        while (this.objects.length < Config.max.object) {
+        while (this.objects.length < Config.object.max) {
             this.spawn();
         }
     }
 
     run() {
         if (
-            this.objects.length < Config.max.object &&
-            this.random.get() < 1
+            this.objects.length < Config.object.max &&
+            this.random.get() < Config.object.spawn
         ) {
             this.spawn();
         }
@@ -205,7 +205,9 @@ export default class ObjectManager {
 
     spawnPosition() {
         const maxAttempts = 200;
-        const radius = 40;
+
+        const wallRadius = 50;
+        const objectRadius = 50;
 
         const centerX = Config.map.width / 2;
         const centerY = Config.map.height / 2;
@@ -217,17 +219,20 @@ export default class ObjectManager {
         const spawnH = Config.spawn.height;
 
         for (let i = 0; i < maxAttempts; i++) {
-            const position = {
-                x: this.random.get() * (Config.map.width - radius * 2) + radius,
-                y: this.random.get() * (Config.map.height - radius * 2) + radius,
-                radius,
-            };
+            const x = this.random.get() * (Config.map.width - wallRadius * 2) + wallRadius;
+            const y = this.random.get() * (Config.map.height - wallRadius * 2) + wallRadius;
 
-            if (this.collision.outside(position)) continue;
-            if (this.wallManager.check(position)) continue;
+            if (this.collision.outside({x, y, radius: wallRadius})) continue;
+            if (this.wallManager.check({x, y, radius: wallRadius})) continue;
 
-            const dx = Math.abs(position.x - centerX);
-            const dy = Math.abs(position.y - centerY);
+            const overlapsObject = this.objects.some(object =>
+                this.collision.circleCircle({x, y, radius: objectRadius}, object.get())
+            );
+
+            if (overlapsObject) continue;
+
+            const dx = Math.abs(x - centerX);
+            const dy = Math.abs(y - centerY);
 
             let level;
 
@@ -240,8 +245,8 @@ export default class ObjectManager {
             }
 
             return {
-                x: position.x,
-                y: position.y,
+                x: x,
+                y: y,
                 level,
             };
         }

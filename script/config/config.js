@@ -26,9 +26,14 @@ const Config = {
         height: window.innerHeight,
     },
 
-    max: {
-        tank: 20,
-        object: 500,
+    tank: {
+        max: 20,
+        spawn: 1,
+    },
+
+    object: {
+        max: 500,
+        spawn: 1,
     },
 
     wall: {
@@ -48,8 +53,8 @@ console.log(Config.seed);
 if (Config.debug) {
     Config.map.width = 2000;
     Config.map.height = 2000;
-    Config.max.tank = 0;
-    Config.max.object = 0;
+    Config.tank.max = 0;
+    Config.object.max = 0;
     Config.area.width = 0;
     Config.area.height = 0;
     Config.spawn.width = 0;
