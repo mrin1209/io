@@ -45,17 +45,85 @@ export default class WallManager {
         }
 
         const sizes = [
-            // { w: 1, h: 1, weight: 5 },
-            { w: 4, h: 1, weight: 4 },
-            { w: 1, h: 4, weight: 4 },
-            { w: 3, h: 1, weight: 3 },
-            { w: 1, h: 3, weight: 3 },
-            { w: 2, h: 1, weight: 2 },
-            { w: 1, h: 2, weight: 2 },
-            { w: 2, h: 2, weight: 1 },
-            { w: 3, h: 2, weight: 1 },
-            { w: 2, h: 3, weight: 1 },
+            // 8
+            { w: 8, h: 8, weight: 0 },
+            { w: 8, h: 7, weight: 0 },
+            { w: 7, h: 8, weight: 0 },
+            { w: 8, h: 6, weight: 0 },
+            { w: 6, h: 8, weight: 0 },
+            { w: 8, h: 5, weight: 0 },
+            { w: 5, h: 8, weight: 0 },
+            { w: 8, h: 4, weight: 0 },
+            { w: 4, h: 8, weight: 0 },
+            { w: 8, h: 3, weight: 0 },
+            { w: 3, h: 8, weight: 0 },
+            { w: 8, h: 2, weight: 0 },
+            { w: 2, h: 8, weight: 0 },
+            { w: 8, h: 1, weight: 1 },
+            { w: 1, h: 8, weight: 1 },
+
+            // 7
+            { w: 7, h: 7, weight: 0 },
+            { w: 7, h: 6, weight: 0 },
+            { w: 6, h: 7, weight: 0 },
+            { w: 7, h: 5, weight: 0 },
+            { w: 5, h: 7, weight: 0 },
+            { w: 7, h: 4, weight: 0 },
+            { w: 4, h: 7, weight: 0 },
+            { w: 7, h: 3, weight: 0 },
+            { w: 3, h: 7, weight: 0 },
+            { w: 7, h: 2, weight: 1 },
+            { w: 2, h: 7, weight: 1 },
+            { w: 7, h: 1, weight: 2 },
+            { w: 1, h: 7, weight: 2 },
+
+            // 6
+            { w: 6, h: 6, weight: 0 },
+            { w: 6, h: 5, weight: 0 },
+            { w: 5, h: 6, weight: 0 },
+            { w: 6, h: 4, weight: 0 },
+            { w: 4, h: 6, weight: 0 },
+            { w: 6, h: 3, weight: 0 },
+            { w: 3, h: 6, weight: 0 },
+            { w: 6, h: 2, weight: 1 },
+            { w: 2, h: 6, weight: 1 },
+            { w: 6, h: 1, weight: 3 },
+            { w: 1, h: 6, weight: 3 },
+
+            // 5
+            { w: 5, h: 5, weight: 0 },
+            { w: 5, h: 4, weight: 0 },
+            { w: 4, h: 5, weight: 0 },
+            { w: 5, h: 3, weight: 0 },
+            { w: 3, h: 5, weight: 0 },
+            { w: 5, h: 2, weight: 2 },
+            { w: 2, h: 5, weight: 2 },
+            { w: 5, h: 1, weight: 5 },
+            { w: 1, h: 5, weight: 5 },
+
+            // 4
+            { w: 4, h: 4, weight: 0 },
+            { w: 4, h: 3, weight: 0 },
+            { w: 3, h: 4, weight: 0 },
+            { w: 4, h: 2, weight: 3 },
+            { w: 2, h: 4, weight: 3 },
+            { w: 4, h: 1, weight: 6 },
+            { w: 1, h: 4, weight: 6 },
+
+            // 3
             { w: 3, h: 3, weight: 1 },
+            { w: 3, h: 2, weight: 3 },
+            { w: 2, h: 3, weight: 3 },
+            { w: 3, h: 1, weight: 5 },
+            { w: 1, h: 3, weight: 5 },
+
+            // 2
+            { w: 2, h: 2, weight: 1 },
+            { w: 2, h: 1, weight: 3 },
+            { w: 1, h: 2, weight: 3 },
+
+            // 1
+            { w: 1, h: 1, weight: 5 },
         ];
 
         const targetCells = Math.floor(
