@@ -37,11 +37,11 @@ const Config = {
     },
 
     wall: {
-        density: 0.2,
+        density: 25 / 100,
         margin: 2,
     },
 
-    seed: 220854,
+    // seed: 220854,
     seed: Math.floor(Math.random() * 900000) + 100000,
     random: null,
 
