@@ -16,7 +16,7 @@ export default class Speedstar extends Tank {
                 aim    : 5, // 拡散角度
                 length : 25,  // 砲身長さ
                 recoil : 0.3, // 発射反動
-                type: 'normal'
+                type: 'highSpeed'
             },
         ]
 

@@ -16,7 +16,7 @@ export default class HighSpeed extends Tank {
                 aim    : 7.5, // 拡散角度
                 length : 20,  // 砲身長さ
                 recoil : 0.2, // 発射反動
-                type: 'normal'
+                type: 'highSpeed'
             },
         ]
 

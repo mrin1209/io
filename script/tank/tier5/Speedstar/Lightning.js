@@ -16,7 +16,7 @@ export default class Lightning extends Tank {
                 aim    : 2.5, // 拡散角度
                 length : 30,  // 砲身長さ
                 recoil : 0.4, // 発射反動
-                type: 'normal'
+                type: 'highSpeed'
             },
         ]
 

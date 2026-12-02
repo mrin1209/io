@@ -45,6 +45,9 @@ import Tritrap from "../tank/tier4/Trap/Tritrap.js"
 import Launcher from "../tank/tier4/Cannon/Launcher.js"
 import Destroy from "../tank/tier5/Launcher/Destroy.js"
 import Blitz from "../tank/tier5/Burst/Blitz.js"
+import Hybrid from "../tank/tier4/Trap/Hybrid.js";
+import MegaTrap from "../tank/tier4/Trap/MegaTrap.js";
+import MicroTrap from "../tank/tier4/Trap/MicroTrap.js";
 
 const Tanks = {
     tier1: {
@@ -135,9 +138,9 @@ const Tanks = {
         },
         Trap: {
             Tritrap: Tritrap,
-            // MegaTrap: MegaTrap,
-            // MicroTrap: MicroTrap,
-            // hybrid: Hybrid,
+            MegaTrap: MegaTrap,
+            MicroTrap: MicroTrap,
+            Hybrid: Hybrid,
         },
     },
     tier5: {

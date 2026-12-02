@@ -569,11 +569,21 @@ export default class Tank {
                     p.vertex(0, gun.radius);
                     p.endShape(p.CLOSE);
                     break;
+                case 'highSpeed':
+                    p.beginShape();
+                    p.vertex(0, -gun.radius);
+                    p.vertex(this.tank.radius, -gun.radius);
+                    p.vertex(this.tank.radius + gun.length, -gun.radius + gun.length * Math.tan(gun.aim * 2 / 2 * Math.PI / 180));
+                    p.vertex(this.tank.radius + gun.length, gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                    p.vertex(this.tank.radius, gun.radius);
+                    p.vertex(0, gun.radius);
+                    p.endShape(p.CLOSE);
+                    break
                 case 'shotgun':
                     p.rect(
                         0,
                         -gun.radius,
-                        this.tank.radius + gun.length,
+                        this.tank.radius + gun.length / 2,
                         gun.radius * 2
                     );
 
@@ -585,12 +595,22 @@ export default class Tank {
                     p.endShape(p.CLOSE);
                     break;
                 case 'trap':
-                    p.rect(
-                        0,
-                        -gun.radius,
-                        this.tank.radius + gun.length,
-                        gun.radius * 2
-                    );
+                    p.beginShape();
+                    p.vertex(0, -gun.radius);
+                    p.vertex(this.tank.radius, -gun.radius);
+                    p.vertex(this.tank.radius + gun.length, 0);
+                    p.vertex(this.tank.radius, gun.radius);
+                    p.vertex(0, gun.radius);
+                    p.endShape(p.CLOSE);
+                    break;
+                case 'megaTrap':
+                    p.beginShape();
+                    p.vertex(0, -this.tank.radius);
+                    p.vertex(this.tank.radius, -gun.radius);
+                    p.vertex(this.tank.radius + gun.length, 0);
+                    p.vertex(this.tank.radius, gun.radius);
+                    p.vertex(0, this.tank.radius);
+                    p.endShape(p.CLOSE);
                     break;
             }
             p.pop();

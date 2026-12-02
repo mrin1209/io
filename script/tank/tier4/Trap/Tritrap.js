@@ -5,12 +5,6 @@ export default class Tritrap extends Tank {
     constructor(param) {
         super(param);
 
-        this.tank = {
-            ...this.tank,
-            maxSpeed   : 0, // ズーム率
-        }
-
-
         this.gun = [
             [0],
             [120],
@@ -19,7 +13,6 @@ export default class Tritrap extends Tank {
             ...this.gun[0],
             angle: angle,
             aim    : 20, // 拡散角度
-            length : 20,  // 砲身サイズ
             recoil : 0, // 発射反動
             type: 'trap',
         }));
@@ -28,7 +21,7 @@ export default class Tritrap extends Tank {
             {
                 ...this.bullet[0],
                 speed  : 2, // 弾丸速度
-                armor  : 100, // 弾丸耐久力
+                armor  : 50, // 弾丸耐久力
                 power  : 30, // 攻撃力
                 penetration : 100, // 弾丸攻撃力
                 duration: 15, // 初速持続時間
