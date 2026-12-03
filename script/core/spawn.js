@@ -27,15 +27,24 @@ export default class Spawn {
         const areaW = Config.spawn.width;
         const areaH = Config.spawn.height;
 
+        const centerW = Config.area.width;
+        const centerH = Config.area.height;
+
         for (let i = 0; i < maxAttempts; i++) {
             const x = this.random.get(spawnMargin, Config.map.width - spawnMargin);
             const y = this.random.get(spawnMargin, Config.map.height - spawnMargin);
 
-            const area =
-                Math.abs(x - centerX) < areaW / 2 &&
-                Math.abs(y - centerY) < areaH / 2;
+            // const area =
+            //     Math.abs(x - centerX) < areaW / 2 &&
+            //     Math.abs(y - centerY) < areaH / 2;
+            //
+            // if (area) continue;
 
-            if (area) continue;
+            const center =
+                Math.abs(x - centerX) < centerW / 2 &&
+                Math.abs(y - centerY) < centerH / 2;
+
+            if (center) continue;
 
             if (this.collision.outside({x, y, radius: wallRadius})) continue;
             if (this.wallManager.check({x, y, radius: wallRadius})) continue;

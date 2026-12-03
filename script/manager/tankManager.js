@@ -96,7 +96,7 @@ export default class TankManager {
                         this.logSystem.tackle(dataB, dataA);
                         this.scoreSystem.set();
 
-                        if (this.watchSystem.watch && dataA.id === this.watch.watchSystem.get().id) {
+                        if (this.watchSystem.watch && dataA.id === this.watchSystem.watch.get().id) {
                             this.watchSystem.changeWatch(tankB);
                             this.logSystem.watch(dataB);
                         }

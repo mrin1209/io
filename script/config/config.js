@@ -1,7 +1,7 @@
 const Config = {
-    map: {
-        width: 8000,
-        height: 8000,
+    canvas: {
+        width: window.innerWidth,
+        height: window.innerHeight,
     },
 
     view: {
@@ -11,34 +11,34 @@ const Config = {
         grid: 20,
     },
 
+    map: {
+        width: 4800,
+        height: 4800,
+    },
+
     area: {
         width: 800,
         height: 800,
     },
 
     spawn: {
-        width: 4000,
-        height: 4000,
-    },
-
-    canvas: {
-        width: window.innerWidth,
-        height: window.innerHeight,
-    },
-
-    tank: {
-        max: 20,
-        spawn: 1 / 100,
-    },
-
-    object: {
-        max: 400,
-        spawn: 10 / 100,
+        width: 2800,
+        height: 2800,
     },
 
     wall: {
         density: 25 / 100,
         margin: 2,
+    },
+
+    tank: {
+        max: 15,
+        spawn: 1 / 100,
+    },
+
+    object: {
+        max: 200,
+        spawn: 10 / 100,
     },
 
     seed: 530914,

@@ -114,7 +114,18 @@ export default class Cpu {
             const distance = Math.hypot(dx, dy);
 
             const angle = Math.atan2(dy, dx);
-            const desiredDistance = this.tank.bullet[0].duration * this.tank.bullet[0].speed;
+
+            const { zoom } = this.tank.get();
+
+            const halfWidth = Config.view.width / zoom / 2;
+            const halfHeight = Config.view.height / zoom / 2;
+
+            const viewDistance = Math.min(halfWidth, halfHeight);
+
+            const desiredDistance = Math.min(
+                this.tank.bullet[0].duration * this.tank.bullet[0].speed,
+                viewDistance - 30
+            );
 
             if (this.moveTimer <= 0) {
                 const direction = Math.floor(this.random.get() * 3);
@@ -175,7 +186,7 @@ export default class Cpu {
 
                     this.rotate(Math.atan2(dy, dx), 60);
 
-                    this.moveTimer = 180;
+                    this.moveTimer = 600;
                     break;
                 }
             } else {
