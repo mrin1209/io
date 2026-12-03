@@ -16,7 +16,7 @@ export default class Hybrid extends Tank {
             y: y,
             shot: shot,
             radius : 4, // 砲身太さ
-            recoil : 0.1 / 4, // 発射反動
+            recoil : 0.1 / 2, // 発射反動
             type: 'normal',
         }));
 
@@ -36,11 +36,11 @@ export default class Hybrid extends Tank {
             {
                 ...this.bullet[0],
                 id: 1,
-                armor  : 20 / 4, // 弾丸耐久力
-                power  : 20 / 4, // 攻撃力
-                penetration : 20 / 4, // 弾丸攻撃力
+                armor  : 20 / 2, // 弾丸耐久力
+                power  : 20 / 2, // 攻撃力
+                penetration : 20 / 2, // 弾丸攻撃力
                 radius : 4, // 砲身太さ
-                recoil : 0.1 / 4, // 着弾反動
+                recoil : 0.1 / 2, // 着弾反動
             },
             {
                 ...this.bullet[0],
