@@ -9,8 +9,8 @@ export default class Circle {
         this.size = this.radius * 2;
 
         this.armor = 40;
-        this.power = 10;
-        this.penetration = 10;
+        this.power = 20;
+        this.penetration = 20;
         this.recoil = 0.2;
     }
 

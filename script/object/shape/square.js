@@ -9,8 +9,8 @@ export default class Square {
         this.size = this.radius * Math.sqrt(2);
 
         this.armor = 200;
-        this.power = 20;
-        this.penetration = 20;
+        this.power = 25;
+        this.penetration = 30;
         this.recoil = 0.6;
     }
 

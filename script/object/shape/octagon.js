@@ -9,8 +9,8 @@ export default class Octagon {
         this.size = this.radius * 2;
 
         this.armor = 2000;
-        this.power = 50;
-        this.penetration = 100;
+        this.power = 40;
+        this.penetration = 150;
         this.recoil = 1.4;
     }
 
