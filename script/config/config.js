@@ -33,7 +33,7 @@ const Config = {
 
     object: {
         max: 400,
-        spawn: 5 / 100,
+        spawn: 10 / 100,
     },
 
     wall: {
