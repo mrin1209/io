@@ -32,7 +32,7 @@ export default class Gatling extends Tank {
                 armor  : 20 / 8 / 2, // 弾丸耐久力
                 power  : 20 / 8 / 2, // 攻撃力
                 penetration : 20 / 8 / 2, // 弾丸攻撃力
-                radius   : 2, // 弾丸半径
+                radius   : 4, // 弾丸半径
                 recoil : 0.1 / 8 / 2, // 着弾反動
             }
         ]

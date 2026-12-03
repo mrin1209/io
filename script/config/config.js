@@ -12,8 +12,8 @@ const Config = {
     },
 
     map: {
-        width: 4800,
-        height: 4800,
+        width: 8000,
+        height: 8000,
     },
 
     area: {
@@ -41,11 +41,11 @@ const Config = {
         spawn: 10 / 100,
     },
 
-    seed: 530914,
-    // seed: Math.floor(Math.random() * 900000) + 100000,
+    // seed: 629504,
+    seed: Math.floor(Math.random() * 900000) + 100000,
     random: null,
 
-    debug: false,
+    debug: true,
 };
 
 console.log(Config.seed);

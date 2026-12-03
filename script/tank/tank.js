@@ -465,6 +465,10 @@ export default class Tank {
         this.upgradeToken--;
         this.tier++;
 
+        if (this.level < (this.tier - 1) * 10) {
+            this.level = ((this.tier - 1) * 10) - 1;
+        }
+
         return true;
     }
 
@@ -547,8 +551,13 @@ export default class Tank {
 
         for (const gun of this.gun) {
             p.push();
-            p.translate(gun.x, gun.y);
-            p.rotate(gun.angle * Math.PI / 180);
+
+            const rad = gun.angle * Math.PI / 180;
+            const x = 0 * Math.cos(rad) - gun.y * Math.sin(rad);
+            const y = gun.x * Math.sin(rad) + gun.y * Math.cos(rad);
+
+            p.translate(x, y);
+            p.rotate(rad);
 
             switch (gun.type) {
                 case 'normal':

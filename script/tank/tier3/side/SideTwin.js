@@ -8,15 +8,15 @@ export default class SideTwin extends Tank {
         this.gun = [
             [10, 0, 0],
             [-10, 0, 16],
-            [10, 180, 16],
-            [-10, 180, 0],
+            [10, 180, 0],
+            [-10, 180, 16],
         ].map(([y,angle, shot]) => ({
             ...this.gun[0],
             y: y,
             angle: angle,
             shot: shot,
             radius : 7.5, // 砲身太さ
-            recoil : 0.1 / 2, // 発射反動
+            recoil : 0, // 発射反動
             type: 'normal',
         }));
 

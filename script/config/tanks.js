@@ -48,6 +48,11 @@ import Blitz from "../tank/tier5/Burst/Blitz.js"
 import Hybrid from "../tank/tier4/Trap/Hybrid.js";
 import MegaTrap from "../tank/tier4/Trap/MegaTrap.js";
 import MicroTrap from "../tank/tier4/Trap/MicroTrap.js";
+import Spread from "../tank/tier4/Trio/Spread.js";
+import QuadTwin from "../tank/tier4/SideTwin/QuadTwin.js";
+import QuadGunner from "../tank/tier4/SideGunner/QuadGunner.js";
+import BeamSaber from "../tank/tier4/Double/BeamSaber.js";
+import Sakura from "../tank/tier4/Trio/Sakura.js";
 
 const Tanks = {
     tier1: {
@@ -90,26 +95,57 @@ const Tanks = {
     tier4: {
         Triple : {
             Penta: Penta,
+            WidePellet: WidePellet,
+            Spread: Spread,
+            Sakura: Sakura,
         },
         Trio: {
+            Penta: Penta,
             WidePellet: WidePellet,
+            Spread: Spread,
+            Sakura: Sakura,
         },
         Machinegun: {
-            Gatling: Gatling
+            Gatling: Gatling,
+            Sakura: Sakura,
+            MicroTrap: MicroTrap,
+            MicroShot: MicroShot,
         },
         Hitting: {
-            Focus: Focus
+            Focus: Focus,
+            Deadeye: Deadeye,
+            ShotRifle: ShotRifle,
+            Penta: Penta,
         },
         Quad: {
             Octopus: Octopus,
+            QuadTwin: QuadTwin,
+            QuadGunner: QuadGunner,
+            Booster: Booster,
         },
-        SideTwin: {},
-        SideGunner: {},
+        SideTwin: {
+            Octopus: Octopus,
+            QuadTwin: QuadTwin,
+            QuadGunner: QuadGunner,
+            Booster: Booster,
+        },
+        SideGunner: {
+            Octopus: Octopus,
+            QuadTwin: QuadTwin,
+            QuadGunner: QuadGunner,
+            Booster: Booster,
+        },
         Rocket: {
             Booster: Booster,
+            Tritrap: Tritrap,
+            QuadTwin: QuadTwin,
+            QuadGunner: QuadGunner,
         },
         Gunner: {
             Broken: Broken,
+            Gardener: Gardener,
+            Trinity: Trinity,
+            CrossFire: CrossFire,
         },
         Shotgun: {
             DoubleBarrel: DoubleBarrel,
@@ -119,22 +155,33 @@ const Tanks = {
         },
         Cannon: {
             Launcher: Launcher,
+            Mix: Mix,
+            MegaTrap: MegaTrap,
+            Deadeye: Deadeye,
         },
         Diffusion: {
             CrossFire: CrossFire,
             Mix: Mix,
             Trinity: Trinity,
+            Third: Third,
         },
         Assassin: {
             Deadeye: Deadeye,
+            Focus: Focus,
+            Speedstar: Speedstar,
+            Burst: Burst,
         },
         Double: {
             Third: Third,
-            // beamSaber: BeamSaber,
+            BeamSaber: BeamSaber,
             Burst: Burst,
+            Mix: Mix,
         },
         HighSpeed: {
             Speedstar: Speedstar,
+            Focus: Focus,
+            Burst: Burst,
+            Third: Third,
         },
         Trap: {
             Tritrap: Tritrap,
@@ -143,31 +190,31 @@ const Tanks = {
             Hybrid: Hybrid,
         },
     },
-    tier5: {
-        // Converge
-        // Balkan
-        Octopus: {
-            Crown: Crown,
-        },
-        // Barrage
-        // Oneshot
-        // Laser
-        Launcher: {
-            Destroy: Destroy,
-        },
-        Deadeye: {
-            Oneshot: Oneshot,
-        },
-        Third: {
-            Laser: Laser,
-        },
-        Speedstar: {
-            Lightning: Lightning,
-        },
-        Burst: {
-            Blitz: Blitz
-        }
-    }
+    // tier5: {
+    //     // Converge
+    //     // Balkan
+    //     Octopus: {
+    //         Crown: Crown,
+    //     },
+    //     // Barrage
+    //     // Oneshot
+    //     // Laser
+    //     Launcher: {
+    //         Destroy: Destroy,
+    //     },
+    //     Deadeye: {
+    //         Oneshot: Oneshot,
+    //     },
+    //     Third: {
+    //         Laser: Laser,
+    //     },
+    //     Speedstar: {
+    //         Lightning: Lightning,
+    //     },
+    //     Burst: {
+    //         Blitz: Blitz
+    //     }
+    // }
 };
 
 export default Tanks;
