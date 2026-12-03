@@ -11,7 +11,7 @@ import Star from "./shape/star.js";
 import Random from "../core/random.js";
 
 export default class Object {
-    constructor(p, x, y, shapeIndex = 0) {
+    constructor(p, x, y, shapeIndex = 0, exp) {
         this.random = new Random();
 
         this.id = crypto.randomUUID();
@@ -49,13 +49,23 @@ export default class Object {
         this.shape = this.shapes[this.shapeIndex];
 
         this.level = 1;
-        this.exp = 0;
-        this.totalExp = 0;
         this.lastShape = false;
 
-        while (this.shapeIndex < shapeIndex) {
-            this.totalExp += this.getRequiredExp()
-            this.levelUp();
+        if (exp) {
+            this.exp = exp;
+            this.totalExp = exp;
+
+            while (this.exp >= this.getRequiredExp()) {
+                this.exp -= this.getRequiredExp();
+            }
+        } else {
+            this.exp = 0;
+            this.totalExp = 0;
+
+            while (this.shapeIndex < shapeIndex) {
+                this.totalExp += this.getRequiredExp()
+                this.levelUp();
+            }
         }
 
         this.object.health = this.shape.armor;
@@ -265,8 +275,6 @@ export default class Object {
             this.shape.penetration += 10;
             this.shape.radius += 2;
         } else {
-            this.object.power += 5;
-
             const armor = this.shape.armor;
 
             this.shapeIndex++;

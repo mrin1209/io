@@ -168,6 +168,7 @@ export default class ObjectManager {
 
     spawn(target) {
         let position;
+        let index;
         let exp;
 
         if (target) {
@@ -197,7 +198,7 @@ export default class ObjectManager {
 
             let random = this.random.get() * weights.reduce((a, b) => a + b);
 
-            exp = candidates[candidates.length - 1];
+            index = candidates[candidates.length - 1];
 
             for (let i = 0; i < weights.length; i++) {
                 random -= weights[i];
@@ -213,6 +214,7 @@ export default class ObjectManager {
             this.p,
             position.x,
             position.y,
+            index,
             exp
         );
 
