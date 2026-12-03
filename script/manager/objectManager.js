@@ -12,6 +12,8 @@ export default class ObjectManager {
         scoreSystem,
         logSystem,
         watchSystem,
+        targetSystem,
+        spawnSystem,
     ) {
         this.p = p;
         this.objects = [];
@@ -22,6 +24,8 @@ export default class ObjectManager {
         this.scoreSystem = scoreSystem;
         this.logSystem = logSystem;
         this.watchSystem = watchSystem;
+        this.targetSystem = targetSystem;
+        this.spawnSystem = spawnSystem;
 
         this.collision = new Collision();
         this.random = new Random();
@@ -46,7 +50,7 @@ export default class ObjectManager {
             let target = null;
 
             if (object.search <= 0) {
-                target = this.target(object);
+                target = this.targetSystem.object(object);
                 object.search = 60;
             }
 
@@ -174,20 +178,20 @@ export default class ObjectManager {
 
             exp = target.totalExp;
         } else {
-            position = this.position();
+            position = this.spawnSystem.object();
             if (!position) return;
 
             let candidates;
             let weights;
 
             if (position.level === 1) {
-                candidates = [0, 50, 150, 350];
+                candidates = [0, 1, 2, 3];
                 weights = [50, 40, 9, 1];
             } else if (position.level === 2) {
-                candidates = [0, 50, 150, 350];
+                candidates = [0, 1, 2, 3];
                 weights = [1, 40, 50, 9];
             } else {
-                candidates = [350, 750, 1550];
+                candidates = [3, 4, 5];
                 weights = [94, 5, 1];
             }
 
@@ -217,86 +221,5 @@ export default class ObjectManager {
         return object;
     }
 
-    position() {
-        const maxAttempts = 1;
 
-        const wallRadius = 50;
-        const objectRadius = 50;
-
-        const centerX = Config.map.width / 2;
-        const centerY = Config.map.height / 2;
-
-        const areaW = Config.area.width;
-        const areaH = Config.area.height;
-
-        const spawnW = Config.spawn.width;
-        const spawnH = Config.spawn.height;
-
-        for (let i = 0; i < maxAttempts; i++) {
-            const x = this.random.get() * (Config.map.width - wallRadius * 2) + wallRadius;
-            const y = this.random.get() * (Config.map.height - wallRadius * 2) + wallRadius;
-
-            if (this.collision.outside({x, y, radius: wallRadius})) continue;
-            if (this.wallManager.check({x, y, radius: wallRadius})) continue;
-
-            const overlapsObject = this.objects.some(object =>
-                this.collision.circleCircle({x, y, radius: objectRadius}, object.get())
-            );
-
-            if (overlapsObject) continue;
-
-            const dx = Math.abs(x - centerX);
-            const dy = Math.abs(y - centerY);
-
-            let level;
-
-            if (dx <= areaW / 2 && dy <= areaH / 2) {
-                level = 3;
-            } else if (dx <= spawnW / 2 && dy <= spawnH / 2) {
-                level = 2;
-            } else {
-                level = 1;
-            }
-
-            return {
-                x: x,
-                y: y,
-                level,
-            };
-        }
-
-        return null;
-    }
-
-    target(object) {
-        const { id, x, y, zoom } = object.get();
-
-        const halfWidth = Config.view.width / zoom / 2;
-        const halfHeight = Config.view.height / zoom / 2;
-
-        let nearest = null;
-        let minDistance = Infinity;
-
-        for (const target of this.objects) {
-            const targetData = target.get();
-
-            if (targetData.id === id) continue;
-            if (!targetData.active) continue;
-
-            const dx = targetData.x - x;
-            const dy = targetData.y - y;
-
-            if (Math.abs(dx) > halfWidth) continue;
-            if (Math.abs(dy) > halfHeight) continue;
-
-            const distance = dx * dx + dy * dy;
-
-            if (distance < minDistance) {
-                minDistance = distance;
-                nearest = targetData;
-            }
-        }
-
-        return nearest;
-    }
 }

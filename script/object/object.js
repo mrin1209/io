@@ -11,9 +11,10 @@ import Star from "./shape/star.js";
 import Random from "../core/random.js";
 
 export default class Object {
-    constructor(p, x, y, exp = 0) {
+    constructor(p, x, y, shapeIndex = 0) {
         this.random = new Random();
 
+        this.id = crypto.randomUUID();
         this.p = p;
         this.x = x;
         this.y = y;
@@ -29,6 +30,10 @@ export default class Object {
             zoom: 2.5,
         }
 
+        const direction = this.random.get() * Math.PI * 2;
+        this.rx = Math.cos(direction) * this.object.speed;
+        this.ry = Math.sin(direction) * this.object.speed;
+
         this.shapes = [
             new Circle(p),
             new Triangle(p),
@@ -43,18 +48,13 @@ export default class Object {
         this.shapeIndex = 0;
         this.shape = this.shapes[this.shapeIndex];
 
-        const direction = this.random.get() * Math.PI * 2;
-        this.rx = Math.cos(direction) * this.object.speed;
-        this.ry = Math.sin(direction) * this.object.speed;
-
-        this.id = crypto.randomUUID();
         this.level = 1;
-        this.exp = exp;
-        this.totalExp = exp;
+        this.exp = 0;
+        this.totalExp = 0;
         this.lastShape = false;
 
-        while (this.exp >= this.getRequiredExp()) {
-            this.exp -= this.getRequiredExp();
+        while (this.shapeIndex < shapeIndex) {
+            this.totalExp += this.getRequiredExp()
             this.levelUp();
         }
 
@@ -233,8 +233,8 @@ export default class Object {
                 this.object.health + target.armor
             );
 
-            this.exp += target.totalExp + 50;
-            this.totalExp += target.totalExp + 50;
+            this.exp += target.totalExp + 100;
+            this.totalExp += target.totalExp + 100;
         }
 
         if (target.class === 'tank') {
@@ -253,7 +253,7 @@ export default class Object {
     }
 
     getRequiredExp() {
-        return 32 * Math.pow(2, this.level - 1);
+        return 100 * Math.pow(2, this.level - 1);
     }
 
     levelUp() {

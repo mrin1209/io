@@ -5,18 +5,17 @@ import BulletManager from "../manager/bulletManager.js";
 import TankManager from "../manager/tankManager.js";
 import ObjectManager from "../manager/objectManager.js";
 import WallManager from "../manager/wallManager.js";
-import LogSystem from "../system/log.js";
-import UpgradeSystem from "../system/upgrade.js";
-import UpdateSystem from "../system/update.js";
-import ScoreSystem from "../system/score.js";
-import MapSystem from "../system/map.js";
-import WatchSystem from "../system/watch.js";
+import Log from "../system/log.js";
+import Upgrade from "../system/upgrade.js";
+import Update from "../system/update.js";
+import Score from "../system/score.js";
+import Map from "../system/map.js";
+import Watch from "../system/watch.js";
+import Target from "../system/target.js";
+import Spawn from "../system/spawn.js";
 import Level from "../draw/level.js";
 import Health from "../draw/health.js";
 import Name from "../draw/name.js";
-
-// 死んだらオブジェクトを観戦
-// オブジェクトで死んだ時ターゲットがいればターゲットを観戦
 
 export default class Game {
     constructor(p) {
@@ -25,16 +24,15 @@ export default class Game {
         this.camera = new Camera(this.p);
         this.field = new Field(this.p);
 
+        this.logSystem = new Log(this.p);
+        this.upgradeSystem = new Upgrade(this.p);
+        this.updateSystem = new Update(this.p);
+        this.scoreSystem = new Score(this.p);
+        this.watchSystem = new Watch(this.p);
+        this.targetSystem = new Target(this.p)
+        this.spawnSystem = new Spawn(this.p)
+
         this.wallManager = new WallManager(this.p);
-
-        this.logSystem = new LogSystem(this.p);
-
-        this.upgradeSystem = new UpgradeSystem(this.p);
-        this.updateSystem = new UpdateSystem(this.p);
-
-        this.scoreSystem = new ScoreSystem(this.p);
-
-        this.watchSystem = new WatchSystem(this.p);
 
         this.bulletManager = new BulletManager(
             this.p,
@@ -49,6 +47,8 @@ export default class Game {
             this.scoreSystem,
             this.logSystem,
             this.watchSystem,
+            this.targetSystem,
+            this.spawnSystem,
         );
 
         this.tankManager = new TankManager(
@@ -60,11 +60,11 @@ export default class Game {
             this.scoreSystem,
             this.logSystem,
             this.watchSystem,
+            this.targetSystem,
+            this.spawnSystem,
         );
 
-        this.scoreSystem.tankManager = this.tankManager;
-
-        this.mapSystem = new MapSystem(
+        this.mapSystem = new Map(
             this.p,
             this.wallManager,
             this.tankManager,
@@ -75,6 +75,16 @@ export default class Game {
         this.drawLevel = new Level(this.p);
         this.drawHealth = new Health(this.p);
         this.drawName = new Name(this.p);
+
+        this.scoreSystem.tankManager = this.tankManager;
+
+        this.targetSystem.tankManager = this.tankManager;
+        this.targetSystem.objectManager = this.objectManager;
+        this.targetSystem.wallManager = this.wallManager;
+
+        this.spawnSystem.tankManager = this.tankManager;
+        this.spawnSystem.objectManager = this.objectManager;
+        this.spawnSystem.wallManager = this.wallManager;
 
         this.objectManager.setup();
         this.tankManager.setup();

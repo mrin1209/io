@@ -28,12 +28,12 @@ const Config = {
 
     tank: {
         max: 20,
-        spawn: 0.01,
+        spawn: 1 / 100,
     },
 
     object: {
         max: 400,
-        spawn: 0.01,
+        spawn: 5 / 100,
     },
 
     wall: {
@@ -41,8 +41,8 @@ const Config = {
         margin: 2,
     },
 
-    // seed: 220854,
-    seed: Math.floor(Math.random() * 900000) + 100000,
+    seed: 530914,
+    // seed: Math.floor(Math.random() * 900000) + 100000,
     random: null,
 
     debug: false,

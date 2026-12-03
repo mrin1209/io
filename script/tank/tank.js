@@ -399,7 +399,7 @@ export default class Tank {
         let exp = 0;
 
         if (target.class === 'object') {
-            exp = target.totalExp + 32;
+            exp = target.totalExp + 100;
         }
 
         if (target.class === 'tank') {

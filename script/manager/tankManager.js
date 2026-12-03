@@ -14,7 +14,9 @@ export default class TankManager {
         upgradeSystem,
         scoreSystem,
         logSystem,
-        watchSystem
+        watchSystem,
+        targetSystem,
+        spawnSystem,
     ) {
         this.p = p;
         this.tanks = [];
@@ -26,7 +28,9 @@ export default class TankManager {
         this.scoreSystem = scoreSystem;
         this.logSystem = logSystem;
         this.watchSystem = watchSystem;
-        
+        this.targetSystem = targetSystem;
+        this.spawnSystem = spawnSystem;
+
         this.collision = new Collision();
         this.random = new Random();
 
@@ -60,8 +64,8 @@ export default class TankManager {
 
             if (tank instanceof Cpu) {
                 if (tank.tank.search <= 0) {
-                    tank.setTarget(this.target(tank));
-                    tank.setObject(this.search(tank));
+                    tank.setTarget(this.targetSystem.tanks(tank));
+                    tank.setObject(this.targetSystem.objects(tank));
                 }
 
                 const bullet = tank.shot();
@@ -336,7 +340,7 @@ export default class TankManager {
     }
 
     spawn(name) {
-        const position = this.position();
+        const position = this.spawnSystem.tank();
         if (!position) return false;
 
         if (Config.debug) {
@@ -384,141 +388,5 @@ export default class TankManager {
         this.scoreSystem.set();
 
         return tank;
-    }
-
-    target(tank) {
-        const { x, y, zoom, id } = tank.get();
-
-        const halfWidth = Config.view.width / zoom / 2;
-        const halfHeight = Config.view.height / zoom / 2;
-
-        return this.tanks
-            .filter(target => {
-                const data = target.get();
-
-                if (data.id === id) return false;
-                if (!data.active) return false;
-
-                const dx = data.x - x;
-                const dy = data.y - y;
-
-                if (
-                    Math.abs(dx) > halfWidth ||
-                    Math.abs(dy) > halfHeight
-                ) return false;
-
-                const line = {
-                    x1: x,
-                    y1: y,
-                    x2: data.x,
-                    y2: data.y,
-                };
-
-                if (this.wallManager.walls.some(wall =>
-                    this.collision.lineRect(line, wall)
-                )) return false;
-
-                return true;
-            })
-            .sort((a, b) => {
-                const A = a.get();
-                const B = b.get();
-
-                const distanceA = (A.x - x) ** 2 + (A.y - y) ** 2;
-                const distanceB = (B.x - x) ** 2 + (B.y - y) ** 2;
-
-                return distanceA - distanceB;
-            });
-    }
-
-    search(tank) {
-        const { x, y, zoom, id } = tank.get();
-
-        const halfWidth = Config.view.width / zoom / 2;
-        const halfHeight = Config.view.height / zoom / 2;
-
-        return this.objectManager.objects
-            .filter(target => {
-                const data = target.get();
-
-                if (data.id === id) return false;
-                if (!data.active) return false;
-
-                const dx = data.x - x;
-                const dy = data.y - y;
-
-                if (
-                    Math.abs(dx) > halfWidth ||
-                    Math.abs(dy) > halfHeight
-                ) return false;
-
-                const line = {
-                    x1: x,
-                    y1: y,
-                    x2: data.x,
-                    y2: data.y,
-                };
-
-                if (this.wallManager.walls.some(wall =>
-                    this.collision.lineRect(line, wall)
-                )) return false;
-
-                return true;
-            })
-            .sort((a, b) => {
-                const A = a.get();
-                const B = b.get();
-
-                return B.totalExp - A.totalExp ||
-                    ((A.x - x) ** 2 + (A.y - y) ** 2) -
-                    ((B.x - x) ** 2 + (B.y - y) ** 2);
-            });
-    }
-
-    position() {
-        const maxAttempts = 200;
-
-        const wallRadius = 15;
-        const tankRadius = 400;
-        const objectRadius = 50;
-
-        const margin = Config.wall.margin * Config.view.chunk;
-        const spawnMargin = margin + wallRadius;
-
-        const centerX = Config.map.width / 2;
-        const centerY = Config.map.height / 2;
-
-        const areaW = Config.spawn.width;
-        const areaH = Config.spawn.height;
-
-        for (let i = 0; i < maxAttempts; i++) {
-            const x = this.random.get(spawnMargin, Config.map.width - spawnMargin);
-            const y = this.random.get(spawnMargin, Config.map.height - spawnMargin);
-
-            const insideYellowArea =
-                Math.abs(x - centerX) < areaW / 2 &&
-                Math.abs(y - centerY) < areaH / 2;
-
-            if (insideYellowArea) continue;
-
-            if (this.collision.outside({x, y, radius: wallRadius})) continue;
-            if (this.wallManager.check({x, y, radius: wallRadius})) continue;
-
-            const overlapsTank = this.tanks.some(tank =>
-                this.collision.circleCircle({x, y, radius: tankRadius}, tank.get())
-            );
-
-            const overlapsObject = this.objectManager.objects.some(object =>
-                this.collision.circleCircle({x, y, radius: objectRadius}, object.get())
-            );
-
-            if (overlapsObject) continue;
-
-            if (overlapsTank) continue;
-
-            return { x, y };
-        }
-
-        return null;
     }
 }
