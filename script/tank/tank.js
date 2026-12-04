@@ -18,6 +18,8 @@ export default class Tank {
         this.vy = 0;
         this.rx = 0;
         this.ry = 0;
+        this.mx = 0;
+        this.my = 0;
 
         this.status = new Status();
         this.baseRadius = 15;
@@ -49,8 +51,9 @@ export default class Tank {
                 reload : 36, // 連射速度
                 aim    : 10, // 拡散角度
                 length : 15,  // 砲身長さ
-                radius   : 10, // 砲身太さ
+                radius : 10, // 砲身太さ
                 count  : 1, // 同時発射数
+                drones : [],
                 recoil : 0.1, // 発射反動
             }
         ]
@@ -254,7 +257,7 @@ export default class Tank {
 
     setTargets(tanks) {
         this.targets = tanks ?? [];
-        this.search = 60;
+        this.search = 15;
     }
 
     setTarget(tank) {
@@ -264,6 +267,30 @@ export default class Tank {
 
     setObject(objects) {
         this.objects = objects ?? [];
+        this.search = 15;
+    }
+
+    setZoom(delta) {
+        const zoomSpeed = 0.02;
+        const value = delta < 0 ? zoomSpeed : -zoomSpeed;
+
+        this.tank.zoom += value;
+        this.baseZoom += value;
+    }
+
+    setMouse(x, y) {
+        const zoom = Math.max(
+            this.p.width / (Config.view.width / this.tank.zoom),
+            this.p.height / (Config.view.height / this.tank.zoom)
+        );
+
+        this.mx = this.x + (x - this.p.width / 2) / zoom;
+        this.my = this.y + (y - this.p.height / 2) / zoom;
+    }
+
+    resetMouse() {
+        this.mx = null;
+        this.my = null;
     }
 
     scan(target) {
@@ -285,6 +312,15 @@ export default class Tank {
                 gun.shot = gun.reload;
 
                 const bullet = this.bullet.find(item => item.id === gun.id);
+
+                if (bullet.type === 'drone') {
+                    gun.drones = gun.drones.filter(drone => drone.active);
+
+                    if (gun.drones.length >= 8) {
+                        continue;
+                    }
+                }
+
                 const angle = this.angle + gun.angle * Math.PI / 180;
 
                 for (let i = 0; i < gun.count; i++) {
@@ -301,7 +337,13 @@ export default class Tank {
                     const aim = gun.aim / 2 * Math.PI / 180;
                     const spread = this.random.get(-aim, aim);
 
-                    bullets.push(this.add(x, y, angle + spread, bullet));
+                    const add = this.add(x, y, angle + spread, bullet);
+
+                    if (bullet.type === 'drone') {
+                        gun.drones.push(add);
+                    }
+
+                    bullets.push(add);
                 }
 
                 this.rx = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.rx - Math.cos(angle) * gun.recoil));
@@ -594,13 +636,7 @@ export default class Tank {
                     p.endShape(p.CLOSE);
                     break
                 case 'shotgun':
-                    p.rect(
-                        0,
-                        -gun.radius,
-                        this.tank.radius + gun.length / 2,
-                        gun.radius * 2
-                    );
-
+                    p.rect(0, -gun.radius, this.tank.radius + gun.length / 2, gun.radius * 2);
                     p.beginShape();
                     p.vertex(this.tank.radius + gun.length / 2, -gun.radius);
                     p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
@@ -623,6 +659,18 @@ export default class Tank {
                     p.vertex(this.tank.radius, -gun.radius);
                     p.vertex(this.tank.radius + gun.length, 0);
                     p.vertex(this.tank.radius, gun.radius);
+                    p.vertex(0, this.tank.radius);
+                    p.endShape(p.CLOSE);
+                    break;
+                case 'homing':
+                    p.rect(0, -gun.radius, this.tank.radius + gun.length, gun.radius * 2);
+                    p.circle(this.tank.radius - gun.radius * 0.5, 0, gun.radius * 3,);
+                    break;
+                case 'drone':
+                    p.beginShape();
+                    p.vertex(0, -this.tank.radius);
+                    p.vertex(this.tank.radius + gun.length, -gun.radius);
+                    p.vertex(this.tank.radius + gun.length, gun.radius);
                     p.vertex(0, this.tank.radius);
                     p.endShape(p.CLOSE);
                     break;
@@ -770,6 +818,8 @@ export default class Tank {
             y: this.y,
             vx: this.vx,
             vy: this.vy,
+            mx: this.mx,
+            my: this.my,
             angle: this.angle,
             radius: this.tank.radius,
             zoom: this.tank.zoom,

@@ -71,11 +71,24 @@ export default class Player {
         this.tank.setTarget(target)
     }
 
+    setZoom(delta) {
+        this.tank.setZoom(delta);
+    }
+
+    resetMouse() {
+        this.tank.resetMouse();
+    }
+
+    setMouse(mx, my) {
+        this.tank.setMouse(mx, my);
+    }
+
     get() {
         return this.tank.get();
     }
 
     debug() {
+        return;
         const guns = this.tank.gun;
         const bullets = this.tank.bullet;
 

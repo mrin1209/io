@@ -262,19 +262,21 @@ export default class Game {
         this.scoreSystem.set();
     }
 
-    zoom(delta) {
+    setZoom(delta) {
         if (!Config.debug) return;
         if (!this.tankManager.player) return;
 
-        const zoomSpeed = 0.02;
+        this.tankManager.player.tank.setZoom(delta);
+    }
 
-        if (delta < 0) {
-            this.tankManager.player.tank.tank.zoom += zoomSpeed;
-            this.tankManager.player.tank.baseZoom += zoomSpeed;
-        } else {
-            this.tankManager.player.tank.tank.zoom -= zoomSpeed;
-            this.tankManager.player.tank.baseZoom -= zoomSpeed;
-        }
+    setMouse(mx, my) {
+        if (!this.tankManager.player) return;
+        this.tankManager.player.setMouse(mx, my);
+    }
+
+    resetMouse() {
+        if (!this.tankManager.player) return;
+        this.tankManager.player.resetMouse();
     }
 
     get() {

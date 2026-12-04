@@ -18,7 +18,7 @@ import Diffusion from "../tank/tier3/Wide/Diffusion.js";
 import Assassin from "../tank/tier3/Sniper/Assassin.js";
 import HighSpeed from "../tank/tier3/Sniper/HighSpeed.js";
 import Double from "../tank/tier3/Sniper/Double.js";
-import Trap from "../tank/tier3/Wide/Trap.js";
+import Trap from "../tank/tier3/Single/Trap.js";
 import Penta from "../tank/tier4/Triple/Penta.js";
 import WidePellet from "../tank/tier4/Trio/WidePellet.js";
 import Gatling from "../tank/tier4/Machinegun/Gatling.js";
@@ -53,6 +53,8 @@ import QuadTwin from "../tank/tier4/SideTwin/QuadTwin.js";
 import QuadGunner from "../tank/tier4/SideGunner/QuadGunner.js";
 import BeamSaber from "../tank/tier4/Double/BeamSaber.js";
 import Sakura from "../tank/tier4/Trio/Sakura.js";
+import Homing from "../tank/tier3/Single/Homing.js";
+import Drone from "../tank/tier3/Single/Drone.js";
 
 const Tanks = {
     tier1: {
@@ -64,9 +66,16 @@ const Tanks = {
             Side: Side,
             Wide: Wide,
             Sniper: Sniper,
-        }
+            Single: Single,
+        },
     },
     tier3: {
+        Single: {
+            Homing: Homing,
+            Drone: Drone,
+            Trap: Trap,
+            // Smash: Smash,
+        },
         Twin: {
             Triple : Triple,
             Trio: Trio,
@@ -83,7 +92,7 @@ const Tanks = {
             Gunner: Gunner,
             Diffusion: Diffusion,
             Shotgun: Shotgun,
-            Trap: Trap,
+            
         },
         Sniper: {
             Assassin: Assassin,
@@ -115,7 +124,6 @@ const Tanks = {
             Focus: Focus,
             Penta: Penta,
             ShotRifle: ShotRifle,
-            Deadeye: Deadeye,
         },
         Quad: {
             Octopus: Octopus,
@@ -169,7 +177,7 @@ const Tanks = {
             Deadeye: Deadeye,
             Speedstar: Speedstar,
             Burst: Burst,
-            Focus: Focus,
+            Homing: Homing,
         },
         Double: {
             Third: Third,
@@ -179,9 +187,9 @@ const Tanks = {
         },
         HighSpeed: {
             Speedstar: Speedstar,
+            Deadeye: Deadeye,
             Third: Third,
             Burst: Burst,
-            Focus: Focus,
         },
         Trap: {
             Tritrap: Tritrap,
@@ -189,6 +197,9 @@ const Tanks = {
             MicroTrap: MicroTrap,
             Hybrid: Hybrid,
         },
+        Drone: {
+            Handler: Handler,
+        }
     },
     // tier5: {
     //     // Converge

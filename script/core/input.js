@@ -11,15 +11,16 @@ export default class Input {
     }
 
     released(x, y) {
-
+        this.game.resetMouse();
     }
 
     mouseIsPressed(mx, my) {
         this.game.shot(mx, my);
+        this.game.setMouse(mx, my);
     }
 
     mouseWheel(delta) {
-        this.game.zoom(delta);
+        this.game.setZoom(delta);
     }
 
     keyPressed(key) {
