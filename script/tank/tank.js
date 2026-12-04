@@ -79,7 +79,6 @@ export default class Tank {
         this.updateToken = 0;
         this.tier = 1;
 
-        this.previewColor = Color.blue;
         this.previewScale = 1;
 
         this.active = true;

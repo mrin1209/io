@@ -39,8 +39,6 @@ export default class BeamSaber extends Tank {
             }
         ]
 
-        this.previewColor = Color.green;
-
         super.setup(param);
     }
 }

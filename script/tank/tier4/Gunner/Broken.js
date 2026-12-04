@@ -23,8 +23,6 @@ export default class Broken extends Tank {
             }
         ]
 
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

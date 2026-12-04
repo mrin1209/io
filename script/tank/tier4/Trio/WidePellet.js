@@ -33,8 +33,6 @@ export default class WidePellet extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

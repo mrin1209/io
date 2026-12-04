@@ -45,8 +45,6 @@ export default class Diffusion extends Tank {
             }
         ]
 
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

@@ -29,8 +29,6 @@ export default class Trap extends Tank {
             }
         ]
 
-        this.previewColor = Color.green;
-
         super.setup(param);
     }
 

@@ -35,8 +35,6 @@ export default class Gardener extends Tank {
             range: range,
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

@@ -29,8 +29,6 @@ export default class Octopus extends Tank {
             }
         ]
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

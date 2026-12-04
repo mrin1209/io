@@ -33,8 +33,6 @@ export default class Rocket extends Tank {
             penetration : power, // 弾丸攻撃力
         }));
 
-        this.previewColor = Color.green;
-
         super.setup(param);
     }
 }

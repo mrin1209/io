@@ -35,8 +35,6 @@ export default class ShotRifle extends Tank {
             duration: 100, // 初速持続時間
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

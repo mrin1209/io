@@ -31,8 +31,6 @@ export default class Crown extends Tank {
             type: 'normal',
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

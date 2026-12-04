@@ -28,7 +28,6 @@ export default class Speedstar extends Tank {
                 recoil : 0.3, // 着弾反動
             }
         ]
-        this.previewColor = Color.yellow;
 
         super.setup(param);
     }

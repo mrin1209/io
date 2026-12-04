@@ -31,8 +31,6 @@ export default class Trio extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

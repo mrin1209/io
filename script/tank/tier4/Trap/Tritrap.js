@@ -32,8 +32,6 @@ export default class Tritrap extends Tank {
             }
         ]
 
-        this.previewColor = Color.green;
-
         super.setup(param);
     }
 

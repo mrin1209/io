@@ -35,8 +35,6 @@ export default class Mix extends Tank {
             recoil : recoil, // 着弾反動
         }));
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

@@ -31,8 +31,6 @@ export default class Hitting extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 

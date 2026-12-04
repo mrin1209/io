@@ -28,8 +28,6 @@ export default class HighSpeed extends Tank {
                 recoil : 0.2, // 発射反動
             }
         ]
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

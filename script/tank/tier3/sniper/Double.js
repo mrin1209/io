@@ -27,8 +27,6 @@ export default class Double extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

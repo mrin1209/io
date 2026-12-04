@@ -33,8 +33,6 @@ export default class Penta extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

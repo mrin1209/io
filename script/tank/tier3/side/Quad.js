@@ -18,8 +18,6 @@ export default class Quad extends Tank {
             type: 'normal',
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

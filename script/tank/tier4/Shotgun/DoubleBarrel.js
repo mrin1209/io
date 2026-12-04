@@ -37,8 +37,6 @@ export default class DoubleBarrel extends Tank {
             range: range,
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

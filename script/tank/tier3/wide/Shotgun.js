@@ -31,8 +31,6 @@ export default class Shotgun extends Tank {
             range: range,
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

@@ -48,8 +48,6 @@ export default class MicroShot extends Tank {
             range: range,
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

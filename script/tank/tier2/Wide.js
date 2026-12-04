@@ -22,8 +22,6 @@ export default class Wide extends Tank {
             }
         ]
 
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

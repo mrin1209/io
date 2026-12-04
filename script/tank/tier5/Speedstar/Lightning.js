@@ -28,8 +28,6 @@ export default class Lightning extends Tank {
                 recoil : 0.4, // 着弾反動
             }
         ]
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

@@ -16,8 +16,6 @@ export default class Side extends Tank {
             type: 'normal',
         }));
 
-        this.previewColor = Color.red;
-
         super.setup(param);
     }
 }

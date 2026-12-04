@@ -57,8 +57,6 @@ export default class Hybrid extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

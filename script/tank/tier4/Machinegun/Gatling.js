@@ -37,8 +37,6 @@ export default class Gatling extends Tank {
             }
         ]
 
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

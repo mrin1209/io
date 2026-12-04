@@ -28,8 +28,6 @@ export default class Third extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

@@ -77,13 +77,22 @@ export default class Upgrade {
         p.push();
         p.resetMatrix();
 
+        const colors = [
+            Color.blue,
+            Color.red,
+            Color.yellow,
+            Color.green,
+        ];
+
         this.tanks.forEach((tank, index) => {
             const x = (p.width - total) / 2 + index * (this.layout.width + this.layout.gap);
             const y = this.layout.padding;
 
+            const color = colors[index % 4];
+
             p.stroke(Color.upgrade.stroke);
             p.strokeWeight(this.layout.strokeWeight);
-            p.fill(tank.previewColor.fill);
+            p.fill(color.fill);
             p.rect(
                 x,
                 y,

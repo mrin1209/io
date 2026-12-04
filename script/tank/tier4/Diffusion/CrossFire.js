@@ -44,8 +44,6 @@ export default class CrossFire extends Tank {
             }
         ]
 
-        this.previewColor = Color.yellow;
-
         super.setup(param);
     }
 }

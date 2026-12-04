@@ -28,8 +28,6 @@ export default class Twin extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

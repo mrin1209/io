@@ -33,8 +33,6 @@ export default class MegaTrap extends Tank {
             }
         ]
 
-        this.previewColor = Color.green;
-
         super.setup(param);
     }
 

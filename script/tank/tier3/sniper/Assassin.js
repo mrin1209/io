@@ -33,8 +33,6 @@ export default class Assassin extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

@@ -47,8 +47,6 @@ export default class Sakura extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

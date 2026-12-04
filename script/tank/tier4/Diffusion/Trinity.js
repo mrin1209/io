@@ -26,8 +26,6 @@ export default class Trinity extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

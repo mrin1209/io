@@ -30,8 +30,6 @@ export default class Triple extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

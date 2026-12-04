@@ -35,8 +35,6 @@ export default class MicroTrap extends Tank {
             }
         ]
 
-        this.previewColor = Color.blue;
-
         super.setup(param);
     }
 }

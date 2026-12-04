@@ -27,8 +27,6 @@ export default class Launcher extends Tank {
             }
         ]
 
-        this.previewColor = Color.green;
-
         super.setup(param);
     }
 }
