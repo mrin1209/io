@@ -73,6 +73,10 @@ export default class TankManager {
                 if (bullet) {
                     this.bulletManager.add(bullet);
                 }
+            } else {
+                if (tank.tank.search <= 0) {
+                    tank.setTarget(this.targetSystem.tank(tank));
+                }
             }
         }
 
@@ -340,12 +344,22 @@ export default class TankManager {
     }
 
     spawn(name) {
-        const position = this.spawnSystem.tank();
-        if (!position) return false;
+        let position = this.spawnSystem.tank();
 
         if (Config.debug) {
-            position.x = Config.map.width / 2 - 100;
-            position.y = Config.map.height / 2;
+            if (name) {
+                position = {
+                    x: Config.map.width / 2,
+                    y: Config.map.height / 2,
+                };
+            } else {
+                position = {
+                    x: Config.map.width / 2 - 100,
+                    y: Config.map.height / 2,
+                };
+            }
+        } else {
+            if (!position) return false;
         }
 
         let tank;

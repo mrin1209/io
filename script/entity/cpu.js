@@ -295,7 +295,7 @@ export default class Cpu {
     }
 
     setTarget(target) {
-        this.tank.setTarget(target)
+        this.tank.setTargets(target)
     }
 
     setObject(target) {

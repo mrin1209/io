@@ -5,8 +5,6 @@ export default class Trap {
         p,
         x,
         y,
-        vx,
-        vy,
         angle,
         speed,
         range,

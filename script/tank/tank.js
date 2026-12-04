@@ -59,6 +59,7 @@ export default class Tank {
             {
                 id: 1,
                 speed  : 4, // 弾丸速度
+                homing  : 180, // 追尾
                 armor  : 20, // 弾丸耐久力
                 power  : 20, // 攻撃力
                 penetration : 20, // 弾丸攻撃力
@@ -251,10 +252,14 @@ export default class Tank {
             : this.ry - Math.sign(this.ry) * this.tank.deceleration;
     }
 
-    setTarget(tanks) {
+    setTargets(tanks) {
         this.targets = tanks ?? [];
-
         this.search = 60;
+    }
+
+    setTarget(tank) {
+        this.target = tank ?? null;
+        this.search = 15;
     }
 
     setObject(objects) {
@@ -317,6 +322,7 @@ export default class Tank {
             angle,
             this,
             this.name,
+            this.target,
             {
                 ...bullet,
             },

@@ -155,7 +155,7 @@ export default class Target {
 
             if (distance < minDistance) {
                 minDistance = distance;
-                nearest = targetData;
+                nearest = target;
             }
         }
 

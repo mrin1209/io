@@ -1,5 +1,6 @@
 import Normal from "./type/normal.js";
 import Trap from "./type/trap.js";
+import Homing from "./type/homing.js";
 
 export default class Bullet {
     constructor(
@@ -11,6 +12,7 @@ export default class Bullet {
         angle,
         owner,
         name,
+        target,
         config
     ) {
         this.p = p;
@@ -24,26 +26,55 @@ export default class Bullet {
         this.recoil = config.recoil;
 
         this.type = config.type;
-        this.types = {
-            normal: Normal,
-            trap: Trap,
-        };
 
-        const BulletClass = this.types[config.type];
+        switch (this.type) {
+            case 'normal':
+                this.bullet = new Normal(
+                    p,
+                    x,
+                    y,
+                    vx,
+                    vy,
+                    angle,
+                    config.speed,
+                    config.range,
+                    config.duration,
+                    config.deceleration,
+                    config.radius,
+                );
+                break;
+            case 'trap':
+                this.bullet = new Trap(
+                    p,
+                    x,
+                    y,
+                    angle,
+                    config.speed,
+                    config.range,
+                    config.duration,
+                    config.deceleration,
+                    config.radius,
+                );
+                break;
+            case 'homing':
+                this.bullet = new Homing(
+                    p,
+                    x,
+                    y,
+                    angle,
+                    target,
+                    config.speed,
+                    config.homing,
+                    config.range,
+                    config.duration,
+                    config.deceleration,
+                    config.radius,
+                );
+                break;
+        }
 
-        this.bullet = new BulletClass(
-            p,
-            x,
-            y,
-            vx,
-            vy,
-            angle,
-            config.speed,
-            config.range,
-            config.duration,
-            config.deceleration,
-            config.radius,
-        )
+
+
 
         this.invincible = 0;
         this.active = true;

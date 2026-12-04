@@ -67,6 +67,10 @@ export default class Player {
         if (!this.tank.update(item)) return false;
     }
 
+    setTarget(target) {
+        this.tank.setTarget(target)
+    }
+
     get() {
         return this.tank.get();
     }
