@@ -29,6 +29,11 @@ export default class Drone {
 
     move() {
         const owner = this.owner.get();
+
+        if (!owner?.active) {
+            return false;
+        }
+
         const target = this.target?.get();
 
         this.mx = owner.mx;

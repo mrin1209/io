@@ -51,6 +51,12 @@ export default class Player {
     upgrade(TankClass) {
         if (!this.tank.upgrade()) return false;
 
+        for (const gun of this.tank.gun) {
+            for (const drone of gun.drones) {
+                drone.active = false;
+            }
+        }
+
         this.tank = new TankClass({
             p: this.p,
             ...this.get()

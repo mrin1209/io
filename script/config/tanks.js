@@ -55,6 +55,7 @@ import BeamSaber from "../tank/tier4/Double/BeamSaber.js";
 import Sakura from "../tank/tier4/Trio/Sakura.js";
 import Homing from "../tank/tier3/Single/Homing.js";
 import Drone from "../tank/tier3/Single/Drone.js";
+import Handler from "../tank/tier4/Drone/Handler.js";
 
 const Tanks = {
     tier1: {
