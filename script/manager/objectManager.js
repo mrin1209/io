@@ -204,7 +204,7 @@ export default class ObjectManager {
                 random -= weights[i];
 
                 if (random < 0) {
-                    exp = candidates[i];
+                    index = candidates[i];
                     break;
                 }
             }

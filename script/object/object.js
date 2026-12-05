@@ -57,6 +57,7 @@ export default class Object {
 
             while (this.exp >= this.getRequiredExp()) {
                 this.exp -= this.getRequiredExp();
+                this.levelUp();
             }
         } else {
             this.exp = 0;
