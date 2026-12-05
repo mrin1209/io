@@ -18,7 +18,7 @@ export default class DoubleBarrel extends Tank {
             ...this.gun[0],
             id: id,
             y: y,
-            reload: 72,
+            reload: 108,
             aim: aim,
             length: 20,
             radius : 7.5,

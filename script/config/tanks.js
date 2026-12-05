@@ -1,61 +1,102 @@
+// Tier 1
 import Single from "../tank/tier1/Single.js";
+
+// Tier 2
 import Twin from "../tank/tier2/twin.js";
 import Side from "../tank/tier2/side.js";
 import Wide from "../tank/tier2/wide.js";
 import Sniper from "../tank/tier2/Sniper.js";
+
+// Tier 3 - Single
+import Homing from "../tank/tier3/Single/Homing.js";
+import Drone from "../tank/tier3/Single/Drone.js";
+import Trap from "../tank/tier3/Single/Trap.js";
+
+// Tier 3 - Twin
 import Triple from "../tank/tier3/Twin/Triple.js";
 import Trio from "../tank/tier3/Twin/Trio.js";
 import Machinegun from "../tank/tier3/Twin/Machinegun.js";
 import Hitting from "../tank/tier3/Twin/Hitting.js";
+
+// Tier 3 - Side
 import Quad from "../tank/tier3/Side/Quad.js";
 import SideTwin from "../tank/tier3/Side/SideTwin.js";
 import SideGunner from "../tank/tier3/Side/SideGunner.js";
 import Rocket from "../tank/tier3/Side/Rocket.js";
+
+// Tier 3 - Wide
 import Gunner from "../tank/tier3/Wide/Gunner.js";
-import Shotgun from "../tank/tier3/Wide/Shotgun.js";
-import Cannon from "../tank/tier3/Sniper/Cannon.js";
 import Diffusion from "../tank/tier3/Wide/Diffusion.js";
+import Shotgun from "../tank/tier3/Wide/Shotgun.js";
+
+// Tier 3 - Sniper
 import Assassin from "../tank/tier3/Sniper/Assassin.js";
 import HighSpeed from "../tank/tier3/Sniper/HighSpeed.js";
+import Cannon from "../tank/tier3/Sniper/Cannon.js";
 import Double from "../tank/tier3/Sniper/Double.js";
-import Trap from "../tank/tier3/Single/Trap.js";
+
+// Tier 4 - Triple
 import Penta from "../tank/tier4/Triple/Penta.js";
+
+// Tier 4 - Trio
 import WidePellet from "../tank/tier4/Trio/WidePellet.js";
-import Gatling from "../tank/tier4/Machinegun/Gatling.js";
-import Octopus from "../tank/tier4/Quad/Octopus.js"
-import Booster from "../tank/tier4/Rocket/Booster.js"
-import ShotRifle from "../tank/tier4/Shotgun/ShotRifle.js"
-import DoubleBarrel from "../tank/tier4/Shotgun/DoubleBarrel.js"
-import MicroShot from "../tank/tier4/Shotgun/MicroShot.js"
-import Gardener from "../tank/tier4/Shotgun/Gardener.js"
-import Crown from "../tank/tier5/Octopus/Crown.js";
-import Mix from "../tank/tier4/Diffusion/Mix.js";
-import Third from "../tank/tier4/Double/Third.js";
-import Burst from "../tank/tier4/Double/Burst.js";
-import CrossFire from "../tank/tier4/Diffusion/CrossFire.js";
-import Trinity from "../tank/tier4/Diffusion/Trinity.js";
-import Focus from "../tank/tier4/Hitting/Focus.js";
-import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
-import Oneshot from "../tank/tier5/Deadeye/Oneshot.js";
-import Laser from "../tank/tier5/Third/Laser.js";
-import Speedstar from "../tank/tier4/HighSpeed/Speedstar.js"
-import Lightning from "../tank/tier5/Speedstar/Lightning.js"
-import Broken from "../tank/tier4/Gunner/Broken.js"
-import Tritrap from "../tank/tier4/Trap/Tritrap.js"
-import Launcher from "../tank/tier4/Cannon/Launcher.js"
-import Destroy from "../tank/tier5/Launcher/Destroy.js"
-import Blitz from "../tank/tier5/Burst/Blitz.js"
-import Hybrid from "../tank/tier4/Trap/Hybrid.js";
-import MegaTrap from "../tank/tier4/Trap/MegaTrap.js";
-import MicroTrap from "../tank/tier4/Trap/MicroTrap.js";
 import Spread from "../tank/tier4/Trio/Spread.js";
+import Sakura from "../tank/tier4/Trio/Sakura.js";
+
+// Tier 4 - Machinegun
+import Gatling from "../tank/tier4/Machinegun/Gatling.js";
+
+// Tier 4 - Hitting
+import Focus from "../tank/tier4/Hitting/Focus.js";
+import ShotRifle from "../tank/tier4/Shotgun/ShotRifle.js";
+
+// Tier 4 - Quad
+import Octopus from "../tank/tier4/Quad/Octopus.js";
 import QuadTwin from "../tank/tier4/SideTwin/QuadTwin.js";
 import QuadGunner from "../tank/tier4/SideGunner/QuadGunner.js";
+import Booster from "../tank/tier4/Rocket/Booster.js";
+import Tritrap from "../tank/tier4/Trap/Tritrap.js";
+
+// Tier 4 - Gunner
+import Broken from "../tank/tier4/Gunner/Broken.js";
+import Trinity from "../tank/tier4/Diffusion/Trinity.js";
+import CrossFire from "../tank/tier4/Diffusion/CrossFire.js";
+import Gardener from "../tank/tier4/Shotgun/Gardener.js";
+
+// Tier 4 - Shotgun
+import DoubleBarrel from "../tank/tier4/Shotgun/DoubleBarrel.js";
+import MicroShot from "../tank/tier4/Shotgun/MicroShot.js";
+
+// Tier 4 - Cannon
+import Launcher from "../tank/tier4/Cannon/Launcher.js";
+import Mix from "../tank/tier4/Diffusion/Mix.js";
+import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
+import MegaTrap from "../tank/tier4/Trap/MegaTrap.js";
+
+// Tier 4 - Diffusion
+import Third from "../tank/tier4/Double/Third.js";
+
+// Tier 4 - Assassin
+import Speedstar from "../tank/tier4/HighSpeed/Speedstar.js";
+import Burst from "../tank/tier4/Double/Burst.js";
+
+// Tier 4 - Double
 import BeamSaber from "../tank/tier4/Double/BeamSaber.js";
-import Sakura from "../tank/tier4/Trio/Sakura.js";
-import Homing from "../tank/tier3/Single/Homing.js";
-import Drone from "../tank/tier3/Single/Drone.js";
+
+// Tier 4 - Trap
+import Hybrid from "../tank/tier4/Trap/Hybrid.js";
+import MicroTrap from "../tank/tier4/Trap/MicroTrap.js";
+
+// Tier 4 - Drone
 import Handler from "../tank/tier4/Drone/Handler.js";
+
+// Tier 5
+import Crown from "../tank/tier5/Octopus/Crown.js";
+import Oneshot from "../tank/tier5/Deadeye/Oneshot.js";
+import Laser from "../tank/tier5/Third/Laser.js";
+import Lightning from "../tank/tier5/Speedstar/Lightning.js";
+import Destroy from "../tank/tier5/Launcher/Destroy.js";
+import Blitz from "../tank/tier5/Burst/Blitz.js";
 
 const Tanks = {
     tier1: {
@@ -75,7 +116,7 @@ const Tanks = {
             Homing: Homing,
             Drone: Drone,
             Trap: Trap,
-            // Smash: Smash,
+            Smash: Smash,
         },
         Twin: {
             Triple : Triple,

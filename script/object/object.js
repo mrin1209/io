@@ -233,17 +233,12 @@ export default class Object {
 
         this.object.health = Math.min(
             this.shape.armor,
-            this.object.health + 0.1
+            this.object.health + this.shape.armor / 300
         );
     }
 
     kill(target) {
         if (target.class === 'object') {
-            this.object.health = Math.min(
-                this.shape.armor,
-                this.object.health + target.armor
-            );
-
             this.exp += target.totalExp + 100;
             this.totalExp += target.totalExp + 100;
         }
@@ -276,12 +271,8 @@ export default class Object {
             this.shape.penetration += 10;
             this.shape.radius += 2;
         } else {
-            const armor = this.shape.armor;
-
             this.shapeIndex++;
             this.shape = this.shapes[this.shapeIndex];
-
-            this.object.health += this.shape.armor - armor;
         }
     }
 
