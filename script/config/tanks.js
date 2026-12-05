@@ -102,6 +102,10 @@ import Spike from "../tank/tier4/Smash/Spike.js";
 import Stealth from "../tank/tier4/Assassin/Stealth.js";
 import Landmine from "../tank/tier4/Smash/Landmine.js";
 import Phantom from "../tank/tier4/Drone/Phantom.js";
+import Seeker from "../tank/tier4/Homing/Seeker.js";
+import Hunter from "../tank/tier4/Homing/Hunter.js";
+import LockOn from "../tank/tier4/Homing/LockOn.js";
+import Radar from "../tank/tier4/Homing/Radar.js";
 
 const Tanks = {
     tier1: {
@@ -239,7 +243,10 @@ const Tanks = {
             // Burst: Burst,
         },
         Homing: {
-
+            Hunter: Hunter,
+            LockOn: LockOn,
+            Seeker: Seeker,
+            Radar: Radar,
         },
         Drone: {
             Handler: Handler,

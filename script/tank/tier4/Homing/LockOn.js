@@ -1,0 +1,39 @@
+import Tank from "../../tank.js";
+import Color from "../../../config/color.js";
+
+export default class LockOn extends Tank {
+    constructor(param) {
+        super(param);
+
+        this.gun = [
+            [8, 30, 17.5],
+            [-8, -30, 17.5],
+            [4, 10, 20],
+            [-4, -10, 20],
+        ].map(([y, angle,length]) => ({
+            ...this.gun[0],
+            y: y,
+            angle: angle,
+            reload : 36, // 連射速度
+            aim    : 20, // 拡散角度
+            length: length,
+            radius   : 4, // 砲身太さ
+            recoil: 0.1 / 4 / 2, // 発射反動
+            type: "homing",
+        }));
+
+        this.bullet = [
+            {
+                ...this.bullet[0],
+                armor  : 20 / 4 / 2, // 弾丸耐久力
+                power  : 20 / 4 / 2, // 攻撃力
+                penetration : 20 / 4 / 2, // 弾丸攻撃力
+                radius   : 4, // 弾丸半径
+                recoil : 0.1 / 4 / 2, // 着弾反動
+                type: 'homing',
+            }
+        ]
+
+        super.setup(param);
+    }
+}
