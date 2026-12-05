@@ -130,7 +130,7 @@ export default class Tank {
 
         const health = param.health;
 
-        for (let i = 0; i < (param.level ?? 0); i++) {
+        for (let i = 0; i < (param.level - 1 ?? 0); i++) {
             this.levelUp(false);
         }
 
@@ -497,7 +497,7 @@ export default class Tank {
             this.tank.regeneration = Math.round((this.tank.regeneration - 2.4) * 100) / 100;
             this.tank.heal = Math.round((this.tank.heal + 0.002) * 1000) / 1000;
 
-            if (token && this.level <= 40) {
+            if (token && this.level <= 45) {
                 this.updateToken++;
 
                 if (this.level % 10 === 0) {
@@ -513,7 +513,7 @@ export default class Tank {
         this.tier++;
 
         if (this.level < (this.tier - 1) * 10) {
-            this.level = ((this.tier - 1) * 10) - 1;
+            this.level = ((this.tier - 1) * 10);
         }
 
         return true;

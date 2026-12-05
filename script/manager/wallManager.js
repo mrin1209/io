@@ -19,9 +19,7 @@ export default class WallManager {
         this.columns = Math.floor(this.mapWidth / this.chunk);
         this.rows = Math.floor(this.mapHeight / this.chunk);
 
-        if (!Config.debug) {
-            this.generate();
-        }
+        this.generate();
     }
 
     generate() {
