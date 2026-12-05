@@ -41,7 +41,7 @@ const Config = {
         spawn: 10 / 100,
     },
 
-    // seed: 629504,
+    // seed: 120143,
     seed: Math.floor(Math.random() * 900000) + 100000,
     random: null,
 

@@ -19,6 +19,10 @@ export default class Input {
         this.game.setMouse(mx, my);
     }
 
+    mouseIsReleased(mx, my) {
+        this.game.shot(mx, my);
+    }
+
     mouseWheel(delta) {
         this.game.setZoom(delta);
     }

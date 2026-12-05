@@ -304,14 +304,20 @@ export default class Tank {
             Math.abs(dy) <= halfHeight;
     }
 
-    shot() {
+    shot(mx, my) {
         const bullets = [];
 
         for (const gun of this.gun) {
             if (gun.shot <= 0  && this.active) {
-                gun.shot = gun.reload;
-
                 const bullet = this.bullet.find(item => item.id === gun.id);
+
+                if (!mx && !my) {
+                    if (bullet.type !== 'drone') {
+                        return
+                    }
+                }
+
+                gun.shot = gun.reload;
 
                 if (bullet.type === 'drone') {
                     gun.drones = gun.drones.filter(drone => drone.active);

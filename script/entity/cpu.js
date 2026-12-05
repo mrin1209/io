@@ -208,41 +208,43 @@ export default class Cpu {
     shot() {
         const target = this.tank.target?.get() ?? this.tank.object?.get();
 
-        if (!target?.active) return false;
+        if (target && target.active) {
+            const dx = target.x - this.tank.x;
+            const dy = target.y - this.tank.y;
 
-        const dx = target.x - this.tank.x;
-        const dy = target.y - this.tank.y;
+            const vx = (target.owner?.vx ?? 0) - this.tank.vx;
+            const vy = (target.owner?.vy ?? 0) - this.tank.vy;
 
-        const vx = (target.owner?.vx ?? 0) - this.tank.vx;
-        const vy = (target.owner?.vy ?? 0) - this.tank.vy;
+            const a = vx * vx + vy * vy - this.tank.bullet[0].speed * this.tank.bullet[0].speed;
+            const b = 2 * (dx * vx + dy * vy);
+            const c = dx * dx + dy * dy;
 
-        const a = vx * vx + vy * vy - this.tank.bullet[0].speed * this.tank.bullet[0].speed;
-        const b = 2 * (dx * vx + dy * vy);
-        const c = dx * dx + dy * dy;
+            const discriminant = b * b - 4 * a * c;
 
-        const discriminant = b * b - 4 * a * c;
+            let time = 0;
 
-        let time = 0;
+            if (Math.abs(a) < 0.000001) {
+                if (b < 0) time = -c / b;
+            } else if (discriminant >= 0) {
+                const t1 = (-b - Math.sqrt(discriminant)) / (2 * a);
+                const t2 = (-b + Math.sqrt(discriminant)) / (2 * a);
 
-        if (Math.abs(a) < 0.000001) {
-            if (b < 0) time = -c / b;
-        } else if (discriminant >= 0) {
-            const t1 = (-b - Math.sqrt(discriminant)) / (2 * a);
-            const t2 = (-b + Math.sqrt(discriminant)) / (2 * a);
+                const times = [t1, t2].filter(t => t > 0);
 
-            const times = [t1, t2].filter(t => t > 0);
+                time = times.length ? Math.min(...times) : 0;
+            }
 
-            time = times.length ? Math.min(...times) : 0;
+            const angle = Math.atan2(
+                dy + vy * time,
+                dx + vx * time
+            );
+
+            this.rotate(angle, 10);
+
+            return this.tank.shot(target.x, target.y);
+        } else {
+            return this.tank.shot(null, null);
         }
-
-        const angle = Math.atan2(
-            dy + vy * time,
-            dx + vx * time
-        );
-
-        this.rotate(angle, 10);
-
-        return this.tank.shot(target.x, target.y);
     }
 
     rotate(angle, speed) {

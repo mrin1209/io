@@ -19,6 +19,8 @@ new p5((p) => {
 
         if (p.mouseIsPressed) {
             input.mouseIsPressed(p.mouseX, p.mouseY);
+        } else {
+            input.mouseIsReleased(null, null);
         }
 
         if (p.keyIsPressed) {

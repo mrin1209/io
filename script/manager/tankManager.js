@@ -273,7 +273,7 @@ export default class TankManager {
                     watchData.type === 'player' ||
                     !watchData.active
                 ) {
-                    const tank = this.watchSystem.setWatch();
+                    const tank = this.watchSystem.setWatch(this.tanks);
                     if (tank) {
                         this.logSystem.watch(tank.get());
                     }
