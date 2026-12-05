@@ -34,8 +34,6 @@ export default class Drone {
             return false;
         }
 
-        const target = this.target?.get();
-
         this.mx = owner.mx;
         this.my = owner.my;
 
@@ -45,7 +43,8 @@ export default class Drone {
         if (this.mx && this.my) {
             x = this.mx;
             y = this.my;
-        } else if (target?.active && target.tank.transparent > 0) {
+        } else if (this.target && this.target.get().active && this.target.get().transparent > 0) {
+            const target = this.target.get();
             x = target.x;
             y = target.y;
         } else {

@@ -786,8 +786,9 @@ export default class Tank {
         for (const gun of this.gun) {
             switch (gun.type) {
                 case 'auto':
-                    if (this.target) {
-                        p.rotate(Math.atan2(this.target.y - this.y, this.target.x - this.x) - this.angle);
+                    if (this.target && this.target.get().active && this.target.get().transparent > 0) {
+                        const target = this.target.get();
+                        p.rotate(Math.atan2(target.y - this.y, target.x - this.x) - this.angle);
                     }
                     p.rect(0, -7.5, this.tank.radius, 15);
                     p.circle(0, 0, 20);
