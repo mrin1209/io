@@ -615,6 +615,7 @@ export default class Tank {
 
     draw() {
         const p = this.p;
+        const ctx = p.drawingContext;
 
         p.push();
 
@@ -623,6 +624,29 @@ export default class Tank {
         p.scale(this.previewScale);
 
         p.rectMode(p.CORNER);
+
+        ctx.save();
+        ctx.beginPath();
+
+        const clipSize = this.tank.radius * 4 + 1000;
+
+        ctx.rect(
+            -clipSize,
+            -clipSize,
+            clipSize * 2,
+            clipSize * 2
+        );
+
+        ctx.arc(
+            0,
+            0,
+            this.tank.radius,
+            0,
+            Math.PI * 2,
+            true
+        );
+
+        ctx.clip();
 
         p.stroke(...Color.gun.border, this.tank.transparent);
         p.strokeWeight(3);
@@ -666,7 +690,7 @@ export default class Tank {
                     p.vertex(this.tank.radius, gun.radius);
                     p.vertex(0, gun.radius);
                     p.endShape(p.CLOSE);
-                    break
+                    break;
                 case 'shotgun':
                     p.rect(0, -gun.radius, this.tank.radius + gun.length / 2, gun.radius * 2);
                     p.beginShape();
@@ -696,7 +720,7 @@ export default class Tank {
                     break;
                 case 'homing':
                     p.rect(0, -gun.radius, this.tank.radius + gun.length, gun.radius * 2);
-                    p.circle(this.tank.radius - gun.radius * 0.5, 0, gun.radius * 3,);
+                    p.circle(this.tank.radius - gun.radius * 0.5, 0, gun.radius * 3);
                     break;
                 case 'drone':
                     p.beginShape();
@@ -739,28 +763,20 @@ export default class Tank {
                     }
                     p.endShape(p.CLOSE);
                     break;
-                case 'landmine' :
+                case 'landmine':
                     p.fill(...Color.gun.border, this.tank.transparent);
                     p.noStroke();
-                    p.circle(
-                        0,
-                        0,
-                        (this.tank.radius * 2) + (gun.length * 2) + 3,
-                    );
+                    p.circle(0, 0, (this.tank.radius * 2) + (gun.length * 2) + 3);
+                    break;
             }
             p.pop();
         }
+        ctx.restore();
 
         p.stroke(...this.color.border, this.tank.transparent);
         p.strokeWeight(3);
         p.fill(...this.color.fill, this.tank.transparent);
-
-        p.circle(
-            0,
-            0,
-            this.tank.radius * 2,
-        );
-
+        p.circle(0, 0, this.tank.radius * 2);
         p.pop();
     }
 
