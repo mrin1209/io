@@ -183,7 +183,10 @@ export default class Tank {
 
     move(x, y, wallManager) {
         if (x || y) {
-            this.tank.transparentCount = this.tank.transparentTimer;
+            this.tank.transparentCount = Math.min(
+                this.tank.transparentCount + 2,
+                this.tank.transparentTimer
+            );
         }
 
         const dx = x * this.tank.speed;
@@ -734,9 +737,16 @@ export default class Tank {
                                 : radius)
                         );
                     }
-
                     p.endShape(p.CLOSE);
                     break;
+                case 'landmine' :
+                    p.fill(...Color.gun.border, this.tank.transparent);
+                    p.noStroke();
+                    p.circle(
+                        0,
+                        0,
+                        (this.tank.radius * 2) + (gun.length * 2) + 3,
+                    );
             }
             p.pop();
         }

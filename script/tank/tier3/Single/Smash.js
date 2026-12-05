@@ -14,7 +14,6 @@ export default class Smash extends Tank {
             {
                 angle: 0,
                 length: 3,
-                radius: 0,
                 drones: [],
                 type: 'smash',
             },

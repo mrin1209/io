@@ -99,6 +99,9 @@ import Lightning from "../tank/tier5/Speedstar/Lightning.js";
 import Destroy from "../tank/tier5/Launcher/Destroy.js";
 import Blitz from "../tank/tier5/Burst/Blitz.js";
 import Spike from "../tank/tier4/Smash/Spike.js";
+import Stealth from "../tank/tier4/Assassin/Stealth.js";
+import Landmine from "../tank/tier4/Smash/Landmine.js";
+import Phantom from "../tank/tier4/Drone/Phantom.js";
 
 const Tanks = {
     tier1: {
@@ -114,12 +117,6 @@ const Tanks = {
         },
     },
     tier3: {
-        Single: {
-            Homing: Homing,
-            Drone: Drone,
-            Trap: Trap,
-            Smash: Smash,
-        },
         Twin: {
             Triple : Triple,
             Trio: Trio,
@@ -144,60 +141,66 @@ const Tanks = {
             Cannon: Cannon,
             Double: Double,
         },
+        Single: {
+            Homing: Homing,
+            Drone: Drone,
+            Trap: Trap,
+            Smash: Smash,
+        },
     },
     tier4: {
         Triple : {
             Penta: Penta,
-            WidePellet: WidePellet,
-            Spread: Spread,
-            Sakura: Sakura,
+            // WidePellet: WidePellet,
+            // Spread: Spread,
+            // Sakura: Sakura,
         },
         Trio: {
             WidePellet: WidePellet,
             Spread: Spread,
             Sakura: Sakura,
-            Penta: Penta,
+            // Penta: Penta,
         },
         Machinegun: {
             Gatling: Gatling,
-            Sakura: Sakura,
-            MicroShot: MicroShot,
-            MicroTrap: MicroTrap,
+            // Sakura: Sakura,
+            // MicroShot: MicroShot,
+            // MicroTrap: MicroTrap,
         },
         Hitting: {
             Focus: Focus,
-            Penta: Penta,
-            ShotRifle: ShotRifle,
+            // Penta: Penta,
+            // ShotRifle: ShotRifle,
         },
         Quad: {
             Octopus: Octopus,
-            QuadTwin: QuadTwin,
-            QuadGunner: QuadGunner,
-            Booster: Booster,
+            // QuadTwin: QuadTwin,
+            // QuadGunner: QuadGunner,
+            // Booster: Booster,
         },
         SideTwin: {
             QuadTwin: QuadTwin,
-            QuadGunner: QuadGunner,
-            Octopus: Octopus,
-            Booster: Booster,
+            // QuadGunner: QuadGunner,
+            // Octopus: Octopus,
+            // Booster: Booster,
         },
         SideGunner: {
             QuadGunner: QuadGunner,
-            QuadTwin: QuadTwin,
-            Octopus: Octopus,
-            Booster: Booster,
+            // QuadTwin: QuadTwin,
+            // Octopus: Octopus,
+            // Booster: Booster,
         },
         Rocket: {
             Booster: Booster,
-            QuadTwin: QuadTwin,
-            QuadGunner: QuadGunner,
-            Tritrap: Tritrap,
+            // QuadTwin: QuadTwin,
+            // QuadGunner: QuadGunner,
+            // Tritrap: Tritrap,
         },
         Gunner: {
             Broken: Broken,
-            Trinity: Trinity,
-            CrossFire: CrossFire,
-            Gardener: Gardener,
+            // Trinity: Trinity,
+            // CrossFire: CrossFire,
+            // Gardener: Gardener,
         },
         Shotgun: {
             DoubleBarrel: DoubleBarrel,
@@ -207,33 +210,41 @@ const Tanks = {
         },
         Cannon: {
             Launcher: Launcher,
-            Mix: Mix,
-            Deadeye: Deadeye,
-            MegaTrap: MegaTrap,
+            // Mix: Mix,
+            // Deadeye: Deadeye,
+            // MegaTrap: MegaTrap,
         },
         Diffusion: {
             CrossFire: CrossFire,
             Trinity: Trinity,
             Mix: Mix,
-            Third: Third,
+            // Third: Third,
         },
         Assassin: {
             Deadeye: Deadeye,
-            Speedstar: Speedstar,
-            Burst: Burst,
-            Homing: Homing,
+            // Speedstar: Speedstar,
+            // Burst: Burst,
+            Stealth: Stealth,
         },
         Double: {
             Third: Third,
             Burst: Burst,
-            Mix: Mix,
+            // Mix: Mix,
             BeamSaber: BeamSaber,
         },
         HighSpeed: {
             Speedstar: Speedstar,
-            Deadeye: Deadeye,
-            Third: Third,
-            Burst: Burst,
+            // Deadeye: Deadeye,
+            // Third: Third,
+            // Burst: Burst,
+        },
+        Homing: {
+
+        },
+        Drone: {
+            Handler: Handler,
+            Phantom: Phantom,
+
         },
         Trap: {
             Tritrap: Tritrap,
@@ -241,11 +252,9 @@ const Tanks = {
             MicroTrap: MicroTrap,
             Hybrid: Hybrid,
         },
-        Drone: {
-            Handler: Handler,
-        },
         Smash: {
             Spike: Spike,
+            Landmine: Landmine,
         }
     },
     // tier5: {
