@@ -12,6 +12,8 @@ export default class Smash extends Tank {
 
         this.gun = [
             {
+                x: 0,
+                y: 0,
                 angle: 0,
                 length: 3,
                 drones: [],

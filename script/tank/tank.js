@@ -771,12 +771,30 @@ export default class Tank {
             }
             p.pop();
         }
+
         ctx.restore();
 
         p.stroke(...this.color.border, this.tank.transparent);
         p.strokeWeight(3);
         p.fill(...this.color.fill, this.tank.transparent);
         p.circle(0, 0, this.tank.radius * 2);
+
+        p.stroke(...Color.gun.border, this.tank.transparent);
+        p.strokeWeight(3);
+        p.fill(...Color.gun.fill, this.tank.transparent);
+
+        for (const gun of this.gun) {
+            switch (gun.type) {
+                case 'auto':
+                    if (this.target) {
+                        p.rotate(Math.atan2(this.target.y - this.y, this.target.x - this.x) - this.angle);
+                    }
+                    p.rect(0, -7.5, this.tank.radius, 15);
+                    p.circle(0, 0, 20);
+                    break;
+            }
+        }
+
         p.pop();
     }
 

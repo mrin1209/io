@@ -13,6 +13,8 @@ export default class Landmine extends Tank {
 
         this.gun = [
             {
+                x: 0,
+                y: 0,
                 angle: 0,
                 length: 6,
                 drones: [],

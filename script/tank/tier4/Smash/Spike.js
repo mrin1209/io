@@ -12,6 +12,8 @@ export default class Spike extends Tank {
 
         this.gun = [
             {
+                x: 0,
+                y: 0,
                 angle: 0,
                 count: 16,
                 drones: [],
