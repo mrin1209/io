@@ -22,7 +22,9 @@ export default class Cpu {
         this.tank.run();
 
         this.tank.targets = this.tank.targets.filter(target =>
-            target.get().active && this.tank.scan(target.get())
+            target.get().active &&
+            target.get().transparent > 0 &&
+            this.tank.scan(target.get())
         );
 
         this.tank.objects = this.tank.objects.filter(target =>
@@ -208,7 +210,7 @@ export default class Cpu {
     shot() {
         const target = this.tank.target?.get() ?? this.tank.object?.get();
 
-        if (target && target.active) {
+        if (target && target.active && target.transparent > 0) {
             const dx = target.x - this.tank.x;
             const dy = target.y - this.tank.y;
 

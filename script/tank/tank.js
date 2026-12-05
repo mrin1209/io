@@ -39,6 +39,10 @@ export default class Tank {
             recoil : 1, // 接触反動
             healCount : 0,
             shotCount  : 1, // 発射間隔
+            transparent: 255,
+            transparentTimer: 300,
+            transparentCount: 300,
+            type: 'normal',
         }
 
         this.gun = [
@@ -161,10 +165,27 @@ export default class Tank {
             this.search--;
         }
 
+        if (this.tank.type === 'transparent') {
+            if (this.tank.transparentCount > 0) {
+                this.tank.transparentCount--;
+                if (this.tank.transparent < 255) {
+                    this.tank.transparent = Math.min(255, this.tank.transparent + 255 / 60);
+                }
+            } else {
+                if (this.tank.transparent > 0) {
+                    this.tank.transparent = Math.max(0, this.tank.transparent - 255 / 300);
+                }
+            }
+        }
+
         this.heal();
     }
 
     move(x, y, wallManager) {
+        if (x || y) {
+            this.tank.transparentCount = this.tank.transparentTimer;
+        }
+
         const dx = x * this.tank.speed;
         const dy = y * this.tank.speed;
 
@@ -418,6 +439,8 @@ export default class Tank {
         this.tank.health -= target.power;
         this.tank.healCount = this.tank.regeneration;
 
+        this.tank.transparentCount = this.tank.transparentTimer;
+
         return this.tank.health <= 0;
     }
 
@@ -598,9 +621,9 @@ export default class Tank {
 
         p.rectMode(p.CORNER);
 
-        p.stroke(Color.gun.border);
+        p.stroke(...Color.gun.border, this.tank.transparent);
         p.strokeWeight(3);
-        p.fill(Color.gun.fill);
+        p.fill(...Color.gun.fill, this.tank.transparent);
 
         for (const gun of this.gun) {
             p.push();
@@ -680,13 +703,47 @@ export default class Tank {
                     p.vertex(0, this.tank.radius);
                     p.endShape(p.CLOSE);
                     break;
+                case 'smash':
+                    p.fill(...Color.gun.border, this.tank.transparent);
+                    p.noStroke();
+                    p.beginShape();
+                    const radius = (this.tank.radius + gun.length) / Math.cos(Math.PI / 6) + 1.5;
+                    for (let i = 0; i < 6; i++) {
+                        const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
+                        p.vertex(
+                            Math.cos(angle) * radius,
+                            Math.sin(angle) * radius
+                        );
+                    }
+                    p.endShape(p.CLOSE);
+                    break;
+                case 'spike':
+                    p.fill(...Color.gun.border, this.tank.transparent);
+                    p.noStroke();
+                    p.beginShape();
+                    for (let i = 0; i < gun.count * 2; i++) {
+                        const angle = Math.PI * i / gun.count - Math.PI / 2;
+                        const radius = this.tank.radius + 1.5;
+                        const halfAngle = Math.PI / gun.count;
+                        p.vertex(
+                            Math.cos(angle) * (i % 2 === 0
+                                ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
+                                : radius),
+                            Math.sin(angle) * (i % 2 === 0
+                                ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
+                                : radius)
+                        );
+                    }
+
+                    p.endShape(p.CLOSE);
+                    break;
             }
             p.pop();
         }
 
-        p.stroke(this.color.border);
+        p.stroke(...this.color.border, this.tank.transparent);
         p.strokeWeight(3);
-        p.fill(this.color.fill);
+        p.fill(...this.color.fill, this.tank.transparent);
 
         p.circle(
             0,
@@ -785,10 +842,10 @@ export default class Tank {
         p.translate(this.x, this.y);
 
         p.noStroke();
-        p.fill(Color.health.back);
+        p.fill(...Color.health.back, this.tank.transparent);
         p.rect(-width / 2, this.tank.radius + 6, width, height);
 
-        p.fill(Color.health.fill);
+        p.fill(...Color.health.fill, this.tank.transparent);
         p.rect(-width / 2, this.tank.radius + 6, width * healthRate, height);
 
         p.pop();
@@ -806,9 +863,9 @@ export default class Tank {
         p.textSize(14);
         p.textStyle(p.BOLD);
 
-        p.stroke(Color.name.stroke);
+        p.stroke(...Color.name.stroke, this.tank.transparent);
         p.strokeWeight(3);
-        p.fill(Color.name.color);
+        p.fill(...Color.name.color, this.tank.transparent);
         p.text(this.name, 0, -this.tank.radius - 12);
 
         p.pop();
@@ -848,6 +905,7 @@ export default class Tank {
             target: this.target,
             targets: this.targets,
             owner: this,
+            transparent: this.tank.transparent,
         }
     }
 }

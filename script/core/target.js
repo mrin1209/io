@@ -21,6 +21,7 @@ export default class Target {
 
                 if (data.id === id) return false;
                 if (!data.active) return false;
+                if (data.transparent === 0) return false;
 
                 const dx = data.x - x;
                 const dy = data.y - y;

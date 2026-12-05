@@ -45,7 +45,7 @@ export default class Drone {
         if (this.mx && this.my) {
             x = this.mx;
             y = this.my;
-        } else if (target?.active) {
+        } else if (target?.active && target.tank.transparent > 0) {
             x = target.x;
             y = target.y;
         } else {

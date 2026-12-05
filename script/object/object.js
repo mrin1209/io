@@ -325,6 +325,7 @@ export default class Object {
             totalExp: this.totalExp,
             requiredExp: this.getRequiredExp(),
             zoom: this.object.zoom,
+            transparent: 255,
         }
     }
 

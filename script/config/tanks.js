@@ -11,6 +11,7 @@ import Sniper from "../tank/tier2/Sniper.js";
 import Homing from "../tank/tier3/Single/Homing.js";
 import Drone from "../tank/tier3/Single/Drone.js";
 import Trap from "../tank/tier3/Single/Trap.js";
+import Smash from "../tank/tier3/Single/Smash.js";
 
 // Tier 3 - Twin
 import Triple from "../tank/tier3/Twin/Triple.js";
@@ -97,6 +98,7 @@ import Laser from "../tank/tier5/Third/Laser.js";
 import Lightning from "../tank/tier5/Speedstar/Lightning.js";
 import Destroy from "../tank/tier5/Launcher/Destroy.js";
 import Blitz from "../tank/tier5/Burst/Blitz.js";
+import Spike from "../tank/tier4/Smash/Spike.js";
 
 const Tanks = {
     tier1: {
@@ -241,6 +243,9 @@ const Tanks = {
         },
         Drone: {
             Handler: Handler,
+        },
+        Smash: {
+            Spike: Spike,
         }
     },
     // tier5: {
