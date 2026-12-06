@@ -366,7 +366,7 @@ export default class Tank {
                     gun.drones = gun.drones.filter(drone => drone.active);
 
                     if (gun.drones.length >= 8) {
-                        gun.shot = 1;
+                        gun.shot = gun.reload;
                         continue;
                     }
                 }
@@ -377,7 +377,7 @@ export default class Tank {
                     if (this.target && this.target.get().active && this.target.get().transparent > 0) {
                         angle = gun.angle;
                     } else {
-                        gun.shot = 1;
+                        gun.shot = gun.reload;
                         continue;
                     }
                 } else {
@@ -386,7 +386,7 @@ export default class Tank {
 
                 if (gun.type !== 'drone' && gun.type !== 'auto') {
                     if (mx == null || my == null) {
-                        gun.shot = 1;
+                        gun.shot = gun.reload;
                         continue;
                     }
                 }
