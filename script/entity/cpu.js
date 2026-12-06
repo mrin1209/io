@@ -117,15 +117,18 @@ export default class Cpu {
 
             const angle = Math.atan2(dy, dx);
 
-            if (
+            const { health, armor, zoom } = this.tank.get();
+
+            if (target.class === "tank" && health <= armor * 0.3) {
+                this.dx = -Math.cos(angle);
+                this.dy = -Math.sin(angle);
+            } else if (
                 this.tank.tank.move === "smash" ||
-                (this.tank.tank.move === "rocket" && target.class === 'tank')
+                (this.tank.tank.move === "rocket" && target.class === "tank")
             ) {
                 this.dx = Math.cos(angle);
                 this.dy = Math.sin(angle);
             } else {
-                const { zoom } = this.tank.get();
-
                 const halfWidth = Config.view.width / zoom / 2;
                 const halfHeight = Config.view.height / zoom / 2;
 
