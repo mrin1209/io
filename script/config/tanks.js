@@ -10,7 +10,7 @@ import Sniper from "../tank/tier2/Sniper.js";
 // Tier 3 - Single
 import Homing from "../tank/tier3/Single/Homing.js";
 import Drone from "../tank/tier3/Single/Drone.js";
-import Trap from "../tank/tier3/Single/Trap.js";
+import Trap from "../tank/tier3/Wide/Trap.js";
 import Smash from "../tank/tier3/Single/Smash.js";
 
 // Tier 3 - Twin
@@ -102,13 +102,15 @@ import Spike from "../tank/tier4/Smash/Spike.js";
 import Stealth from "../tank/tier4/Assassin/Stealth.js";
 import Landmine from "../tank/tier4/Smash/Landmine.js";
 import Phantom from "../tank/tier4/Drone/Phantom.js";
-import Seeker from "../tank/tier4/Homing/Seeker.js";
-import Hunter from "../tank/tier4/Homing/Hunter.js";
-import LockOn from "../tank/tier4/Homing/LockOn.js";
-import Radar from "../tank/tier4/Homing/Radar.js";
+import Seeker from "../tank/tier4/SideTwin/Seeker.js";
+import Hunter from "../tank/tier4/Assassin/Hunter.js";
+import LockOn from "../tank/tier4/Machinegun/LockOn.js";
+import Radar from "../tank/tier4/Quad/Radar.js";
 import AutoSniper from "../tank/tier4/Assassin/AutoSniper.js";
 import AutoDrone from "../tank/tier4/Drone/AutoDrone.js";
 import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
+import Auto from "../tank/tier3/Single/Auto.js";
+import AutoMachinegun from "../tank/tier4/Machinegun/AutoMachinegun.js";
 
 const Tanks = {
     tier1: {
@@ -140,7 +142,7 @@ const Tanks = {
             Gunner: Gunner,
             Diffusion: Diffusion,
             Shotgun: Shotgun,
-            
+            Trap: Trap,
         },
         Sniper: {
             Assassin: Assassin,
@@ -149,9 +151,9 @@ const Tanks = {
             Double: Double,
         },
         Single: {
+            Auto: Auto,
             Homing: Homing,
             Drone: Drone,
-            Trap: Trap,
             Smash: Smash,
         },
     },
@@ -170,9 +172,9 @@ const Tanks = {
         },
         Machinegun: {
             Gatling: Gatling,
-            // Sakura: Sakura,
+            LockOn: LockOn,
+            AutoMachinegun: AutoMachinegun,
             // MicroShot: MicroShot,
-            // MicroTrap: MicroTrap,
         },
         Hitting: {
             Focus: Focus,
@@ -181,14 +183,14 @@ const Tanks = {
         },
         Quad: {
             Octopus: Octopus,
+            Radar: Radar,
             // QuadTwin: QuadTwin,
             // QuadGunner: QuadGunner,
-            // Booster: Booster,
         },
         SideTwin: {
             QuadTwin: QuadTwin,
+            Seeker: Seeker,
             // QuadGunner: QuadGunner,
-            // Octopus: Octopus,
             // Booster: Booster,
         },
         SideGunner: {
@@ -215,21 +217,21 @@ const Tanks = {
             ShotRifle: ShotRifle,
             MicroShot: MicroShot,
         },
-        Cannon: {
-            Launcher: Launcher,
-            // Mix: Mix,
-            // Deadeye: Deadeye,
-            // MegaTrap: MegaTrap,
-        },
         Diffusion: {
             CrossFire: CrossFire,
             Trinity: Trinity,
             Mix: Mix,
             // Third: Third,
         },
+        Trap: {
+            Tritrap: Tritrap,
+            MegaTrap: MegaTrap,
+            MicroTrap: MicroTrap,
+            Hybrid: Hybrid,
+        },
         Assassin: {
             Deadeye: Deadeye,
-            // Speedstar: Speedstar,
+            Hunter: Hunter,
             AutoSniper: AutoSniper,
             Stealth: Stealth,
         },
@@ -245,6 +247,18 @@ const Tanks = {
             // Third: Third,
             // Burst: Burst,
         },
+        Cannon: {
+            Launcher: Launcher,
+            // Mix: Mix,
+            // Deadeye: Deadeye,
+            // MegaTrap: MegaTrap,
+        },
+        Auto: {
+            AutoSniper: AutoSniper,
+            AutoMachinegun: AutoMachinegun,
+            AutoDrone: AutoDrone,
+            AutoSmash: AutoSmash,
+        },
         Homing: {
             Hunter: Hunter,
             LockOn: LockOn,
@@ -255,12 +269,6 @@ const Tanks = {
             Handler: Handler,
             Phantom: Phantom,
             AutoDrone: AutoDrone,
-        },
-        Trap: {
-            Tritrap: Tritrap,
-            MegaTrap: MegaTrap,
-            MicroTrap: MicroTrap,
-            Hybrid: Hybrid,
         },
         Smash: {
             Spike: Spike,

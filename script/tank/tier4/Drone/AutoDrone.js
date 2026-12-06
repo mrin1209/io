@@ -7,6 +7,7 @@ export default class AutoDrone extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
+                id: 1,
                 reload: 90,
                 type: 'drone',
             },
@@ -23,6 +24,7 @@ export default class AutoDrone extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                id: 1,
                 type: 'drone',
             },
             {

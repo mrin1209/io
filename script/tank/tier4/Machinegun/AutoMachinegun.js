@@ -1,0 +1,57 @@
+import Tank from "../../tank.js";
+
+export default class AutoMachinegun extends Tank {
+    constructor(param) {
+        super(param);
+
+        const baseGun = this.gun[0];
+
+        this.gun = [
+            [16, 8, 10],
+            [-16, 8, 10],
+            [6, 0, 15],
+            [-6, 0, 15],
+        ].map(([y, shot, length]) => ({
+            ...baseGun,
+            id: 1,
+            y: y,
+            shot: shot,
+            reload : 16, // 連射速度
+            aim    : 20, // 拡散角度
+            length : length,  // 砲身サイズ
+            radius   : 4, // 砲身太さ
+            recoil: 0.1 / 4 / 2, // 発射反動
+            type: "normal",
+        }));
+
+        this.gun.push(
+            {
+                ...baseGun,
+                id: 2,
+                aim    : 0, // 拡散角度
+                radius : 7.5, // 砲身太さ
+                recoil : 0, // 発射反動
+                type: 'auto',
+            }
+        )
+
+        this.bullet = [
+            {
+                ...this.bullet[0],
+                id: 1,
+                armor  : 20 / 4 / 2, // 弾丸耐久力
+                power  : 20 / 4 / 2, // 攻撃力
+                penetration : 20 / 4 / 2, // 弾丸攻撃力
+                radius   : 4, // 弾丸半径
+                recoil : 0.1 / 4 / 2, // 着弾反動
+            },
+            {
+                ...this.bullet[0],
+                id: 2,
+                type: 'auto',
+            }
+        ]
+
+        super.setup(param);
+    }
+}
