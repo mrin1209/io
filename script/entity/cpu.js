@@ -117,37 +117,45 @@ export default class Cpu {
 
             const angle = Math.atan2(dy, dx);
 
-            const { zoom } = this.tank.get();
+            if (
+                this.tank.tank.move === "smash" ||
+                (this.tank.tank.move === "rocket" && target.class === 'tank')
+            ) {
+                this.dx = Math.cos(angle);
+                this.dy = Math.sin(angle);
+            } else {
+                const { zoom } = this.tank.get();
 
-            const halfWidth = Config.view.width / zoom / 2;
-            const halfHeight = Config.view.height / zoom / 2;
+                const halfWidth = Config.view.width / zoom / 2;
+                const halfHeight = Config.view.height / zoom / 2;
 
-            const viewDistance = Math.min(halfWidth, halfHeight);
+                const viewDistance = Math.min(halfWidth, halfHeight);
 
-            const desiredDistance = Math.min(
-                this.tank.bullet[0].duration * this.tank.bullet[0].speed,
-                viewDistance - 30
-            );
+                const desiredDistance = Math.min(
+                    this.tank.bullet[0].duration * this.tank.bullet[0].speed,
+                    viewDistance - 30
+                );
 
-            if (this.moveTimer <= 0) {
-                const direction = Math.floor(this.random.get() * 3);
+                if (this.moveTimer <= 0) {
+                    const direction = Math.floor(this.random.get() * 3);
 
-                this.turning = [-1, 0, 1][direction];
-                this.moveTimer = 120;
-            }
+                    this.turning = [-1, 0, 1][direction];
+                    this.moveTimer = 120;
+                }
 
-            const forward =
-                distance > desiredDistance + 30 ? 1 :
-                distance < desiredDistance - 30 ? -1 : 0;
+                const forward =
+                    distance > desiredDistance + 30 ? 1 :
+                        distance < desiredDistance - 30 ? -1 : 0;
 
-            this.dx = Math.cos(angle) * forward - Math.sin(angle) * this.turning;
-            this.dy = Math.sin(angle) * forward + Math.cos(angle) * this.turning;
+                this.dx = Math.cos(angle) * forward - Math.sin(angle) * this.turning;
+                this.dy = Math.sin(angle) * forward + Math.cos(angle) * this.turning;
 
-            const length = Math.hypot(this.dx, this.dy);
+                const length = Math.hypot(this.dx, this.dy);
 
-            if (length > 0) {
-                this.dx /= length;
-                this.dy /= length;
+                if (length > 0) {
+                    this.dx /= length;
+                    this.dy /= length;
+                }
             }
         } else if (this.moveTimer <= 0) {
             if (this.random.get() < 0.2) {

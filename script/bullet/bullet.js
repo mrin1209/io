@@ -101,9 +101,6 @@ export default class Bullet {
                 break;
         }
 
-
-
-
         this.invincible = 0;
         this.active = true;
         this.collisions = new Set();

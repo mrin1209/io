@@ -8,6 +8,10 @@ export default class Spike extends Tank {
             ...this.tank,
             power  : 100,  // 機体攻撃力
             penetration : 100, // 弾丸攻撃力
+            armor  : 200, // 機体体力
+            regeneration: 300, // 再生時間
+            heal: 0.5, // 再生力
+            move : 'smash',
         }
 
         this.gun = [

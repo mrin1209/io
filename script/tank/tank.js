@@ -43,6 +43,7 @@ export default class Tank {
             transparentTimer: 300,
             transparentCount: 300,
             type: 'normal',
+            move: 'tank',
         }
 
         this.gun = [

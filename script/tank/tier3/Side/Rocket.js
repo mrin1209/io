@@ -5,6 +5,11 @@ export default class Rocket extends Tank {
     constructor(param) {
         super(param);
 
+        this.tank = {
+            ...this.tank,
+            move : 'rocket',
+        }
+
         this.gun = [
             [1, 0, 0, 0.1],
             [2, 135, 16, 0.5],
