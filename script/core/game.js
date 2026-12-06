@@ -186,13 +186,8 @@ export default class Game {
 
     shot(mx, my) {
         if (!this.tankManager.player) return;
-        
-        const bullet = this.tankManager.player.shot(mx, my);
 
-        if (bullet) {
-            this.bulletManager.add(bullet);
-        }
-
+        this.bulletManager.add(this.tankManager.player.shot(mx, my));
     }
 
     upgrade(x, y) {

@@ -241,7 +241,7 @@ export default class Cpu {
                 dx + vx * time
             );
 
-            this.rotate(angle, 10);
+            this.rotate(angle, 15);
 
             return this.tank.shot(target.x, target.y);
         } else {

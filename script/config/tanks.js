@@ -106,6 +106,9 @@ import Seeker from "../tank/tier4/Homing/Seeker.js";
 import Hunter from "../tank/tier4/Homing/Hunter.js";
 import LockOn from "../tank/tier4/Homing/LockOn.js";
 import Radar from "../tank/tier4/Homing/Radar.js";
+import AutoSniper from "../tank/tier4/Assassin/AutoSniper.js";
+import AutoDrone from "../tank/tier4/Drone/AutoDrone.js";
+import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
 
 const Tanks = {
     tier1: {
@@ -227,7 +230,7 @@ const Tanks = {
         Assassin: {
             Deadeye: Deadeye,
             // Speedstar: Speedstar,
-            // Burst: Burst,
+            AutoSniper: AutoSniper,
             Stealth: Stealth,
         },
         Double: {
@@ -251,7 +254,7 @@ const Tanks = {
         Drone: {
             Handler: Handler,
             Phantom: Phantom,
-
+            AutoDrone: AutoDrone,
         },
         Trap: {
             Tritrap: Tritrap,
@@ -262,6 +265,7 @@ const Tanks = {
         Smash: {
             Spike: Spike,
             Landmine: Landmine,
+            AutoSmash: AutoSmash,
         }
     },
     // tier5: {

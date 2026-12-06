@@ -89,6 +89,8 @@ export default class BulletManager {
     }
 
     add(bullet) {
+        if (!bullet) return;
+
         const bullets = Array.isArray(bullet) ? bullet : [bullet];
 
         for (const item of bullets) {

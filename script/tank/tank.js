@@ -178,6 +178,19 @@ export default class Tank {
             }
         }
 
+        for (const gun of this.gun) {
+            switch (gun.type) {
+                case 'auto': {
+                    if (this.target && this.target.get().active && this.target.get().transparent > 0) {
+                        const target = this.target.get();
+                        const angle = Math.atan2(target.y - this.y, target.x - this.x);
+                        gun.angle = this.rotate(gun, angle, 15);
+                    }
+                    break;
+                }
+            }
+        }
+
         this.heal();
     }
 
@@ -279,6 +292,19 @@ export default class Tank {
             : this.ry - Math.sign(this.ry) * this.tank.deceleration;
     }
 
+    rotate(gun, angle, speed) {
+        let diff = angle - gun.angle;
+
+        diff = Math.atan2(Math.sin(diff), Math.cos(diff));
+
+        const maxRotation = Math.PI / speed;
+
+        return gun.angle + Math.max(
+            -maxRotation,
+            Math.min(maxRotation, diff)
+        );
+    }
+
     setTargets(tanks) {
         this.targets = tanks ?? [];
         this.search = 15;
@@ -335,23 +361,36 @@ export default class Tank {
             if (gun.shot <= 0  && this.active) {
                 const bullet = this.bullet.find(item => item.id === gun.id);
 
-                if (!mx && !my) {
-                    if (bullet.type !== 'drone') {
-                        return
-                    }
-                }
-
-                gun.shot = gun.reload;
-
-                if (bullet.type === 'drone') {
+                if (gun.type === 'drone') {
                     gun.drones = gun.drones.filter(drone => drone.active);
 
                     if (gun.drones.length >= 8) {
+                        gun.shot = 1;
                         continue;
                     }
                 }
 
-                const angle = this.angle + gun.angle * Math.PI / 180;
+                let angle;
+
+                if (gun.type === 'auto') {
+                    if (this.target && this.target.get().active && this.target.get().transparent > 0) {
+                        angle = gun.angle;
+                    } else {
+                        gun.shot = 1;
+                        continue;
+                    }
+                } else {
+                    angle = this.angle + gun.angle * Math.PI / 180;
+                }
+
+                if (gun.type !== 'drone' && gun.type !== 'auto') {
+                    if (mx == null || my == null) {
+                        gun.shot = 1;
+                        continue;
+                    }
+                }
+
+                gun.shot = gun.reload;
 
                 for (let i = 0; i < gun.count; i++) {
                     const x = this.x
@@ -786,12 +825,9 @@ export default class Tank {
         for (const gun of this.gun) {
             switch (gun.type) {
                 case 'auto':
-                    if (this.target && this.target.get().active && this.target.get().transparent > 0) {
-                        const target = this.target.get();
-                        p.rotate(Math.atan2(target.y - this.y, target.x - this.x) - this.angle);
-                    }
-                    p.rect(0, -7.5, this.tank.radius, 15);
-                    p.circle(0, 0, 20);
+                    p.rotate(gun.angle - this.angle);
+                    p.rect(0, -gun.radius, this.tank.radius, gun.radius * 2);
+                    p.circle(0, 0, gun.radius * 3);
                     break;
             }
         }

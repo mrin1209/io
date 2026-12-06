@@ -2,6 +2,7 @@ import Normal from "./type/normal.js";
 import Trap from "./type/trap.js";
 import Homing from "./type/homing.js";
 import Drone from "./type/drone.js";
+import Auto from "./type/auto.js";
 
 export default class Bullet {
     constructor(
@@ -81,6 +82,19 @@ export default class Bullet {
                     owner,
                     target,
                     config.speed,
+                    config.deceleration,
+                    config.radius,
+                );
+                break;
+            case 'auto':
+                this.bullet = new Auto(
+                    p,
+                    x,
+                    y,
+                    angle,
+                    config.speed,
+                    config.range,
+                    config.duration,
                     config.deceleration,
                     config.radius,
                 );

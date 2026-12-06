@@ -68,11 +68,7 @@ export default class TankManager {
                     tank.setObject(this.targetSystem.objects(tank));
                 }
 
-                const bullet = tank.shot();
-
-                if (bullet) {
-                    this.bulletManager.add(bullet);
-                }
+                this.bulletManager.add(tank.shot());
             } else {
                 if (tank.tank.search <= 0) {
                     tank.setTarget(this.targetSystem.tank(tank));
