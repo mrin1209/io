@@ -123,7 +123,7 @@ export default class Cpu {
                 this.dx = -Math.cos(angle);
                 this.dy = -Math.sin(angle);
             } else if (
-                this.tank.tank.move === "smash" ||
+                (this.tank.tank.move === "smash" && target.class === "tank") ||
                 (this.tank.tank.move === "rocket" && target.class === "tank")
             ) {
                 this.dx = Math.cos(angle);
@@ -212,6 +212,27 @@ export default class Cpu {
             }
         } else {
             this.rotate(Math.atan2(this.dy, this.dx), 180);
+        }
+
+        const object = this.tank.objects[0];
+
+        if (object?.active) {
+            const dx = this.tank.x - object.x;
+            const dy = this.tank.y - object.y;
+            const distance = Math.hypot(dx, dy);
+
+            const desiredDistance = this.tank.get().radius + object.radius + 50;
+
+            if (distance < desiredDistance) {
+                this.dx = dx / distance;
+                this.dy = dy / distance;
+
+                this.rotate(Math.atan2(dy, dx), 60);
+
+                this.tank.move(this.dx, this.dy, wallManager);
+                this.moveTimer--;
+                return;
+            }
         }
 
         this.tank.move(this.dx, this.dy, wallManager);

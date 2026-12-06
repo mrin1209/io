@@ -8,7 +8,7 @@ export default class Cannon extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                reload : 54, // 連射速度
+                reload : 72, // 連射速度
                 aim    : 7.5, // 拡散角度
                 radius : 15, // 砲身太さ
                 recoil : 0.4, // 発射反動
@@ -19,7 +19,7 @@ export default class Cannon extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 25, // 弾丸耐久力
+                armor  : 50, // 弾丸耐久力
                 power  : 25, // 攻撃力
                 penetration : 25, // 弾丸攻撃力
                 radius : 15, // 砲身太さ

@@ -81,7 +81,7 @@ export default class Tank {
         ]
 
         this.id = crypto.randomUUID();
-        this.level = 1;
+        this.level = 0;
         this.exp = 0;
         this.totalExp = 0;
         this.upgradeToken = 0;
@@ -386,7 +386,6 @@ export default class Tank {
 
                 if (gun.type !== 'drone' && gun.type !== 'auto') {
                     if (mx == null || my == null) {
-                        gun.shot = gun.reload;
                         continue;
                     }
                 }
@@ -569,7 +568,7 @@ export default class Tank {
             this.tank.regeneration = Math.round((this.tank.regeneration - 2.4) * 100) / 100;
             this.tank.heal = Math.round((this.tank.heal + 0.002) * 1000) / 1000;
 
-            if (token && this.level <= 45) {
+            if (token && this.level <= 35) {
                 this.updateToken++;
 
                 if (this.level % 10 === 0) {

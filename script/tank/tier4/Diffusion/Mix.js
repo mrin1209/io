@@ -6,9 +6,9 @@ export default class Mix extends Tank {
         super(param);
 
         this.gun = [
-            [3, 16, 24, 25, 25, 5, 0.05],
+            [3, 16, 8, 25, 25, 5, 0.05],
             [1, 36, 0, 15, 20, 10, 0.1],
-            [2, 72, 12, 5, 10, 15, 0.5],
+            [2, 108, 16, 5, 10, 15, 0.5],
         ].map(([id, reload, shot, aim, length, radius, recoil ]) => ({
             ...this.gun[0],
             id: id,
@@ -22,9 +22,9 @@ export default class Mix extends Tank {
         }));
 
         this.bullet = [
-            [1, 20, 10, 0.1],
-            [2, 5, 15, 0.05],
-            [3, 30, 5, 0.5],
+            [1, 10, 10, 0.1],
+            [2, 20, 15, 0.05],
+            [3, 5, 5, 0.5],
         ].map(([id, power, radius, recoil]) => ({
             ...this.bullet[0],
             id: id,
