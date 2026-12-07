@@ -35,8 +35,7 @@ export default class Homing {
             const dx = target.x - this.x;
             const dy = target.y - this.y;
 
-            const dot = dx * Math.cos(this.angle) +
-                dy * Math.sin(this.angle);
+            const dot = dx * Math.cos(this.angle) + dy * Math.sin(this.angle);
 
             if (dot > 0) {
                 angle = Math.atan2(dy, dx);

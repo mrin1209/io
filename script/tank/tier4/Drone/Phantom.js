@@ -15,6 +15,7 @@ export default class Phantom extends Tank {
                 reload: 90,
                 radius: 7.5,
                 length: 10,
+                recoil : 0, // 発射反動
                 type: 'drone',
             },
         ]

@@ -11,6 +11,7 @@ export default class Handler extends Tank {
             ...this.gun[0],
             angle: angle,
             reload: 108,
+            recoil : 0, // 発射反動
             type: 'drone',
         }));
 

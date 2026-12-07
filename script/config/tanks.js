@@ -111,6 +111,7 @@ import AutoDrone from "../tank/tier4/Drone/AutoDrone.js";
 import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
 import Auto from "../tank/tier3/Single/Auto.js";
 import AutoMachinegun from "../tank/tier4/Machinegun/AutoMachinegun.js";
+import BattleShip from "../tank/tier4/SideTwin/BattleShip.js";
 
 const Tanks = {
     tier1: {
@@ -190,7 +191,7 @@ const Tanks = {
         SideTwin: {
             QuadTwin: QuadTwin,
             Seeker: Seeker,
-            // QuadGunner: QuadGunner,
+            BattleShip: BattleShip,
             // Booster: Booster,
         },
         SideGunner: {
@@ -269,6 +270,7 @@ const Tanks = {
             Handler: Handler,
             Phantom: Phantom,
             AutoDrone: AutoDrone,
+            BattleShip: BattleShip,
         },
         Smash: {
             Spike: Spike,

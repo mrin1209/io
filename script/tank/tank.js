@@ -769,6 +769,14 @@ export default class Tank {
                     p.vertex(0, this.tank.radius);
                     p.endShape(p.CLOSE);
                     break;
+                case 'battleShip':
+                    p.beginShape();
+                    p.vertex(0, -gun.radius);
+                    p.vertex(this.tank.radius + gun.length, -gun.radius * 0.5);
+                    p.vertex(this.tank.radius + gun.length, gun.radius * 0.5);
+                    p.vertex(0, gun.radius);
+                    p.endShape(p.CLOSE);
+                    break;
                 case 'smash':
                     p.fill(...Color.gun.border, this.tank.transparent);
                     p.noStroke();
