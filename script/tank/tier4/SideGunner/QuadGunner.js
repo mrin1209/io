@@ -1,5 +1,4 @@
 import Tank from "../../tank.js";
-import Color from "../../../config/color.js";
 
 export default class SideGunner extends Tank {
     constructor(param) {

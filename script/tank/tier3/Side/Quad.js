@@ -1,5 +1,4 @@
 import Tank from "../../tank.js";
-import Color from "../../../config/color.js";
 
 export default class Quad extends Tank {
     constructor(param) {

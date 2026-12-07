@@ -1,7 +1,6 @@
 import Tank from "../../tank.js";
-import Color from "../../../config/color.js";
 
-export default class Burst extends Tank {
+export default class Blitz extends Tank {
     constructor(param) {
         super(param);
 

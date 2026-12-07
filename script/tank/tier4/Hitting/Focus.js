@@ -1,5 +1,4 @@
 import Tank from "../../tank.js";
-import Color from "../../../config/color.js";
 import Config from "../../../config/config.js";
 
 export default class Focus extends Tank {
