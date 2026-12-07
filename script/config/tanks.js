@@ -112,6 +112,7 @@ import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
 import Auto from "../tank/tier3/Single/Auto.js";
 import AutoMachinegun from "../tank/tier4/Machinegun/AutoMachinegun.js";
 import BattleShip from "../tank/tier4/SideTwin/BattleShip.js";
+import Missile from "../tank/tier4/Rocket/Missile.js";
 
 const Tanks = {
     tier1: {
@@ -161,33 +162,29 @@ const Tanks = {
     tier4: {
         Triple : {
             Penta: Penta,
-            // WidePellet: WidePellet,
-            // Spread: Spread,
-            // Sakura: Sakura,
+            WidePellet: WidePellet,
+            Spread: Spread,
+            Sakura: Sakura,
         },
         Trio: {
             WidePellet: WidePellet,
             Spread: Spread,
             Sakura: Sakura,
-            // Penta: Penta,
+            Penta: Penta,
         },
         Machinegun: {
             Gatling: Gatling,
             LockOn: LockOn,
             AutoMachinegun: AutoMachinegun,
-            // MicroShot: MicroShot,
         },
         Hitting: {
             Focus: Focus,
-            // Penta: Penta,
-            // LockOn: LockOn,
-            // ShotRifle: ShotRifle,
         },
         Quad: {
             Octopus: Octopus,
+            QuadTwin: QuadTwin,
+            QuadGunner: QuadGunner,
             Radar: Radar,
-            // QuadTwin: QuadTwin,
-            // QuadGunner: QuadGunner,
         },
         SideTwin: {
             QuadTwin: QuadTwin,
@@ -197,12 +194,12 @@ const Tanks = {
         },
         SideGunner: {
             QuadGunner: QuadGunner,
-            // QuadTwin: QuadTwin,
-            // Octopus: Octopus,
-            // Booster: Booster,
+            QuadTwin: QuadTwin,
+            Radar: Radar,
         },
         Rocket: {
             Booster: Booster,
+            Missile: Missile,
             // QuadTwin: QuadTwin,
             // QuadGunner: QuadGunner,
             // Tritrap: Tritrap,

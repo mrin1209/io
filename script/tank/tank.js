@@ -720,6 +720,14 @@ export default class Tank {
                     p.vertex(0, gun.radius);
                     p.endShape(p.CLOSE);
                     break;
+                case 'missile':
+                    p.beginShape();
+                    p.vertex(0, -gun.radius);
+                    p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                    p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                    p.vertex(0, gun.radius);
+                    p.endShape(p.CLOSE);
+                    break;
                 case 'highSpeed':
                     p.beginShape();
                     p.vertex(0, -gun.radius);
