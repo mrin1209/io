@@ -6,22 +6,20 @@ export default class BeamSaber extends Tank {
         super(param);
 
         this.gun = [
-            [23, "normal"],
-            [46, ""],
-            [69, ""],
-            [92, ""],
-            [115, ""],
-            [138, ""],
-            [161, ""],
-            [184, ""],
-            [207, ""],
+            [18, "beamSaber"],
+            [41, ""],
+            [64, ""],
+            [87, ""],
+            [110, ""],
+            [133, ""],
+            [156, ""],
+            [179, ""],
+            [202, ""],
         ].map(([x, type]) => ({
             ...this.gun[0],
             x: x,
             reload : 0, // 連射速度
-            aim    : 0, // 拡散角度
-            length : 5,  // 砲身長さ
-            radius : 15,
+            aim    : 0, // 拡散角度,
             recoil: 0,
             type: type,
         }));

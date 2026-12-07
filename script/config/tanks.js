@@ -180,6 +180,7 @@ const Tanks = {
         Hitting: {
             Focus: Focus,
             // Penta: Penta,
+            // LockOn: LockOn,
             // ShotRifle: ShotRifle,
         },
         Quad: {

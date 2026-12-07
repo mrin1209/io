@@ -706,7 +706,7 @@ export default class Tank {
                     p.rect(
                         0,
                         -gun.radius,
-                        this.tank.radius + gun.length,
+                        gun.length + this.tank.radius,
                         gun.radius * 2
                     );
                     break;
@@ -815,6 +815,21 @@ export default class Tank {
                     p.noStroke();
                     p.circle(0, 0, (this.tank.radius * 2) + (gun.length * 2) + 3);
                     break;
+                case 'beamSaber':
+                    p.rect(
+                        0,
+                        -gun.radius,
+                        gun.length + this.tank.radius,
+                        gun.radius * 2
+                    );
+                    p.rect(
+                        this.tank.radius,
+                        -gun.length,
+                        gun.radius / 2,
+                        gun.length * 2
+                    );
+
+
             }
             p.pop();
         }
