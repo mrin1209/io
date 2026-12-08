@@ -9,9 +9,11 @@ export default class Hexagon {
         this.size = this.radius * 2;
 
         this.armor = 400;
-        this.power = 30;
+        this.power = 10;
         this.penetration = 75;
         this.recoil = 1;
+
+        this.decompose = 2700;
     }
 
     draw() {

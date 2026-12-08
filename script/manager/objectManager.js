@@ -49,9 +49,30 @@ export default class ObjectManager {
         for (const object of this.objects) {
             let target = null;
 
-            if (object.search <= 0) {
-                target = this.targetSystem.object(object);
-                object.search = 60;
+            // if (object.search <= 0) {
+            //     target = this.targetSystem.object(object);
+            //     object.search = 60;
+            // }
+
+            if (object.shape.decompose <= 0) {
+                object.active = false;
+                let totalExp = object.totalExp;
+
+                while (totalExp > 0) {
+                    let exp = Math.floor(Math.random() * 1499);
+
+                    if (exp === 0) {
+                        exp = 1;
+                    }
+
+                    totalExp -= exp;
+
+                    this.spawn({
+                        x: object.x,
+                        y: object.y,
+                        totalExp: exp,
+                    });
+                }
             }
 
             object.run(

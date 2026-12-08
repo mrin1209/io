@@ -9,9 +9,11 @@ export default class Heptagon {
         this.size = this.radius * 2;
 
         this.armor = 1000;
-        this.power = 35;
+        this.power = 15;
         this.penetration = 100;
         this.recoil = 1.2;
+
+        this.decompose = 3600;
     }
 
     draw() {

@@ -72,8 +72,8 @@ export default class Object {
         this.object.health = this.shape.armor;
 
         this.active = true;
-        this.invincible = 0;
-        this.search = 0;
+        this.invincible = 180;
+        // this.search = 0;
 
         this.collision = new Collision();
     }
@@ -83,8 +83,14 @@ export default class Object {
             this.invincible--;
         }
 
-        if (this.search > 0) {
-            this.search--;
+        // if (this.search > 0) {
+        //     this.search--;
+        // }
+
+        if (this.shape.decompose) {
+            if (this.shape.decompose > 0) {
+                this.shape.decompose--;
+            }
         }
 
         this.object.angle += this.object.rotationSpeed;
@@ -173,20 +179,31 @@ export default class Object {
             } else {
                 this.object.health = Math.max(1, this.object.health - target.power);
             }
+
+            if (this.shape.decompose) {
+                this.shape.decompose -= 60;
+            }
         }
 
         if (target.class === 'tank') {
-            if (this.invincible > 0) return false;
-            this.invincible = 15;
-
             const dx = this.x - target.x;
             const dy = this.y - target.y;
             const distance = Math.hypot(dx, dy);
 
             if (distance > 0) {
-                this.rx += (dx / distance) * target.recoil;
-                this.ry += (dy / distance) * target.recoil;
+                this.rx = Math.max(
+                    -this.object.maxSpeed,
+                    Math.min(this.object.maxSpeed, this.rx + (dx / distance) * target.recoil)
+                );
+
+                this.ry = Math.max(
+                    -this.object.maxSpeed,
+                    Math.min(this.object.maxSpeed, this.ry + (dy / distance) * target.recoil)
+                );
             }
+
+            if (this.invincible > 0) return false;
+            this.invincible = 15;
 
             if (target.active) {
                 this.object.health -= target.power;
@@ -196,17 +213,24 @@ export default class Object {
         }
 
         if (target.class === 'object') {
-            if (this.invincible > 0) return false;
-            this.invincible = 15;
-
             const dx = this.x - target.x;
             const dy = this.y - target.y;
             const distance = Math.hypot(dx, dy);
 
             if (distance > 0) {
-                this.rx += (dx / distance) * target.recoil;
-                this.ry += (dy / distance) * target.recoil;
+                this.rx = Math.max(
+                    -this.object.maxSpeed,
+                    Math.min(this.object.maxSpeed, this.rx + (dx / distance) * target.recoil)
+                );
+
+                this.ry = Math.max(
+                    -this.object.maxSpeed,
+                    Math.min(this.object.maxSpeed, this.ry + (dy / distance) * target.recoil)
+                );
             }
+
+            if (this.invincible > 0) return false;
+            this.invincible = 15;
 
             if (target.active) {
                 this.object.health -= target.power;

@@ -9,7 +9,7 @@ export default class Pentagon {
         this.size = this.radius * 2;
 
         this.armor = 300;
-        this.power = 27.5;
+        this.power = 8;
         this.penetration = 50;
         this.recoil = 0.8;
     }
