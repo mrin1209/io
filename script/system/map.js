@@ -6,14 +6,12 @@ export default class map {
         p,
         wallManager,
         tankManager,
-        objectManager,
         watchSystem
     ) {
         this.p = p;
 
         this.wallManager = wallManager;
         this.tankManager = tankManager;
-        this.objectManager = objectManager;
         this.watchSystem = watchSystem;
 
         this.layout = {
@@ -42,28 +40,7 @@ export default class map {
 
         p.push();
 
-        // カメラの影響を受けない画面座標に戻す
         p.resetMatrix();
-
-        // マップ内の情報表示
-        p.resetMatrix();
-        p.textAlign(p.RIGHT, p.CENTER);
-        p.textSize(this.layout.textSize);
-        p.stroke(Color.name.stroke);
-        p.strokeWeight(this.layout.strokeWeight);
-        p.fill(Color.name.color);
-
-        p.text(
-            `Objects: ${this.objectManager.objects.length}`,
-            p.width - this.layout.padding,
-            y - this.layout.height / 2
-        );
-
-        p.text(
-            `Tanks: ${this.tankManager.tanks.length}`,
-            p.width - this.layout.padding,
-            y - this.layout.height - this.layout.height / 2
-        );
 
         // マップ背景
         p.rectMode(p.CORNER);
@@ -101,17 +78,17 @@ export default class map {
         //     );
         // }
 
-        for (const tank of this.tankManager.tanks) {
-            if (!tank.get().active || tank.get().type !== "cpu") continue;
-
-            p.fill(Color.map.cpu);
-
-            p.circle(
-                tank.get().x,
-                tank.get().y,
-                this.layout.marker / this.scale
-            );
-        }
+        // for (const tank of this.tankManager.tanks) {
+        //     if (!tank.get().active || tank.get().type !== "cpu") continue;
+        //
+        //     p.fill(Color.map.cpu);
+        //
+        //     p.circle(
+        //         tank.get().x,
+        //         tank.get().y,
+        //         this.layout.marker / this.scale
+        //     );
+        // }
 
         if (this.tankManager.player) {
             const player = this.tankManager.player.get();

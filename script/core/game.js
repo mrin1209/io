@@ -68,7 +68,6 @@ export default class Game {
             this.p,
             this.wallManager,
             this.tankManager,
-            this.objectManager,
             this.watchSystem
         );
 
