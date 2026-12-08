@@ -181,7 +181,7 @@ export default class Object {
             }
 
             if (this.shape.decompose) {
-                this.shape.decompose -= 60;
+                this.shape.decompose -= target.power;
             }
         }
 
