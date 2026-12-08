@@ -72,13 +72,16 @@ export default class Object {
         this.object.health = this.shape.armor;
 
         this.active = true;
-        this.invincible = 180;
+        this.invincible = 0;
         // this.search = 0;
 
         this.collision = new Collision();
     }
 
-    run(wallManager, target) {
+    run(
+        wallManager,
+        // target
+    ) {
         if (this.invincible > 0) {
             this.invincible--;
         }
@@ -97,7 +100,10 @@ export default class Object {
 
         this.heel();
 
-        this.move(wallManager, target);
+        this.move(
+            wallManager,
+            // target
+        );
     }
 
     draw() {
@@ -118,21 +124,24 @@ export default class Object {
         p.pop();
     }
 
-    move(wallManager, target) {
+    move(
+        wallManager,
+        // target
+    ) {
         const px = this.x;
         const py = this.y;
 
-        if (target) {
-            const dx = target.x - this.x;
-            const dy = target.y - this.y;
-
-            const distance = Math.hypot(dx, dy);
-
-            if (distance > 0) {
-                this.x += (dx / distance) * this.object.speed * 1.2;
-                this.y += (dy / distance) * this.object.speed * 1.2;
-            }
-        }
+        // if (target) {
+        //     const dx = target.x - this.x;
+        //     const dy = target.y - this.y;
+        //
+        //     const distance = Math.hypot(dx, dy);
+        //
+        //     if (distance > 0) {
+        //         this.x += (dx / distance) * this.object.speed * 1.2;
+        //         this.y += (dy / distance) * this.object.speed * 1.2;
+        //     }
+        // }
 
         this.x += this.rx;
 
@@ -212,32 +221,32 @@ export default class Object {
             }
         }
 
-        if (target.class === 'object') {
-            const dx = this.x - target.x;
-            const dy = this.y - target.y;
-            const distance = Math.hypot(dx, dy);
-
-            if (distance > 0) {
-                this.rx = Math.max(
-                    -this.object.maxSpeed,
-                    Math.min(this.object.maxSpeed, this.rx + (dx / distance) * target.recoil)
-                );
-
-                this.ry = Math.max(
-                    -this.object.maxSpeed,
-                    Math.min(this.object.maxSpeed, this.ry + (dy / distance) * target.recoil)
-                );
-            }
-
-            if (this.invincible > 0) return false;
-            this.invincible = 15;
-
-            if (target.active) {
-                this.object.health -= target.power;
-            } else {
-                this.object.health = Math.max(1, this.object.health - target.power);
-            }
-        }
+        // if (target.class === 'object') {
+        //     const dx = this.x - target.x;
+        //     const dy = this.y - target.y;
+        //     const distance = Math.hypot(dx, dy);
+        //
+        //     if (distance > 0) {
+        //         this.rx = Math.max(
+        //             -this.object.maxSpeed,
+        //             Math.min(this.object.maxSpeed, this.rx + (dx / distance) * target.recoil)
+        //         );
+        //
+        //         this.ry = Math.max(
+        //             -this.object.maxSpeed,
+        //             Math.min(this.object.maxSpeed, this.ry + (dy / distance) * target.recoil)
+        //         );
+        //     }
+        //
+        //     if (this.invincible > 0) return false;
+        //     this.invincible = 15;
+        //
+        //     if (target.active) {
+        //         this.object.health -= target.power;
+        //     } else {
+        //         this.object.health = Math.max(1, this.object.health - target.power);
+        //     }
+        // }
 
         this.object.regeneration = 300;
 

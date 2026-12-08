@@ -77,8 +77,13 @@ export default class ObjectManager {
 
             object.run(
                 this.wallManager,
-                target
+                // target
             );
+        }
+
+        let watch;
+        if (this.watchSystem.watch) {
+            watch = this.watchSystem.watch.get();
         }
 
         // オブジェクト同士の衝突判定
@@ -96,7 +101,7 @@ export default class ObjectManager {
                         objectB.kill(dataA);
                         objectA.death(dataB);
 
-                        if (this.watchSystem.watch && dataA.id === this.watchSystem.watch.get().id) {
+                        if (watch && dataA.id === watch.id) {
                             this.watchSystem.changeWatch(objectB);
                         }
 
@@ -110,7 +115,7 @@ export default class ObjectManager {
                         objectA.kill(dataB);
                         objectB.death(dataA);
 
-                        if (this.watchSystem.watch && dataB.id === this.watchSystem.watch.get().id) {
+                        if (watch && dataB.id === watch.id) {
                             this.watchSystem.changeWatch(objectA);
                         }
 
@@ -144,7 +149,7 @@ export default class ObjectManager {
                         bullet.owner.kill(objectData);
                         object.death(bulletData);
 
-                        if (this.watchSystem.watch && objectData.id === this.watchSystem.watch.get().id) {
+                        if (watch && objectData.id === watch.id) {
                             this.watchSystem.changeWatch(bullet.owner);
                         }
 

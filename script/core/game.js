@@ -157,7 +157,7 @@ export default class Game {
             y: Config.map.height / 2,
         });
 
-        this.field.draw();
+        this.field.draw(view);
         this.wallManager.draw(view);
         this.objectManager.draw(view);
         this.tankManager.draw(view);
