@@ -308,17 +308,17 @@ export default class Tank {
 
     setTargets(tanks) {
         this.targets = tanks ?? [];
-        this.search = 15;
+        this.search = 60;
     }
 
     setTarget(tank) {
         this.target = tank ?? null;
-        this.search = 15;
+        this.search = 60;
     }
 
     setObject(objects) {
         this.objects = objects ?? [];
-        this.search = 15;
+        this.search = 60;
     }
 
     setZoom(delta) {

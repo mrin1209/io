@@ -68,6 +68,7 @@ export default class Game {
             this.p,
             this.wallManager,
             this.tankManager,
+            // this.objectManager,
             this.watchSystem
         );
 
@@ -85,10 +86,10 @@ export default class Game {
         this.spawnSystem.objectManager = this.objectManager;
         this.spawnSystem.wallManager = this.wallManager;
 
-        this.objectManager.setup();
-        this.tankManager.setup();
+        // this.objectManager.setup();
+        // this.tankManager.setup();
 
-        // this.simulation();
+        this.simulation();
 
         if (Config.debug) {
             if (this.tankManager.spawn('debug')) {
@@ -102,7 +103,7 @@ export default class Game {
 
     simulation() {
         const start = performance.now();
-        const total = 60 * 60 * 1;
+        const total = 60 * 60 * 2;
 
         console.clear();
 

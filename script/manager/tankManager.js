@@ -65,7 +65,7 @@ export default class TankManager {
             if (tank instanceof Cpu) {
                 if (tank.tank.search <= 0) {
                     tank.setTarget(this.targetSystem.tanks(tank));
-                    tank.setObject(this.targetSystem.objects(tank));
+                    // tank.setObject(this.targetSystem.objects(tank));
                 }
 
                 this.bulletManager.add(tank.shot());

@@ -6,12 +6,14 @@ export default class map {
         p,
         wallManager,
         tankManager,
+        // objectManager,
         watchSystem
     ) {
         this.p = p;
 
         this.wallManager = wallManager;
         this.tankManager = tankManager;
+        // this.objectManager = objectManager;
         this.watchSystem = watchSystem;
 
         this.layout = {
@@ -42,6 +44,25 @@ export default class map {
 
         p.resetMatrix();
 
+        // // マップ内の情報表示
+        // p.textAlign(p.RIGHT, p.CENTER);
+        // p.textSize(this.layout.textSize);
+        // p.stroke(Color.name.stroke);
+        // p.strokeWeight(this.layout.strokeWeight);
+        // p.fill(Color.name.color);
+        //
+        // p.text(
+        //     `Objects: ${this.objectManager.objects.length}`,
+        //     p.width - this.layout.padding,
+        //     y - this.layout.height / 2
+        // );
+        //
+        // p.text(
+        //     `Tanks: ${this.tankManager.tanks.length}`,
+        //     p.width - this.layout.padding,
+        //     y - this.layout.height - this.layout.height / 2
+        // );
+
         // マップ背景
         p.rectMode(p.CORNER);
         p.stroke(Color.map.border);
@@ -68,16 +89,16 @@ export default class map {
 
         // for (const object of this.objectManager.objects) {
         //     if (!object.get().active) continue;
-
+        //
         //     p.fill(object.shape.color.border);
-
+        //
         //     p.circle(
         //         object.get().x,
         //         object.get().y,
         //         3 / this.scale
         //     );
         // }
-
+        //
         // for (const tank of this.tankManager.tanks) {
         //     if (!tank.get().active || tank.get().type !== "cpu") continue;
         //

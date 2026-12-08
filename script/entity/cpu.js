@@ -27,9 +27,9 @@ export default class Cpu {
             this.tank.scan(target.get())
         );
 
-        this.tank.objects = this.tank.objects.filter(target =>
-            target.get().active && this.tank.scan(target.get())
-        );
+        // this.tank.objects = this.tank.objects.filter(target =>
+        //     target.get().active && this.tank.scan(target.get())
+        // );
 
         // 目標地点が存在する場合、追いかける
         if (this.goal) {
@@ -48,25 +48,25 @@ export default class Cpu {
             if (this.tank.target && !this.tank.scan(this.tank.target.get())) {
                 this.goal = this.tank.target.get();
                 this.tank.target = this.tank.targets[0] ?? null;
-                this.tank.object = null;
+                // this.tank.object = null;
 
                 if (this.tank.target) {
                     this.goal = null;
                 }
             }
 
-            // ターゲットが存在する場合、オブジェクトのターゲットは解除する
-            if (this.tank.target) {
-                this.tank.object = null;
-            // ターゲットが存在しないかつ、オブジェクトも存在しない場合、オブジェクトをターゲットにする
-            } else if (!this.tank.object || !this.tank.object.get().active) {
-                this.tank.object = this.tank.objects[0] ?? null;
-            }
-            // オブジェクトが範囲外に出た場合、目標地点を定め追いかける
-            if (this.tank.object && !this.tank.scan(this.tank.object.get())) {
-                this.goal = this.tank.object.get();
-                this.tank.object = null;
-            }
+            // // ターゲットが存在する場合、オブジェクトのターゲットは解除する
+            // if (this.tank.target) {
+            //     this.tank.object = null;
+            // // ターゲットが存在しないかつ、オブジェクトも存在しない場合、オブジェクトをターゲットにする
+            // } else if (!this.tank.object || !this.tank.object.get().active) {
+            //     this.tank.object = this.tank.objects[0] ?? null;
+            // }
+            // // オブジェクトが範囲外に出た場合、目標地点を定め追いかける
+            // if (this.tank.object && !this.tank.scan(this.tank.object.get())) {
+            //     this.goal = this.tank.object.get();
+            //     this.tank.object = null;
+            // }
         }
 
         this.move(wallManager);
@@ -214,26 +214,26 @@ export default class Cpu {
             this.rotate(Math.atan2(this.dy, this.dx), 180);
         }
 
-        const object = this.tank.objects[0];
+        // const object = this.tank.objects[0];
 
-        if (object?.active) {
-            const dx = this.tank.x - object.x;
-            const dy = this.tank.y - object.y;
-            const distance = Math.hypot(dx, dy);
-
-            const desiredDistance = this.tank.get().radius + object.radius + 50;
-
-            if (distance < desiredDistance) {
-                this.dx = dx / distance;
-                this.dy = dy / distance;
-
-                this.rotate(Math.atan2(dy, dx), 60);
-
-                this.tank.move(this.dx, this.dy, wallManager);
-                this.moveTimer--;
-                return;
-            }
-        }
+        // if (object?.active) {
+        //     const dx = this.tank.x - object.x;
+        //     const dy = this.tank.y - object.y;
+        //     const distance = Math.hypot(dx, dy);
+        //
+        //     const desiredDistance = this.tank.get().radius + object.radius + 50;
+        //
+        //     if (distance < desiredDistance) {
+        //         this.dx = dx / distance;
+        //         this.dy = dy / distance;
+        //
+        //         this.rotate(Math.atan2(dy, dx), 60);
+        //
+        //         this.tank.move(this.dx, this.dy, wallManager);
+        //         this.moveTimer--;
+        //         return;
+        //     }
+        // }
 
         this.tank.move(this.dx, this.dy, wallManager);
         this.moveTimer--;
