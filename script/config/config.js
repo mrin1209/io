@@ -37,7 +37,7 @@ const Config = {
     },
 
     object: {
-        max: 400,
+        max: 200,
         spawn: 10 / 100,
     },
 

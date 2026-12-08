@@ -108,7 +108,9 @@ export default class Game {
         console.clear();
 
         for (let i = 0; i < total; i++) {
-            this.loop();
+            this.objectManager.run();
+            this.tankManager.run();
+            this.bulletManager.run();
 
             if (i % (total / 10) === 0) {
                 console.log(`Loading... ${Math.floor(i / total * 100)}%`);
@@ -137,7 +139,9 @@ export default class Game {
     run() {
         const p = this.p;
 
-        this.loop();
+        this.objectManager.run();
+        this.tankManager.run();
+        this.bulletManager.run();
 
         if (this.tankManager.player) {
             this.nameInput.style.display = "none";
@@ -170,12 +174,6 @@ export default class Game {
         this.drawName.draw(tank);
 
         p.pop();
-    }
-
-    loop() {
-        this.objectManager.run();
-        this.tankManager.run();
-        this.bulletManager.run();
     }
 
     move(dx, dy) {
