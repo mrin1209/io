@@ -1,5 +1,4 @@
 import Tank from "../tank.js";
-import Color from "../../config/color.js";
 
 export default class Sniper extends Tank {
     constructor(param) {
@@ -26,7 +25,7 @@ export default class Sniper extends Tank {
                 ...this.bullet[0],
                 speed  : 6, // 弾丸速度
                 armor  : 15, // 弾丸耐久力
-                power  : 25, // 攻撃力
+                power  : 30, // 攻撃力
                 penetration : 15, // 弾丸攻撃力
                 duration: 100, // 初速持続時間
                 recoil : 0.2, // 着弾反動

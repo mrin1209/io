@@ -14,7 +14,6 @@ export default class Penta extends Tank {
             ...this.gun[0],
             y: y,
             shot: shot,
-            reload : 40, // 連射速度
             length : length, // 砲身長さ
             radius : 7.5, // 砲身太さ
             recoil : 0.1 / 5, // 発射反動
@@ -24,9 +23,9 @@ export default class Penta extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 20 / 5, // 弾丸耐久力
-                power  : 20 / 5, // 攻撃力
-                penetration : 20 / 5, // 弾丸攻撃力
+                armor  : 7.5, // 弾丸耐久力
+                power  : 7.5, // 攻撃力
+                penetration : 7.5, // 弾丸攻撃力
                 radius   : 7.5, // 弾丸半径
                 recoil : 0.1 / 5, // 着弾反動
             }

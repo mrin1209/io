@@ -17,7 +17,9 @@ export default class Gunner extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                armor  : 30, // 弾丸耐久力
                 power  : 30, // 攻撃力
+                penetration : 30, // 弾丸攻撃力
                 recoil : 0.3, // 着弾反動
             }
         ]

@@ -17,6 +17,7 @@ export default class CrossFire extends Tank {
             {
                 ...this.gun[0],
                 id: 2,
+                reload : 36, // 連射速度
                 shot: 16,
                 aim    : 30, // 拡散角度
                 recoil : 0.3, // 発射反動
@@ -30,7 +31,7 @@ export default class CrossFire extends Tank {
                 id: 1,
                 speed  : 8, // 弾丸速度
                 armor  : 10, // 弾丸耐久力
-                power  : 30, // 攻撃力
+                power  : 20, // 攻撃力
                 penetration : 10, // 弾丸攻撃力
                 duration: 75, // 初速持続時間
                 recoil : 0.3, // 着弾反動
@@ -38,7 +39,8 @@ export default class CrossFire extends Tank {
             {
                 ...this.bullet[0],
                 id: 2,
-                power  : 30, // 攻撃力
+                speed  : 4, // 弾丸速度
+                power  : 20, // 攻撃力
                 recoil : 0.3, // 着弾反動
             }
         ]

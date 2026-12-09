@@ -26,6 +26,9 @@ export default class Shotgun extends Tank {
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
+            armor  : 15, // 弾丸耐久力
+            power  : 15, // 攻撃力
+            penetration : 15, // 弾丸攻撃力
             speed: speed,
             range: range,
         }));
