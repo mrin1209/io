@@ -26,7 +26,7 @@ export default class SideTwin extends Tank {
                 power  : 12.5, // 攻撃力
                 penetration : 12.5, // 弾丸攻撃力
                 radius : 7.5, // 砲身太さ
-                recoil : 0, // 着弾反動
+                recoil : 0.1 / 2, // 着弾反動
             }
         ]
 

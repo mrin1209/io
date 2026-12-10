@@ -20,7 +20,7 @@ export default class SideGunner extends Tank {
             {
                 ...this.bullet[0],
                 power  : 25, // 攻撃力
-                recoil : 0, // 着弾反動
+                recoil : 0.2, // 着弾反動
             }
         ]
 
