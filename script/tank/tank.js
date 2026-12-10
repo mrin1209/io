@@ -89,6 +89,8 @@ export default class Tank {
         this.tier = 1;
 
         this.previewScale = 1;
+        this.previewX = 0;
+        this.previewY = 0;
 
         this.active = true;
         this.invincible = 0;
@@ -125,7 +127,6 @@ export default class Tank {
         this.exp = param.exp ?? this.exp;
         this.totalExp = param.totalExp ?? this.totalExp;
         this.tier = param.tier ?? this.tier;
-        this.previewScale = param.previewScale ?? this.previewScale;
         this.target = param.target ?? null;
         this.targets = param.targets ?? [];
         this.object = param.object ?? null;
@@ -652,218 +653,407 @@ export default class Tank {
         }
     }
 
-    draw() {
-        const p = this.p;
-        const ctx = p.drawingContext;
+    draw(preview = false) {
+        if (preview) {
+            const p = this.p;
 
-        p.push();
-
-        p.translate(this.x, this.y);
-        p.rotate(this.angle);
-        p.scale(this.previewScale);
-
-        p.rectMode(p.CORNER);
-
-        ctx.save();
-        ctx.beginPath();
-
-        const clipSize = this.tank.radius * 4 + 1000;
-
-        ctx.rect(
-            -clipSize,
-            -clipSize,
-            clipSize * 2,
-            clipSize * 2
-        );
-
-        ctx.arc(
-            0,
-            0,
-            this.tank.radius,
-            0,
-            Math.PI * 2,
-            true
-        );
-
-        ctx.clip();
-
-        p.stroke(...Color.gun.border, this.tank.transparent);
-        p.strokeWeight(3);
-        p.fill(...Color.gun.fill, this.tank.transparent);
-
-        for (const gun of this.gun) {
             p.push();
 
-            const rad = gun.angle * Math.PI / 180;
-            const x = 0 * Math.cos(rad) - gun.y * Math.sin(rad);
-            const y = gun.x * Math.sin(rad) + gun.y * Math.cos(rad);
+            p.translate(this.previewX, this.previewY);
+            p.rotate(this.angle);
+            p.scale(this.previewScale);
 
-            p.translate(x, y);
-            p.rotate(rad);
+            p.rectMode(p.CORNER);
 
-            switch (gun.type) {
-                case 'normal':
-                    p.rect(
-                        0,
-                        -gun.radius,
-                        gun.length + this.tank.radius,
-                        gun.radius * 2
-                    );
-                    break;
-                case 'wide':
-                    p.beginShape();
-                    p.vertex(0, -gun.radius);
-                    p.vertex(this.tank.radius, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius, gun.radius);
-                    p.vertex(0, gun.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'missile':
-                    p.beginShape();
-                    p.vertex(0, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(0, gun.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'highSpeed':
-                    p.beginShape();
-                    p.vertex(0, -gun.radius);
-                    p.vertex(this.tank.radius, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, -gun.radius + gun.length * Math.tan(gun.aim * 2 / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius + gun.length, gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius, gun.radius);
-                    p.vertex(0, gun.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'shotgun':
-                    p.rect(0, -gun.radius, this.tank.radius + gun.length / 2, gun.radius * 2);
-                    p.beginShape();
-                    p.vertex(this.tank.radius + gun.length / 2, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
-                    p.vertex(this.tank.radius + gun.length / 2, gun.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'trap':
-                    p.beginShape();
-                    p.vertex(0, -gun.radius);
-                    p.vertex(this.tank.radius, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, 0);
-                    p.vertex(this.tank.radius, gun.radius);
-                    p.vertex(0, gun.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'megaTrap':
-                    p.beginShape();
-                    p.vertex(0, -this.tank.radius);
-                    p.vertex(this.tank.radius, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, 0);
-                    p.vertex(this.tank.radius, gun.radius);
-                    p.vertex(0, this.tank.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'homing':
-                    p.rect(0, -gun.radius, this.tank.radius + gun.length, gun.radius * 2);
-                    p.circle(this.tank.radius - gun.radius * 0.5, 0, gun.radius * 3);
-                    break;
-                case 'drone':
-                    p.beginShape();
-                    p.vertex(0, -this.tank.radius);
-                    p.vertex(this.tank.radius + gun.length, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, gun.radius);
-                    p.vertex(0, this.tank.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'battleShip':
-                    p.beginShape();
-                    p.vertex(0, -gun.radius);
-                    p.vertex(this.tank.radius + gun.length, -gun.radius * 0.5);
-                    p.vertex(this.tank.radius + gun.length, gun.radius * 0.5);
-                    p.vertex(0, gun.radius);
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'smash':
-                    p.fill(...Color.gun.border, this.tank.transparent);
-                    p.noStroke();
-                    p.beginShape();
-                    const radius = (this.tank.radius + gun.length) / Math.cos(Math.PI / 6) + 1.5;
-                    for (let i = 0; i < 6; i++) {
-                        const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
-                        p.vertex(
-                            Math.cos(angle) * radius,
-                            Math.sin(angle) * radius
+            p.stroke(...Color.gun.border);
+            p.strokeWeight(3);
+            p.fill(...Color.gun.fill);
+
+            for (const gun of this.gun) {
+                p.push();
+
+                const rad = gun.angle * Math.PI / 180;
+                const x = 0 * Math.cos(rad) - gun.y * Math.sin(rad);
+                const y = gun.x * Math.sin(rad) + gun.y * Math.cos(rad);
+
+                p.translate(x, y);
+                p.rotate(rad);
+
+                switch (gun.type) {
+                    case 'normal':
+                        p.rect(
+                            0,
+                            -gun.radius,
+                            gun.length + this.tank.radius,
+                            gun.radius * 2
                         );
-                    }
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'spike':
-                    p.fill(...Color.gun.border, this.tank.transparent);
-                    p.noStroke();
-                    p.beginShape();
-                    for (let i = 0; i < gun.count * 2; i++) {
-                        const angle = Math.PI * i / gun.count - Math.PI / 2;
-                        const radius = this.tank.radius + 1.5;
-                        const halfAngle = Math.PI / gun.count;
-                        p.vertex(
-                            Math.cos(angle) * (i % 2 === 0
-                                ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
-                                : radius),
-                            Math.sin(angle) * (i % 2 === 0
-                                ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
-                                : radius)
+                        break;
+                    case 'wide':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'missile':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'highSpeed':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius + gun.length * Math.tan(gun.aim * 2 / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'shotgun':
+                        p.rect(0, -gun.radius, this.tank.radius + gun.length / 2, gun.radius * 2);
+                        p.beginShape();
+                        p.vertex(this.tank.radius + gun.length / 2, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length / 2, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'trap':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, 0);
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'megaTrap':
+                        p.beginShape();
+                        p.vertex(0, -this.tank.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, 0);
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, this.tank.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'homing':
+                        p.rect(0, -gun.radius, this.tank.radius + gun.length, gun.radius * 2);
+                        p.circle(this.tank.radius - gun.radius * 0.5, 0, gun.radius * 3);
+                        break;
+                    case 'drone':
+                        p.beginShape();
+                        p.vertex(0, -this.tank.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, gun.radius);
+                        p.vertex(0, this.tank.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'battleShip':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius * 0.5);
+                        p.vertex(this.tank.radius + gun.length, gun.radius * 0.5);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'smash':
+                        p.fill(...Color.gun.border, this.tank.transparent);
+                        p.noStroke();
+                        p.beginShape();
+                        const radius = (this.tank.radius + gun.length) / Math.cos(Math.PI / 6) + 1.5;
+                        for (let i = 0; i < 6; i++) {
+                            const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
+                            p.vertex(
+                                Math.cos(angle) * radius,
+                                Math.sin(angle) * radius
+                            );
+                        }
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'spike':
+                        p.fill(...Color.gun.border, this.tank.transparent);
+                        p.noStroke();
+                        p.beginShape();
+                        for (let i = 0; i < gun.count * 2; i++) {
+                            const angle = Math.PI * i / gun.count - Math.PI / 2;
+                            const radius = this.tank.radius + 1.5;
+                            const halfAngle = Math.PI / gun.count;
+                            p.vertex(
+                                Math.cos(angle) * (i % 2 === 0
+                                    ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
+                                    : radius),
+                                Math.sin(angle) * (i % 2 === 0
+                                    ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
+                                    : radius)
+                            );
+                        }
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'landmine':
+                        p.fill(...Color.gun.border, this.tank.transparent);
+                        p.noStroke();
+                        p.circle(0, 0, (this.tank.radius * 2) + (gun.length * 2) + 3);
+                        break;
+                    case 'beamSaber':
+                        p.rect(
+                            0,
+                            -gun.radius,
+                            gun.length + this.tank.radius,
+                            gun.radius * 2
                         );
-                    }
-                    p.endShape(p.CLOSE);
-                    break;
-                case 'landmine':
-                    p.fill(...Color.gun.border, this.tank.transparent);
-                    p.noStroke();
-                    p.circle(0, 0, (this.tank.radius * 2) + (gun.length * 2) + 3);
-                    break;
-                case 'beamSaber':
-                    p.rect(
-                        0,
-                        -gun.radius,
-                        gun.length + this.tank.radius,
-                        gun.radius * 2
-                    );
-                    p.rect(
-                        this.tank.radius,
-                        -gun.length,
-                        gun.radius / 2,
-                        gun.length * 2
-                    );
+                        p.rect(
+                            this.tank.radius,
+                            -gun.length,
+                            gun.radius / 2,
+                            gun.length * 2
+                        );
 
 
+                }
+                p.pop();
             }
+
+            p.stroke(...this.color.border);
+            p.strokeWeight(3);
+            p.fill(...this.color.fill);
+            p.circle(0, 0, this.tank.radius * 2);
+
+            p.stroke(...Color.gun.border);
+            p.strokeWeight(3);
+            p.fill(...Color.gun.fill);
+
+            for (const gun of this.gun) {
+                if (gun.type !== 'auto') continue;
+
+                p.push();
+                p.rotate(gun.angle - this.angle);
+                p.rect(0, -gun.radius, this.tank.radius, gun.radius * 2);
+                p.circle(0, 0, gun.radius * 3);
+                p.pop();
+            }
+
+            p.pop();
+
+            return;
+        } else {
+            const p = this.p;
+            const ctx = p.drawingContext;
+
+            p.push();
+
+            p.translate(this.x, this.y);
+            p.rotate(this.angle);
+
+            p.rectMode(p.CORNER);
+
+            ctx.save();
+            ctx.beginPath();
+
+            const clipSize = this.tank.radius * 4 + 1000;
+
+            ctx.rect(
+                -clipSize,
+                -clipSize,
+                clipSize * 2,
+                clipSize * 2
+            );
+
+            ctx.arc(
+                0,
+                0,
+                this.tank.radius,
+                0,
+                Math.PI * 2,
+                true
+            );
+
+            ctx.clip();
+
+            p.stroke(...Color.gun.border, this.tank.transparent);
+            p.strokeWeight(3);
+            p.fill(...Color.gun.fill, this.tank.transparent);
+
+            for (const gun of this.gun) {
+                p.push();
+
+                const rad = gun.angle * Math.PI / 180;
+                const x = 0 * Math.cos(rad) - gun.y * Math.sin(rad);
+                const y = gun.x * Math.sin(rad) + gun.y * Math.cos(rad);
+
+                p.translate(x, y);
+                p.rotate(rad);
+
+                switch (gun.type) {
+                    case 'normal':
+                        p.rect(
+                            0,
+                            -gun.radius,
+                            gun.length + this.tank.radius,
+                            gun.radius * 2
+                        );
+                        break;
+                    case 'wide':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'missile':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'highSpeed':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius + gun.length * Math.tan(gun.aim * 2 / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'shotgun':
+                        p.rect(0, -gun.radius, this.tank.radius + gun.length / 2, gun.radius * 2);
+                        p.beginShape();
+                        p.vertex(this.tank.radius + gun.length / 2, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                        p.vertex(this.tank.radius + gun.length / 2, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'trap':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, 0);
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'megaTrap':
+                        p.beginShape();
+                        p.vertex(0, -this.tank.radius);
+                        p.vertex(this.tank.radius, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, 0);
+                        p.vertex(this.tank.radius, gun.radius);
+                        p.vertex(0, this.tank.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'homing':
+                        p.rect(0, -gun.radius, this.tank.radius + gun.length, gun.radius * 2);
+                        p.circle(this.tank.radius - gun.radius * 0.5, 0, gun.radius * 3);
+                        break;
+                    case 'drone':
+                        p.beginShape();
+                        p.vertex(0, -this.tank.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, gun.radius);
+                        p.vertex(0, this.tank.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'battleShip':
+                        p.beginShape();
+                        p.vertex(0, -gun.radius);
+                        p.vertex(this.tank.radius + gun.length, -gun.radius * 0.5);
+                        p.vertex(this.tank.radius + gun.length, gun.radius * 0.5);
+                        p.vertex(0, gun.radius);
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'smash':
+                        p.fill(...Color.gun.border, this.tank.transparent);
+                        p.noStroke();
+                        p.beginShape();
+                        const radius = (this.tank.radius + gun.length) / Math.cos(Math.PI / 6) + 1.5;
+                        for (let i = 0; i < 6; i++) {
+                            const angle = (Math.PI * 2 / 6) * i - Math.PI / 2;
+                            p.vertex(
+                                Math.cos(angle) * radius,
+                                Math.sin(angle) * radius
+                            );
+                        }
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'spike':
+                        p.fill(...Color.gun.border, this.tank.transparent);
+                        p.noStroke();
+                        p.beginShape();
+                        for (let i = 0; i < gun.count * 2; i++) {
+                            const angle = Math.PI * i / gun.count - Math.PI / 2;
+                            const radius = this.tank.radius + 1.5;
+                            const halfAngle = Math.PI / gun.count;
+                            p.vertex(
+                                Math.cos(angle) * (i % 2 === 0
+                                    ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
+                                    : radius),
+                                Math.sin(angle) * (i % 2 === 0
+                                    ? radius * Math.cos(halfAngle) + 2 * radius * Math.sin(halfAngle) * Math.sqrt(3) / 2
+                                    : radius)
+                            );
+                        }
+                        p.endShape(p.CLOSE);
+                        break;
+                    case 'landmine':
+                        p.fill(...Color.gun.border, this.tank.transparent);
+                        p.noStroke();
+                        p.circle(0, 0, (this.tank.radius * 2) + (gun.length * 2) + 3);
+                        break;
+                    case 'beamSaber':
+                        p.rect(
+                            0,
+                            -gun.radius,
+                            gun.length + this.tank.radius,
+                            gun.radius * 2
+                        );
+                        p.rect(
+                            this.tank.radius,
+                            -gun.length,
+                            gun.radius / 2,
+                            gun.length * 2
+                        );
+
+
+                }
+                p.pop();
+            }
+
+            ctx.restore();
+
+            p.stroke(...this.color.border, this.tank.transparent);
+            p.strokeWeight(3);
+            p.fill(...this.color.fill, this.tank.transparent);
+            p.circle(0, 0, this.tank.radius * 2);
+
+            p.stroke(...Color.gun.border, this.tank.transparent);
+            p.strokeWeight(3);
+            p.fill(...Color.gun.fill, this.tank.transparent);
+
+            for (const gun of this.gun) {
+                switch (gun.type) {
+                    case 'auto':
+                        p.rotate(gun.angle - this.angle);
+                        p.rect(0, -gun.radius, this.tank.radius, gun.radius * 2);
+                        p.circle(0, 0, gun.radius * 3);
+                        break;
+                }
+            }
+
             p.pop();
         }
-
-        ctx.restore();
-
-        p.stroke(...this.color.border, this.tank.transparent);
-        p.strokeWeight(3);
-        p.fill(...this.color.fill, this.tank.transparent);
-        p.circle(0, 0, this.tank.radius * 2);
-
-        p.stroke(...Color.gun.border, this.tank.transparent);
-        p.strokeWeight(3);
-        p.fill(...Color.gun.fill, this.tank.transparent);
-
-        for (const gun of this.gun) {
-            switch (gun.type) {
-                case 'auto':
-                    p.rotate(gun.angle - this.angle);
-                    p.rect(0, -gun.radius, this.tank.radius, gun.radius * 2);
-                    p.circle(0, 0, gun.radius * 3);
-                    break;
-            }
-        }
-
-        p.pop();
     }
 
     drawLight() {

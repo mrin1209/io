@@ -20,6 +20,7 @@ export default class Score {
     }
 
     pressed(x, y) {
+        return
         const p = this.p;
 
         for (let i = 0; i < this.ranking.length; i++) {
@@ -52,25 +53,10 @@ export default class Score {
             .sort((a, b) => b.tank.totalExp - a.tank.totalExp)
             .slice(0, this.max)
             .map((item, index) => {
-                const preview = new item.tank.constructor({
-                    p: this.p,
-                    x: 0,
-                    y: 0,
-                    previewScale: this.layout.size / item.tank.get().radius,
-                    totalExp: item.tank.get().totalExp,
-                    level: item.tank.get().level,
-                    id: item.tank.get().id,
-                    name: item.tank.get().name,
-                    type: item.tank.get().type,
-                });
-
-                const y = this.layout.padding + (this.layout.height / 2) + (index * (this.layout.height + this.layout.gap))
-                const x = p.width - this.layout.padding - ((preview.baseRadius * 2) * (this.layout.size / preview.baseRadius));
-
-                preview.x = x;
-                preview.y = y;
-
-                return preview;
+                item.tank.previewX = p.width - this.layout.padding - ((item.tank.baseRadius * 2) * (this.layout.size / item.tank.baseRadius));
+                item.tank.previewY = this.layout.padding + (this.layout.height / 2) + (index * (this.layout.height + this.layout.gap));
+                item.tank.previewScale = this.layout.size / item.tank.tank.radius;
+                return item.tank;
             });
     }
 
@@ -80,10 +66,8 @@ export default class Score {
         p.push();
         p.resetMatrix();
 
-        this.ranking.forEach((tank, index) => {
-            const y = this.layout.padding + (this.layout.height / 2) + (index * (this.layout.height + this.layout.gap))
-            const x = p.width - this.layout.padding - ((tank.baseRadius * 4) * (this.layout.size / tank.baseRadius));
-            tank.draw();
+        this.ranking.forEach((tank) => {
+            tank.draw(true);
 
             p.textAlign(p.RIGHT, p.CENTER);
             p.textSize(this.layout.textSize);
@@ -92,8 +76,8 @@ export default class Score {
             p.fill(Color.name.color);
             p.text(
                 `${tank.name} - ${tank.totalExp >= 1000 ? (tank.totalExp / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : tank.totalExp}`,
-                x,
-                y
+                tank.previewX - (this.layout.padding * 2) - ((tank.baseRadius) * (this.layout.size / tank.baseRadius)),
+                tank.previewY
             );
         });
 
