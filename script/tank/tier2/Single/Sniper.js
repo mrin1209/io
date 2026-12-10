@@ -1,4 +1,4 @@
-import Tank from "../tank.js";
+import Tank from "../../tank.js";
 
 export default class Sniper extends Tank {
     constructor(param) {

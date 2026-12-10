@@ -1,6 +1,6 @@
 import Tank from "../../tank.js";
 
-export default class Rocket extends Tank {
+export default class Booster extends Tank {
     constructor(param) {
         super(param);
 

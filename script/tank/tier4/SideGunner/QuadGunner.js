@@ -1,6 +1,6 @@
 import Tank from "../../tank.js";
 
-export default class SideGunner extends Tank {
+export default class QuadGunner extends Tank {
     constructor(param) {
         super(param);
 
