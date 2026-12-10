@@ -11,7 +11,7 @@ export default class Burst extends Tank {
         ].map(([shot, length]) => ({
             ...this.gun[0],
             shot: shot,
-            reload: 108,
+            reload: 72,
             length : length,  // 砲身サイズ
             aim    : 5, // 拡散角度
             recoil : 0.1, // 発射反動

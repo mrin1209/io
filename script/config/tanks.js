@@ -31,6 +31,8 @@ import AutoSniper from "../tank/tier4/Assassin/AutoSniper.js";
 import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
 import Hunter from "../tank/tier4/Assassin/Hunter.js";
 import Stealth from "../tank/tier4/Assassin/Stealth.js";
+import Lightsaber from "../tank/tier4/BeamSaber/Lightsaber.js";
+import Blitz from "../tank/tier4/Burst/Blitz.js";
 import Launcher from "../tank/tier4/Cannon/Launcher.js";
 import CrossFire from "../tank/tier4/Diffusion/CrossFire.js";
 import Mix from "../tank/tier4/Diffusion/Mix.js";
@@ -58,6 +60,7 @@ import Seeker from "../tank/tier4/SideTwin/Seeker.js";
 import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
 import Landmine from "../tank/tier4/Smash/Landmine.js";
 import Spike from "../tank/tier4/Smash/Spike.js";
+import Laser from "../tank/tier4/Third/Laser.js";
 import Hybrid from "../tank/tier4/Trap/Hybrid.js";
 import MegaTrap from "../tank/tier4/Trap/MegaTrap.js";
 import MicroTrap from "../tank/tier4/Trap/MicroTrap.js";
@@ -171,13 +174,13 @@ const Tanks = {
         },
         // Double
         Third: {
-
+            Laser
         },
         Burst: {
-
+            Blitz
         },
         BeamSaber: {
-
+            Lightsaber
         },
         // Wide
         Gunner: {
