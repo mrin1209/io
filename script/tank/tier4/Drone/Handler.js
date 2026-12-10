@@ -10,7 +10,7 @@ export default class Handler extends Tank {
         ].map(([angle, shot]) => ({
             ...this.gun[0],
             angle: angle,
-            reload: 108,
+            reload: 144,
             recoil : 0, // 発射反動
             type: 'drone',
         }));

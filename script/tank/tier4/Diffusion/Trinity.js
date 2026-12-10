@@ -20,7 +20,7 @@ export default class Trinity extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                power  : 25 / 3, // 攻撃力
+                power  : 20, // 攻撃力
                 recoil : 0.2, // 着弾反動
             }
         ]

@@ -147,18 +147,6 @@ export default class Tank {
     }
 
     run() {
-        if (!this.gun.some(gun => gun.shot <= 0)) {
-            for (const gun of this.gun) {
-                if (gun.shot > 0) {
-                    gun.shot -= this.tank.shotCount;
-                }
-            }
-        } else {
-            for (const [i, gun] of this.gun.entries()) {
-                gun.shot = this.baseStats.gun[i].shot;
-            }
-        }
-
         if (this.invincible > 0) {
             this.invincible--;
         }
@@ -359,34 +347,45 @@ export default class Tank {
     shot(mx, my) {
         const bullets = [];
 
+        if (!mx && !my) {
+            const guns = this.gun.filter(gun =>
+                gun.type !== 'auto' && gun.type !== 'drone'
+            );
+
+            if (this.gun.some(gun => gun.shot <= 0)) {
+                for (const gun of guns) {
+                    const i = this.gun.indexOf(gun);
+                    gun.shot = this.baseStats.gun[i].shot;
+                }
+            }
+        }
+
         for (const gun of this.gun) {
             if (gun.shot <= 0  && this.active) {
                 const bullet = this.bullet.find(item => item.id === gun.id);
 
+                let angle;
+
                 if (gun.type === 'drone') {
                     gun.drones = gun.drones.filter(drone => drone.active);
 
-                    if (gun.drones.length >= 8) {
-                        gun.shot = gun.reload;
+                    if (gun.drones.length < 8) {
+                        angle = this.angle + gun.angle * Math.PI / 180;
+                    } else {
+                        gun.shot++;
                         continue;
                     }
-                }
-
-                let angle;
-
-                if (gun.type === 'auto') {
+                } else if (gun.type === 'auto') {
                     if (this.target && this.target.get().active && this.target.get().transparent > 0) {
                         angle = gun.angle;
                     } else {
-                        gun.shot = gun.reload;
+                        gun.shot++;
                         continue;
                     }
                 } else {
-                    angle = this.angle + gun.angle * Math.PI / 180;
-                }
-
-                if (gun.type !== 'drone' && gun.type !== 'auto') {
-                    if (mx == null || my == null) {
+                    if (mx && my) {
+                        angle = this.angle + gun.angle * Math.PI / 180;
+                    } else {
                         continue;
                     }
                 }
@@ -419,6 +418,8 @@ export default class Tank {
                 this.rx = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.rx - Math.cos(angle) * gun.recoil));
                 this.ry = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.ry - Math.sin(angle) * gun.recoil));
             }
+
+            gun.shot -= this.tank.shotCount;
         }
 
         return bullets;
@@ -569,7 +570,7 @@ export default class Tank {
             this.tank.regeneration = Math.round((this.tank.regeneration - 2.4) * 100) / 100;
             this.tank.heal = Math.round((this.tank.heal + 0.002) * 1000) / 1000;
 
-            if (token && this.level <= 35) {
+            if (token && this.level <= 45) {
                 this.updateToken++;
 
                 if (this.level % 10 === 0) {

@@ -27,7 +27,7 @@ export default class Stealth extends Tank {
                 ...this.bullet[0],
                 speed  : 8, // 弾丸速度
                 armor  : 10, // 弾丸耐久力
-                power  : 30, // 攻撃力
+                power  : 40, // 攻撃力
                 penetration : 10, // 弾丸攻撃力
                 duration: 75, // 初速持続時間
                 radius: 7.5,

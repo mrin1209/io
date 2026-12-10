@@ -7,7 +7,7 @@ export default class Launcher extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                reload : 144, // 連射速度
+                reload : 108, // 連射速度
                 aim    : 5, // 拡散角度
                 radius : 22.5, // 砲身太さ
                 recoil : 0.6, // 発射反動
@@ -18,9 +18,10 @@ export default class Launcher extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                speed: 3,
                 armor  : 100, // 弾丸耐久力
-                power  : 40, // 攻撃力
-                penetration : 40, // 弾丸攻撃力
+                power  : 50, // 攻撃力
+                penetration : 50, // 弾丸攻撃力
                 radius : 22.5, // 砲身太さ
                 recoil : 0.6, // 着弾反動
             }

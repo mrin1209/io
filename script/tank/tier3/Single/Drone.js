@@ -7,7 +7,7 @@ export default class Drone extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                reload: 90,
+                reload: 108,
                 recoil : 0, // 発射反動
                 type: 'drone',
             },

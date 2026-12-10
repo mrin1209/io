@@ -89,7 +89,7 @@ export default class Game {
         // this.objectManager.setup();
         // this.tankManager.setup();
 
-        this.simulation();
+        // this.simulation();
 
         if (Config.debug) {
             if (this.tankManager.spawn('debug')) {

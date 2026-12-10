@@ -22,9 +22,9 @@ export default class Trio extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 20 / 2, // 弾丸耐久力
-                power  : 20 / 2, // 攻撃力
-                penetration : 20 / 2, // 弾丸攻撃力
+                armor  : 15, // 弾丸耐久力
+                power  : 15, // 攻撃力
+                penetration : 15, // 弾丸攻撃力
                 radius   : 7.5, // 弾丸半径
                 recoil : 0.1 / 2, // 着弾反動
             }

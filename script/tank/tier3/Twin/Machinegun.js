@@ -24,9 +24,12 @@ export default class Machinegun extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 20 / 4 / 2, // 弾丸耐久力
-                power  : 20 / 4 / 2, // 攻撃力
-                penetration : 20 / 4 / 2, // 弾丸攻撃力
+                armor  : 3.75, // 弾丸耐久力
+                power  : 3.75, // 攻撃力
+                penetration : 3.75, // 弾丸攻撃力
+                duration: 90, // 初速持続時間
+                deceleration: 2 / 30, // 減速率
+                range  : 120, // 消滅時間
                 radius   : 4, // 弾丸半径
                 recoil : 0.1 / 4 / 2, // 着弾反動
             }
