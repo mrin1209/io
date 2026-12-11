@@ -3,6 +3,8 @@ export default class BattleShip {
         p,
         x,
         y,
+        vx,
+        vy,
         angle,
         owner,
         speed,
@@ -18,8 +20,8 @@ export default class BattleShip {
         this.my = null;
         this.vx = 0;
         this.vy = 0;
-        this.rx = 0;
-        this.ry = 0;
+        this.rx = vx;
+        this.ry = vy;
         this.angle = angle;
         this.owner = owner;
         this.speed = speed;

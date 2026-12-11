@@ -39,7 +39,7 @@ export default class Lightsaber extends Tank {
             ].map(([x]) => ({
                 ...baseGun,
                 id: 2,
-                x: 25,
+                x: 20,
                 angle: x,
                 reload : 0, // 連射速度
                 aim    : 0, // 拡散角度,

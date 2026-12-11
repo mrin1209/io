@@ -92,6 +92,8 @@ export default class Bullet {
                     p,
                     x,
                     y,
+                    vx,
+                    vy,
                     angle,
                     owner,
                     config.speed,

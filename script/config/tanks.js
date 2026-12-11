@@ -1,4 +1,3 @@
-import BattleShip from "../bullet/type/battleShip.js";
 import Single from "../tank/tier1/Single.js";
 import Double from "../tank/tier2/Single/Double.js";
 import Side from "../tank/tier2/Single/Side.js";
@@ -55,6 +54,7 @@ import Gardener from "../tank/tier4/Shotgun/Gardener.js";
 import MicroShot from "../tank/tier4/Shotgun/MicroShot.js";
 import ShotRifle from "../tank/tier4/Shotgun/ShotRifle.js";
 import QuadGunner from "../tank/tier4/SideGunner/QuadGunner.js";
+import BattleShip from "../tank/tier4/SideTwin/BattleShip.js";
 import QuadTwin from "../tank/tier4/SideTwin/QuadTwin.js";
 import Seeker from "../tank/tier4/SideTwin/Seeker.js";
 import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
@@ -106,13 +106,14 @@ const Tanks = {
         Wide: {
             Gunner,
             Shotgun,
+
             Trap,
         },
         Sniper: {
             Assassin,
             HighSpeed,
-            Drone,
             Cannon,
+            Drone,
         },
         Single: {
             Auto,
@@ -179,8 +180,14 @@ const Tanks = {
         Burst: {
             Blitz
         },
-        BeamSaber: {
-            Lightsaber
+        Diffusion: {
+            CrossFire,
+            Trinity,
+            Mix,
+            Third: Third,
+        },
+        None: {
+
         },
         // Wide
         Gunner: {
@@ -189,22 +196,19 @@ const Tanks = {
             CrossFire: CrossFire,
             Gardener: Gardener,
         },
-        Diffusion: {
-            CrossFire,
-            Trinity,
-            Mix,
-            Third: Third,
-        },
         Shotgun: {
             DoubleBarrel,
             Gardener,
             ShotRifle,
             MicroShot,
         },
+        None2: {
+
+        },
         Trap: {
             Tritrap,
-            MegaTrap,
             MicroTrap,
+            MegaTrap,
             Hybrid,
         },
         // Sniper
@@ -226,6 +230,12 @@ const Tanks = {
             Deadeye: Deadeye,
             MegaTrap: MegaTrap,
         },
+        Drone: {
+            Handler,
+            Phantom,
+            AutoDrone,
+            BattleShip: BattleShip,
+        },
         // Single
         Auto: {
             AutoSniper: AutoSniper,
@@ -239,11 +249,11 @@ const Tanks = {
             Seeker: Seeker,
             Radar: Radar,
         },
-        Drone: {
-            Handler,
-            Phantom,
-            AutoDrone,
-            BattleShip: BattleShip,
+        BeamSaber: {
+            Lightsaber,
+
+
+
         },
         Smash: {
             Spike,
