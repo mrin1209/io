@@ -27,9 +27,9 @@ export default class Cpu {
             this.tank.scan(target.get())
         );
 
-        // this.tank.objects = this.tank.objects.filter(target =>
-        //     target.get().active && this.tank.scan(target.get())
-        // );
+        this.tank.objects = this.tank.objects.filter(target =>
+            target.get().active && this.tank.scan(target.get())
+        );
 
         // 目標地点が存在する場合、追いかける
         if (this.goal) {
@@ -55,18 +55,18 @@ export default class Cpu {
                 }
             }
 
-            // // ターゲットが存在する場合、オブジェクトのターゲットは解除する
-            // if (this.tank.target) {
-            //     this.tank.object = null;
-            // // ターゲットが存在しないかつ、オブジェクトも存在しない場合、オブジェクトをターゲットにする
-            // } else if (!this.tank.object || !this.tank.object.get().active) {
-            //     this.tank.object = this.tank.objects[0] ?? null;
-            // }
-            // // オブジェクトが範囲外に出た場合、目標地点を定め追いかける
-            // if (this.tank.object && !this.tank.scan(this.tank.object.get())) {
-            //     this.goal = this.tank.object.get();
-            //     this.tank.object = null;
-            // }
+            // ターゲットが存在する場合、オブジェクトのターゲットは解除する
+            if (this.tank.target) {
+                this.tank.object = null;
+            // ターゲットが存在しないかつ、オブジェクトも存在しない場合、オブジェクトをターゲットにする
+            } else if (!this.tank.object || !this.tank.object.get().active) {
+                this.tank.object = this.tank.objects[0] ?? null;
+            }
+            // オブジェクトが範囲外に出た場合、目標地点を定め追いかける
+            if (this.tank.object && !this.tank.scan(this.tank.object.get())) {
+                this.goal = this.tank.object.get();
+                this.tank.object = null;
+            }
         }
 
         this.move(wallManager);
@@ -111,24 +111,65 @@ export default class Cpu {
                 this.rotate(Math.atan2(dy, dx), 60);
             }
         } else if (target?.active) {
-            const dx = target.x - this.tank.x;
-            const dy = target.y - this.tank.y;
-            const distance = Math.hypot(dx, dy);
+            if (target.class === 'tank') {
+                const dx = target.x - this.tank.x;
+                const dy = target.y - this.tank.y;
+                const distance = Math.hypot(dx, dy);
 
-            const angle = Math.atan2(dy, dx);
+                const angle = Math.atan2(dy, dx);
 
-            const { health, armor, zoom } = this.tank.get();
+                const { health, armor, zoom } = this.tank.get();
 
-            if (target.class === "tank" && health <= armor * 0.3) {
-                this.dx = -Math.cos(angle);
-                this.dy = -Math.sin(angle);
-            } else if (
-                (this.tank.tank.move === "smash" && target.class === "tank") ||
-                (this.tank.tank.move === "rocket" && target.class === "tank")
-            ) {
-                this.dx = Math.cos(angle);
-                this.dy = Math.sin(angle);
+                if (health <= armor * 0.3) {
+                    this.dx = -Math.cos(angle);
+                    this.dy = -Math.sin(angle);
+                } else if (
+                    (this.tank.tank.move === "smash" && target.class === "tank") ||
+                    (this.tank.tank.move === "rocket" && target.class === "tank")
+                ) {
+                    this.dx = Math.cos(angle);
+                    this.dy = Math.sin(angle);
+                } else {
+                    const halfWidth = Config.view.width / zoom / 2;
+                    const halfHeight = Config.view.height / zoom / 2;
+
+                    const viewDistance = Math.min(halfWidth, halfHeight);
+
+                    const desiredDistance = Math.min(
+                        this.tank.bullet[0].duration * this.tank.bullet[0].speed,
+                        viewDistance - 30
+                    );
+
+                    if (this.moveTimer <= 0) {
+                        const direction = Math.floor(this.random.get() * 3);
+
+                        this.turning = [-1, 0, 1][direction];
+                        this.moveTimer = 120;
+                    }
+
+                    const forward =
+                        distance > desiredDistance + 30 ? 1 :
+                            distance < desiredDistance - 30 ? -1 : 0;
+
+                    this.dx = Math.cos(angle) * forward - Math.sin(angle) * this.turning;
+                    this.dy = Math.sin(angle) * forward + Math.cos(angle) * this.turning;
+
+                    const length = Math.hypot(this.dx, this.dy);
+
+                    if (length > 0) {
+                        this.dx /= length;
+                        this.dy /= length;
+                    }
+                }
             } else {
+                const dx = target.x - this.tank.x;
+                const dy = target.y - this.tank.y;
+                const distance = Math.hypot(dx, dy);
+
+                const angle = Math.atan2(dy, dx);
+
+                const zoom = this.tank.get().zoom;
+
                 const halfWidth = Config.view.width / zoom / 2;
                 const halfHeight = Config.view.height / zoom / 2;
 
@@ -136,29 +177,16 @@ export default class Cpu {
 
                 const desiredDistance = Math.min(
                     this.tank.bullet[0].duration * this.tank.bullet[0].speed,
+                    200,
                     viewDistance - 30
                 );
-
-                if (this.moveTimer <= 0) {
-                    const direction = Math.floor(this.random.get() * 3);
-
-                    this.turning = [-1, 0, 1][direction];
-                    this.moveTimer = 120;
-                }
 
                 const forward =
                     distance > desiredDistance + 30 ? 1 :
                         distance < desiredDistance - 30 ? -1 : 0;
 
-                this.dx = Math.cos(angle) * forward - Math.sin(angle) * this.turning;
-                this.dy = Math.sin(angle) * forward + Math.cos(angle) * this.turning;
-
-                const length = Math.hypot(this.dx, this.dy);
-
-                if (length > 0) {
-                    this.dx /= length;
-                    this.dy /= length;
-                }
+                this.dx = Math.cos(angle) * forward;
+                this.dy = Math.sin(angle) * forward;
             }
         } else if (this.moveTimer <= 0) {
             if (this.random.get() < 0.2) {

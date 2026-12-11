@@ -20,7 +20,6 @@ export default class Score {
     }
 
     pressed(x, y) {
-        return
         const p = this.p;
 
         for (let i = 0; i < this.ranking.length; i++) {
