@@ -345,7 +345,7 @@ export default class TankManager {
         if (Config.debug) {
             if (name) {
                 position = {
-                    x: Config.map.width / 2 - 300,
+                    x: Config.map.width / 2 - 100,
                     y: Config.map.height / 2,
                 };
             } else {

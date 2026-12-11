@@ -136,7 +136,7 @@ export default class Tank {
 
         const health = param.health;
 
-        for (let i = 0; i < (param.level - 1 ?? 0); i++) {
+        for (let i = 0; i < (param.level ?? 0); i++) {
             this.levelUp(false);
         }
 
@@ -457,6 +457,11 @@ export default class Tank {
             }
 
             this.target = target.owner;
+
+            this.tank.health -= target.power;
+            this.tank.healCount = this.tank.regeneration;
+
+            this.tank.transparentCount = this.tank.transparentTimer;
         }
 
         if (target.class === 'object') {
@@ -478,12 +483,12 @@ export default class Tank {
             this.ry = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.ry + Math.sin(target.angle) * target.recoil));
 
             this.target = target.owner;
+
+            this.tank.health -= target.power;
+            this.tank.healCount = this.tank.regeneration;
+
+            this.tank.transparentCount = this.tank.transparentTimer;
         }
-
-        this.tank.health -= target.power;
-        this.tank.healCount = this.tank.regeneration;
-
-        this.tank.transparentCount = this.tank.transparentTimer;
 
         return this.tank.health <= 0;
     }
@@ -584,10 +589,6 @@ export default class Tank {
         if (!this.upgradeToken) return false;
         this.upgradeToken--;
         this.tier++;
-
-        if (this.level < (this.tier - 1) * 10) {
-            this.level = ((this.tier - 1) * 10);
-        }
 
         return true;
     }

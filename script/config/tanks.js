@@ -30,6 +30,7 @@ import AutoSniper from "../tank/tier4/Assassin/AutoSniper.js";
 import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
 import Hunter from "../tank/tier4/Assassin/Hunter.js";
 import Stealth from "../tank/tier4/Assassin/Stealth.js";
+import Turret from "../tank/tier4/Auto/Turret.js";
 import Lightsaber from "../tank/tier4/BeamSaber/Lightsaber.js";
 import Blitz from "../tank/tier4/Burst/Blitz.js";
 import Launcher from "../tank/tier4/Cannon/Launcher.js";
@@ -106,7 +107,7 @@ const Tanks = {
         Wide: {
             Gunner,
             Shotgun,
-
+            Turret,
             Trap,
         },
         Sniper: {
@@ -131,8 +132,8 @@ const Tanks = {
             Sakura: Sakura,
         },
         Trio: {
-            WidePellet,
             Spread,
+            WidePellet,
             Sakura,
             Penta: Penta,
         },

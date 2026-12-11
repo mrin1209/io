@@ -31,6 +31,10 @@ export default class AutoDrone extends Tank {
             {
                 ...this.bullet[0],
                 id: 2,
+                armor  : 12.5, // 弾丸耐久力
+                power  : 12.5, // 攻撃力
+                penetration : 12.5, // 弾丸攻撃力
+                radius : 7.5, // 砲身太さ
                 type: 'auto',
             }
         ]

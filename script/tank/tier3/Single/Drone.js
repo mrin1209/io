@@ -16,6 +16,9 @@ export default class Drone extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                armor  : 20, // 弾丸耐久力
+                power  : 20, // 攻撃力
+                penetration : 20, // 弾丸攻撃力
                 type: 'drone',
             }
         ]
