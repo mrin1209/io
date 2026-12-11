@@ -14,6 +14,7 @@ export default class Focus extends Tank {
         ].map(([y, angle]) => ({
             ...this.gun[0],
             y: y,
+            reload : 72, // 連射速度
             angle: angle,
             radius : 7.5, // 砲身太さ
             aim    : 0, // 拡散角度
@@ -24,9 +25,9 @@ export default class Focus extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 20 / 5, // 弾丸耐久力
-                power  : 20 / 5, // 攻撃力
-                penetration : 20 / 5, // 弾丸攻撃力
+                armor  : 15, // 弾丸耐久力
+                power  : 15, // 攻撃力
+                penetration : 15, // 弾丸攻撃力
                 radius   : 7.5, // 弾丸半径
                 recoil : 0.1 / 5, // 着弾反動
             }

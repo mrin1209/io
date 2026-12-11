@@ -7,7 +7,7 @@ export default class Gunner extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                aim    : 30, // 拡散角度
+                aim    : 35, // 拡散角度
                 length: 17.5,
                 recoil : 0.3, // 発射反動
                 type: 'wide',

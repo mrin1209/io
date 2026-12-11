@@ -7,7 +7,7 @@ export default class Broken extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                aim    : 40, // 拡散角度
+                aim    : 45, // 拡散角度
                 length: 20,
                 recoil : 0.4, // 発射反動
                 type: 'wide',

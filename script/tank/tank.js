@@ -675,7 +675,7 @@ export default class Tank {
                 p.push();
 
                 const rad = gun.angle * Math.PI / 180;
-                const x = 0 * Math.cos(rad) - gun.y * Math.sin(rad);
+                const x = gun.x * Math.cos(rad) - gun.y * Math.sin(rad);
                 const y = gun.x * Math.sin(rad) + gun.y * Math.cos(rad);
 
                 p.translate(x, y);

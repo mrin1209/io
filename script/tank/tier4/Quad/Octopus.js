@@ -24,7 +24,10 @@ export default class Octopus extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                radius   : 7.5, // 弾丸半径
+                armor  : 12.5, // 弾丸耐久力
+                power  : 12.5, // 攻撃力
+                penetration : 12.5, // 弾丸攻撃力
+                radius : 7.5, // 砲身太さ
             }
         ]
 
