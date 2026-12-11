@@ -10,12 +10,12 @@ export default class Turret extends Tank {
             [240],
         ].map(([angle]) => ({
                 ...this.gun[0],
-                x: this.tank.radius,
                 angle: angle,
                 aim    : 0, // 拡散角度
+                length: 25,
                 radius : 7.5, // 砲身太さ
                 recoil : 0, // 発射反動
-                type: 'turret',
+                type: 'auto',
         }));
 
         this.bullet = [
