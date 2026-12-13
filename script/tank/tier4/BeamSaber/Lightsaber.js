@@ -52,8 +52,8 @@ export default class Lightsaber extends Tank {
                 ...this.bullet[0],
                 id: 1,
                 speed  : 0, // 弾丸速度
-                armor  : 200, // 弾丸耐久力
-                power  : 0.5, // 攻撃力
+                armor  : 100, // 弾丸耐久力
+                power  : 0.2, // 攻撃力
                 penetration : 0, // 弾丸攻撃力
                 range: 5,
                 duration: 0, // 初速持続時間

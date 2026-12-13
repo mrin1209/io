@@ -24,9 +24,9 @@ export default class BattleShip extends Tank {
             {
                 ...this.bullet[0],
                 speed: 3,
-                armor  : 7.5, // 弾丸耐久力
+                armor  : 15, // 弾丸耐久力
                 power  : 7.5, // 攻撃力
-                penetration : 7.5, // 弾丸攻撃力
+                penetration : 15, // 弾丸攻撃力
                 radius : 4, // 砲身太さ
                 recoil : 0.1, // 着弾反動
                 type: 'battleShip',

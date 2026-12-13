@@ -29,18 +29,18 @@ export default class Sakura extends Tank {
             {
                 ...this.bullet[0],
                 id: 1,
-                armor  : 20, // 弾丸耐久力
+                armor  : 15, // 弾丸耐久力
                 power  : 20, // 攻撃力
-                penetration : 20, // 弾丸攻撃力
+                penetration : 15, // 弾丸攻撃力
                 radius   : 10, // 弾丸半径
                 recoil : 0.1, // 着弾反動
             },
             {
                 ...this.bullet[0],
                 id: 2,
-                armor  : 3.75, // 弾丸耐久力
-                power  : 3.75, // 攻撃力
-                penetration : 3.75, // 弾丸攻撃力
+                armor  : 4, // 弾丸耐久力
+                power  : 4, // 攻撃力
+                penetration : 4, // 弾丸攻撃力
                 radius   : 5, // 弾丸半径
                 recoil : 0.1 / 4, // 着弾反動
             }

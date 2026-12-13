@@ -20,7 +20,7 @@ export default class Launcher extends Tank {
                 ...this.bullet[0],
                 speed: 3,
                 armor  : 100, // 弾丸耐久力
-                power  : 50, // 攻撃力
+                power  : 75, // 攻撃力
                 penetration : 50, // 弾丸攻撃力
                 radius : 22.5, // 砲身太さ
                 recoil : 0.6, // 着弾反動

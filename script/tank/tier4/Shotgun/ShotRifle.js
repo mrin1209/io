@@ -10,28 +10,31 @@ export default class ShotRifle extends Tank {
         }
 
         this.gun = [
-            [1, 5, "shotgun"],
-            [2, 5, ""],
-            [3, 5, ""],
-        ].map(([id, aim, type]) => ({
+            [1, "shotgun"],
+            [2, ""],
+            [3, ""],
+        ].map(([id,  type]) => ({
             ...this.gun[0],
             id: id,
-            reload: 90,
-            aim: aim,
-            length: 25,
+            reload: 108,
+            aim    : 5, // 拡散角度
+            length : 25,  // 砲身長さ
+            recoil : 0.3, // 発射反動
             type: type,
         }));
 
         this.bullet = [
-            [1, 6, 160],
-            [2, 5.75, 170],
-            [3, 5.5, 180],
+            [1, 6, 140],
+            [2, 5.75, 150],
+            [3, 5.5, 160],
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
             speed: speed,
-            range: range,
+            power  : 25,
             duration: 100, // 初速持続時間
+            deceleration: 3 / 30, // 減速率
+            range: range,
         }));
 
         super.setup(param);

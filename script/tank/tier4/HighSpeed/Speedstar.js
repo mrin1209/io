@@ -23,6 +23,9 @@ export default class Speedstar extends Tank {
             {
                 ...this.bullet[0],
                 speed  : 8, // 弾丸速度
+                armor  : 30, // 弾丸耐久力
+                power  : 30, // 弾丸耐久力
+                penetration : 30, // 弾丸攻撃力
                 duration: 75, // 初速持続時間
                 recoil : 0.3, // 着弾反動
             }

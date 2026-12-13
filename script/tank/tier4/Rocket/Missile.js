@@ -29,9 +29,9 @@ export default class Missile extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 20 / 3 / 2, // 弾丸耐久力
-                power  : 20 / 3 / 2, // 攻撃力
-                penetration : 20 / 3 / 2, // 弾丸攻撃力
+                armor  : 4, // 弾丸耐久力
+                power  : 4, // 攻撃力
+                penetration : 4, // 弾丸攻撃力
                 radius   : 7.5, // 弾丸半径
                 recoil : 0.1, // 着弾反動
                 type: 'normal',

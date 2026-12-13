@@ -17,7 +17,9 @@ export default class Broken extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                armor  : 35, // 弾丸耐久力
                 power  : 35, // 攻撃力
+                penetration : 35, // 弾丸攻撃力
                 recoil : 0.4, // 着弾反動
             }
         ]

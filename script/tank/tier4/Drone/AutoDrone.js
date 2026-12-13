@@ -8,8 +8,9 @@ export default class AutoDrone extends Tank {
             {
                 ...this.gun[0],
                 id: 1,
-                reload: 90,
+                reload: 108,
                 recoil : 0, // 発射反動
+                max : 4,
                 type: 'drone',
             },
             {
@@ -26,6 +27,9 @@ export default class AutoDrone extends Tank {
             {
                 ...this.bullet[0],
                 id: 1,
+                armor  : 20, // 弾丸耐久力
+                power  : 20, // 攻撃力
+                penetration : 20, // 弾丸攻撃力
                 type: 'drone',
             },
             {

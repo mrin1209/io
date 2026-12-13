@@ -14,7 +14,7 @@ export default class Hunter extends Tank {
                 ...this.gun[0],
                 reload : 72, // 連射速度
                 aim    : 5, // 拡散角度
-                length : 25,  // 砲身長さ
+                length : 30,  // 砲身長さ
                 recoil : 0.3, // 発射反動
                 type: 'homing',
             },
@@ -24,10 +24,13 @@ export default class Hunter extends Tank {
             {
                 ...this.bullet[0],
                 speed  : 8, // 弾丸速度
+                homing  : 90, // 追尾
                 armor  : 10, // 弾丸耐久力
                 power  : 40, // 攻撃力
                 penetration : 10, // 弾丸攻撃力
-                duration: 75, // 初速持続時間
+                duration: 60, // 初速持続時間
+                deceleration: 4 / 30, // 減速率
+                range: 120,
                 recoil : 0.3, // 着弾反動
                 type: 'homing',
             }

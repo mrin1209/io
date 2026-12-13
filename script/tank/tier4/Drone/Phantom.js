@@ -12,7 +12,7 @@ export default class Phantom extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                reload: 90,
+                reload: 108,
                 radius: 7.5,
                 length: 10,
                 recoil : 0, // 発射反動
@@ -23,6 +23,9 @@ export default class Phantom extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                armor  : 20, // 弾丸耐久力
+                power  : 20, // 攻撃力
+                penetration : 20, // 弾丸攻撃力
                 type: 'drone',
             }
         ]

@@ -59,6 +59,7 @@ export default class Tank {
                 radius : 10, // 砲身太さ
                 count  : 1, // 同時発射数
                 drones : [],
+                max : 8, // 最大ドローン
                 recoil : 0.1, // 発射反動
             }
         ]
@@ -369,7 +370,7 @@ export default class Tank {
                 if (gun.type === 'drone') {
                     gun.drones = gun.drones.filter(drone => drone.active);
 
-                    if (gun.drones.length < 8) {
+                    if (gun.drones.length < gun.max) {
                         angle = this.angle + gun.angle * Math.PI / 180;
                     } else {
                         gun.shot++;

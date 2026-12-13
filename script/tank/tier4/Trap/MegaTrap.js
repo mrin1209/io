@@ -10,7 +10,7 @@ export default class MegaTrap extends Tank {
                 aim    : 20, // 拡散角度
                 reload : 90,
                 length : 20,  // 砲身サイズ
-                radius: 22.5,
+                radius: 20,
                 recoil : 0.2, // 発射反動
                 type: 'megaTrap',
             },
@@ -22,12 +22,12 @@ export default class MegaTrap extends Tank {
                 speed  : 2, // 弾丸速度
                 armor  : 100, // 弾丸耐久力
                 power  : 50, // 攻撃力
-                penetration : 500, // 弾丸攻撃力
+                penetration : 200, // 弾丸攻撃力
                 duration: 15, // 初速持続時間
                 deceleration: 2 / 30, // 減速率
                 range  : 1800, // 消滅時間
                 radius: 22.5,
-                recoil : 0.03, // 着弾反動
+                recoil : 0.05, // 着弾反動
                 type: 'trap',
             }
         ]

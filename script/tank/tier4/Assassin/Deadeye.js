@@ -28,6 +28,8 @@ export default class Deadeye extends Tank {
                 power  : 50, // 攻撃力
                 penetration : 5, // 弾丸攻撃力
                 duration: 60, // 初速持続時間
+                deceleration: 4 / 30, // 減速率
+                range: 120,
                 recoil : 0.4, // 着弾反動
             }
         ]

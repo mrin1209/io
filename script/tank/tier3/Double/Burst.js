@@ -21,9 +21,9 @@ export default class Burst extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 17.5, // 弾丸耐久力
+                armor  : 20, // 弾丸耐久力
                 power  : 17.5, // 攻撃力
-                penetration : 17.5, // 弾丸攻撃力
+                penetration : 20, // 弾丸攻撃力
                 recoil : 0.1, // 着弾反動
             }
         ]

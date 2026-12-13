@@ -4,7 +4,7 @@ import Side from "../tank/tier2/Single/Side.js";
 import Sniper from "../tank/tier2/Single/Sniper.js";
 import Twin from "../tank/tier2/Single/Twin.js";
 import Wide from "../tank/tier2/Single/Wide.js";
-import BeamSaber from "../tank/tier3/Double/BeamSaber.js";
+import BeamSaber from "../tank/tier3/Single/BeamSaber.js";
 import Burst from "../tank/tier3/Double/Burst.js";
 import Third from "../tank/tier3/Double/Third.js";
 import Quad from "../tank/tier3/Side/Quad.js";
@@ -12,7 +12,7 @@ import Rocket from "../tank/tier3/Side/Rocket.js";
 import SideGunner from "../tank/tier3/Side/SideGunner.js";
 import SideTwin from "../tank/tier3/Side/SideTwin.js";
 import Auto from "../tank/tier3/Single/Auto.js";
-import Drone from "../tank/tier3/Single/Drone.js";
+import Drone from "../tank/tier3/Sniper/Drone.js";
 import Homing from "../tank/tier3/Single/Homing.js";
 import Smash from "../tank/tier3/Single/Smash.js";
 import Assassin from "../tank/tier3/Sniper/Assassin.js";
@@ -22,11 +22,10 @@ import Hitting from "../tank/tier3/Twin/Hitting.js";
 import Machinegun from "../tank/tier3/Twin/Machinegun.js";
 import Trio from "../tank/tier3/Twin/Trio.js";
 import Triple from "../tank/tier3/Twin/Triple.js";
-import Diffusion from "../tank/tier3/Wide/Diffusion.js";
+import Diffusion from "../tank/tier3/Double/Diffusion.js";
 import Gunner from "../tank/tier3/Wide/Gunner.js";
 import Shotgun from "../tank/tier3/Wide/Shotgun.js";
 import Trap from "../tank/tier3/Wide/Trap.js";
-import Turret from "../tank/tier3/Wide/Turret.js";
 import AutoSniper from "../tank/tier4/Assassin/AutoSniper.js";
 import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
 import Hunter from "../tank/tier4/Assassin/Hunter.js";
@@ -38,6 +37,7 @@ import CrossFire from "../tank/tier4/Diffusion/CrossFire.js";
 import Mix from "../tank/tier4/Diffusion/Mix.js";
 import Trinity from "../tank/tier4/Diffusion/Trinity.js";
 import AutoDrone from "../tank/tier4/Drone/AutoDrone.js";
+import DroneCannon from "../tank/tier4/Drone/DroneCannon.js";
 import Handler from "../tank/tier4/Drone/Handler.js";
 import Phantom from "../tank/tier4/Drone/Phantom.js";
 import Broken from "../tank/tier4/Gunner/Broken.js";
@@ -107,7 +107,7 @@ const Tanks = {
         Wide: {
             Gunner,
             Shotgun,
-            Turret,
+            // Turret,
             Trap,
         },
         Sniper: {
@@ -228,14 +228,14 @@ const Tanks = {
         Cannon: {
             Launcher,
             Mix: Mix,
-            Deadeye: Deadeye,
             MegaTrap: MegaTrap,
+            DroneCannon: DroneCannon,
         },
         Drone: {
             Handler,
             Phantom,
             AutoDrone,
-            BattleShip: BattleShip,
+            DroneCannon,
         },
         // Single
         Auto: {

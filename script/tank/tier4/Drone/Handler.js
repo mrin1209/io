@@ -5,9 +5,9 @@ export default class Handler extends Tank {
         super(param);
 
         this.gun = [
-            [0],
-            [180],
-        ].map(([angle, shot]) => ({
+            [90],
+            [270],
+        ].map(([angle]) => ({
             ...this.gun[0],
             angle: angle,
             reload: 144,
@@ -18,6 +18,9 @@ export default class Handler extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
+                armor  : 20, // 弾丸耐久力
+                power  : 20, // 攻撃力
+                penetration : 20, // 弾丸攻撃力
                 type: 'drone',
             }
         ]

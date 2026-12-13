@@ -22,7 +22,9 @@ export default class HighSpeed extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                speed  : 6, // 弾丸速度
+                speed : 6, // 弾丸速度
+                armor : 25, // 弾丸耐久力
+                penetration : 25, // 弾丸攻撃力
                 duration: 100, // 初速持続時間
                 recoil : 0.2, // 発射反動
             }

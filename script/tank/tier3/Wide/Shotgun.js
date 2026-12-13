@@ -19,16 +19,14 @@ export default class Shotgun extends Tank {
         }));
 
         this.bullet = [
-            [1, 4, 150],
-            [2, 3.75, 160],
-            [3, 3.5, 170],
-            [4, 3.25, 180],
+            [1, 4, 120],
+            [2, 3.75, 130],
+            [3, 3.5, 140],
+            [4, 3.25, 150],
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
-            armor  : 12.5, // 弾丸耐久力
             power  : 12.5, // 攻撃力
-            penetration : 12.5, // 弾丸攻撃力
             speed: speed,
             range: range,
         }));

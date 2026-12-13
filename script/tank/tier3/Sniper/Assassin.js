@@ -28,6 +28,8 @@ export default class Assassin extends Tank {
                 power  : 40, // 攻撃力
                 penetration : 10, // 弾丸攻撃力
                 duration: 75, // 初速持続時間
+                deceleration: 4 / 30, // 減速率
+                range: 120,
                 recoil : 0.3, // 着弾反動
             }
         ]

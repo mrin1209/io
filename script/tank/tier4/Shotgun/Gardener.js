@@ -16,7 +16,8 @@ export default class Gardener extends Tank {
         ].map(([id, aim, type]) => ({
             ...this.gun[0],
             id: id,
-            aim: aim,
+            reload: 54,
+            aim: 45,
             length: 15,
             radius : 12.5,
             type: type,
@@ -30,6 +31,7 @@ export default class Gardener extends Tank {
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
+            power  : 5, // 攻撃力
             speed: speed,
             range: range,
         }));

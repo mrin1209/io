@@ -28,6 +28,8 @@ export default class Sniper extends Tank {
                 power  : 30, // 攻撃力
                 penetration : 15, // 弾丸攻撃力
                 duration: 100, // 初速持続時間
+                deceleration: 3 / 30, // 減速率
+                range: 150,
                 recoil : 0.2, // 着弾反動
             }
         ]
