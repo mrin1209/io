@@ -1056,6 +1056,7 @@ export default class Tank {
             angle: this.angle,
             radius: this.tank.radius,
             zoom: this.tank.zoom,
+            move: this.tank.move,
             type: this.type,
             name: this.name,
             active: this.active,

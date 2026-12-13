@@ -31,7 +31,9 @@ export default class ShotRifle extends Tank {
             ...this.bullet[0],
             id: id,
             speed: speed,
-            power  : 25,
+            armor  : 15, // 弾丸耐久力
+            power  : 25, // 攻撃力
+            penetration : 15, // 弾丸攻撃力
             duration: 100, // 初速持続時間
             deceleration: 3 / 30, // 減速率
             range: range,

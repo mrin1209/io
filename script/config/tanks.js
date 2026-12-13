@@ -185,7 +185,6 @@ const Tanks = {
             CrossFire,
             Trinity,
             Mix,
-            Third: Third,
         },
         None: {
 
@@ -222,7 +221,6 @@ const Tanks = {
         HighSpeed: {
             Speedstar,
             Deadeye: Deadeye,
-            Third: Third,
             Burst: Burst,
         },
         Cannon: {

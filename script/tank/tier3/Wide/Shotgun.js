@@ -12,7 +12,7 @@ export default class Shotgun extends Tank {
         ].map(([id, aim, type]) => ({
             ...this.gun[0],
             id: id,
-            reload: 72,
+            reload: 90,
             aim: aim,
             length: 20,
             type: type,
@@ -26,7 +26,7 @@ export default class Shotgun extends Tank {
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
-            power  : 12.5, // 攻撃力
+            power  : 15, // 攻撃力
             speed: speed,
             range: range,
         }));

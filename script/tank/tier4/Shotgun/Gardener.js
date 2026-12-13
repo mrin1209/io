@@ -31,7 +31,7 @@ export default class Gardener extends Tank {
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
-            power  : 5, // 攻撃力
+            power  : 2.5, // 攻撃力
             speed: speed,
             range: range,
         }));

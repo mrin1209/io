@@ -17,7 +17,7 @@ export default class DoubleBarrel extends Tank {
             ...this.gun[0],
             id: id,
             y: y,
-            reload: 108,
+            reload: 144,
             aim: aim,
             length: 20,
             radius : 7.5,
@@ -32,7 +32,9 @@ export default class DoubleBarrel extends Tank {
         ].map(([id, speed, range]) => ({
             ...this.bullet[0],
             id: id,
-            power  : 12.5, // 攻撃力
+            armor  : 15, // 弾丸耐久力
+            power  : 15, // 攻撃力
+            penetration : 15, // 弾丸攻撃力
             speed: speed,
             range: range,
         }));

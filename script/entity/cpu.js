@@ -124,8 +124,8 @@ export default class Cpu {
                     this.dx = -Math.cos(angle);
                     this.dy = -Math.sin(angle);
                 } else if (
-                    (this.tank.tank.move === "smash" && target.class === "tank") ||
-                    (this.tank.tank.move === "rocket" && target.class === "tank")
+                    this.tank.tank.move === "smash" ||
+                    this.tank.tank.move === "rocket"
                 ) {
                     this.dx = Math.cos(angle);
                     this.dy = Math.sin(angle);
@@ -182,8 +182,10 @@ export default class Cpu {
                 );
 
                 const forward =
-                    distance > desiredDistance + 30 ? 1 :
-                        distance < desiredDistance - 30 ? -1 : 0;
+                    this.tank.tank.move === "smash" ||
+                    this.tank.tank.move === "rocket" ? 1 :
+                        distance > desiredDistance + 30 ? 1 :
+                            distance < desiredDistance - 30 ? -1 : 0;
 
                 this.dx = Math.cos(angle) * forward;
                 this.dy = Math.sin(angle) * forward;

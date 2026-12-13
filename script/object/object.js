@@ -211,13 +211,18 @@ export default class Object {
                 );
             }
 
-            if (this.invincible > 0) return false;
-            this.invincible = 15;
+            if (
+                target.move === "smash" ||
+                target.move === "rocket"
+            ) {
+                if (this.invincible > 0) return false;
+                this.invincible = 15;
 
-            if (target.active) {
-                this.object.health -= target.power;
-            } else {
-                this.object.health = Math.max(1, this.object.health - target.power);
+                if (target.active) {
+                    this.object.health -= target.power;
+                } else {
+                    this.object.health = Math.max(1, this.object.health - target.power);
+                }
             }
         }
 
