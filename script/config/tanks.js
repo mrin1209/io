@@ -16,13 +16,13 @@ import Drone from "../tank/tier3/Sniper/Drone.js";
 import Homing from "../tank/tier3/Single/Homing.js";
 import Smash from "../tank/tier3/Single/Smash.js";
 import Assassin from "../tank/tier3/Sniper/Assassin.js";
-import Cannon from "../tank/tier3/Sniper/Cannon.js";
 import HighSpeed from "../tank/tier3/Sniper/HighSpeed.js";
 import Hitting from "../tank/tier3/Twin/Hitting.js";
 import Machinegun from "../tank/tier3/Twin/Machinegun.js";
 import Trio from "../tank/tier3/Twin/Trio.js";
 import Triple from "../tank/tier3/Twin/Triple.js";
 import Diffusion from "../tank/tier3/Double/Diffusion.js";
+import Cannon from "../tank/tier3/Wide/Cannon.js";
 import Gunner from "../tank/tier3/Wide/Gunner.js";
 import Shotgun from "../tank/tier3/Wide/Shotgun.js";
 import Trap from "../tank/tier3/Wide/Trap.js";
@@ -107,13 +107,12 @@ const Tanks = {
         Wide: {
             Gunner,
             Shotgun,
-            // Turret,
+            Cannon,
             Trap,
         },
         Sniper: {
             Assassin,
             HighSpeed,
-            Cannon,
             Drone,
         },
         Single: {

@@ -20,9 +20,9 @@ export default class Third extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 12.5, // 弾丸耐久力
+                armor  : 15, // 弾丸耐久力
                 power  : 10, // 攻撃力
-                penetration : 12.5, // 弾丸攻撃力
+                penetration : 15, // 弾丸攻撃力
                 recoil : 0.1 / 3, // 着弾反動
             }
         ]

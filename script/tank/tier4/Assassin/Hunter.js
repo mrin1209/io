@@ -25,9 +25,9 @@ export default class Hunter extends Tank {
                 ...this.bullet[0],
                 speed  : 8, // 弾丸速度
                 homing  : 90, // 追尾
-                armor  : 10, // 弾丸耐久力
+                armor  : 30, // 弾丸耐久力
                 power  : 40, // 攻撃力
-                penetration : 10, // 弾丸攻撃力
+                penetration : 30, // 弾丸攻撃力
                 duration: 60, // 初速持続時間
                 deceleration: 4 / 30, // 減速率
                 range: 120,

@@ -23,9 +23,9 @@ export default class Laser extends Tank {
         this.bullet = [
             {
                 ...this.bullet[0],
-                armor  : 12.5, // 弾丸耐久力
+                armor  : 15, // 弾丸耐久力
                 power  : 7.5, // 攻撃力
-                penetration : 12.5, // 弾丸攻撃力
+                penetration : 15, // 弾丸攻撃力
                 recoil : 0.1 / 5, // 着弾反動
             }
         ]
