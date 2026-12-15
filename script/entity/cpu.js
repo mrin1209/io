@@ -276,8 +276,8 @@ export default class Cpu {
             const dx = target.x - this.tank.x;
             const dy = target.y - this.tank.y;
 
-            const vx = (target.owner?.vx ?? 0) - this.tank.vx;
-            const vy = (target.owner?.vy ?? 0) - this.tank.vy;
+            const vx = (target.owner?.vx ?? 0) - (this.tank.vx / 2);
+            const vy = (target.owner?.vy ?? 0) - (this.tank.vy / 2);
 
             const a = vx * vx + vy * vy - this.tank.bullet[0].speed * this.tank.bullet[0].speed;
             const b = 2 * (dx * vx + dy * vy);
