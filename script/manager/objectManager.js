@@ -145,6 +145,7 @@ export default class ObjectManager {
                         bullet.death();
                     }
 
+                    bullet.owner.damage(bulletData, objectData);
                     if (object.hit(bulletData)) {
                         bullet.owner.kill(objectData);
                         object.death(bulletData);

@@ -49,6 +49,9 @@ export default class BulletManager {
                 if (!dataB.active) continue;
 
                 if (this.collision.circleCircle(dataA,dataB)){
+                    bulletA.owner.damage(dataA, dataB);
+                    bulletB.owner.damage(dataB, dataA);
+
                     if (bulletA.hit(dataB)) {
                         bulletB.kill(dataA);
                         bulletA.death(dataB);

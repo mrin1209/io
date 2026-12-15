@@ -24,6 +24,22 @@ export default class Tank {
         this.status = new Status();
         this.baseRadius = 15;
 
+        this.result = {
+            time: 0,
+            traveled: 0,
+            level: 0,
+            exp: 0,
+            update: 0,
+            upgrade: 0,
+            kill: 0,
+            damage: 0,
+            hit: 0,
+            shot: 0,
+            objectKill: 0,
+            objectDamage: 0,
+            tanks: [],
+        }
+
         this.tank = {
             speed  : 4,   // 移動速度
             maxSpeed: 2,   // 最大速度
@@ -156,6 +172,8 @@ export default class Tank {
             this.search--;
         }
 
+        this.result.time++;
+
         if (this.tank.type === 'transparent') {
             if (this.tank.transparentCount > 0) {
                 this.tank.transparentCount--;
@@ -281,6 +299,11 @@ export default class Tank {
         this.ry = Math.abs(this.ry) <= this.tank.deceleration
             ? 0
             : this.ry - Math.sign(this.ry) * this.tank.deceleration;
+
+        this.result.traveled += Math.hypot(
+            this.x - px,
+            this.y - py
+        );
     }
 
     rotate(gun, angle, speed) {
@@ -427,6 +450,8 @@ export default class Tank {
     }
 
     add(x, y, angle, bullet) {
+        this.result.shot++;
+
         return new Bullet(
             this.p,
             x,
@@ -441,57 +466,6 @@ export default class Tank {
                 ...bullet,
             },
         );
-    }
-
-    hit(target) {
-        if (target.class === 'tank') {
-            if (this.invincible > 0) return false;
-            this.invincible = 30;
-
-            const dx = this.x - target.x;
-            const dy = this.y - target.y;
-            const distance = Math.hypot(dx, dy);
-
-            if (distance > 0) {
-                this.rx += (dx / distance) * target.recoil;
-                this.ry += (dy / distance) * target.recoil;
-            }
-
-            this.target = target.owner;
-
-            this.tank.health -= target.power;
-            this.tank.healCount = this.tank.regeneration;
-
-            this.tank.transparentCount = this.tank.transparentTimer;
-        }
-
-        if (target.class === 'object') {
-            if (this.invincible > 0) return false;
-            this.invincible = 15;
-
-            const dx = this.x - target.x;
-            const dy = this.y - target.y;
-            const distance = Math.hypot(dx, dy);
-
-            if (distance > 0) {
-                this.rx += (dx / distance) * target.recoil;
-                this.ry += (dy / distance) * target.recoil;
-            }
-        }
-
-        if (target.class === 'bullet') {
-            this.rx = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.rx + Math.cos(target.angle) * target.recoil));
-            this.ry = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.ry + Math.sin(target.angle) * target.recoil));
-
-            this.target = target.owner;
-
-            this.tank.health -= target.power;
-            this.tank.healCount = this.tank.regeneration;
-
-            this.tank.transparentCount = this.tank.transparentTimer;
-        }
-
-        return this.tank.health <= 0;
     }
 
     heal() {
@@ -521,21 +495,95 @@ export default class Tank {
         );
     }
 
+    hit(target) {
+        if (target.class === 'tank') {
+            if (this.invincible > 0) return false;
+            this.invincible = 30;
+
+            const dx = this.x - target.x;
+            const dy = this.y - target.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance > 0) {
+                this.rx += (dx / distance) * target.recoil;
+                this.ry += (dy / distance) * target.recoil;
+            }
+
+            this.target = target.owner;
+
+            this.tank.health -= target.power;
+            this.tank.healCount = this.tank.regeneration;
+
+            this.tank.transparentCount = this.tank.transparentTimer;
+
+            this.result.hit += target.power;
+        }
+
+        if (target.class === 'object') {
+            if (this.invincible > 0) return false;
+            this.invincible = 15;
+
+            const dx = this.x - target.x;
+            const dy = this.y - target.y;
+            const distance = Math.hypot(dx, dy);
+
+            if (distance > 0) {
+                this.rx += (dx / distance) * target.recoil;
+                this.ry += (dy / distance) * target.recoil;
+            }
+        }
+
+        if (target.class === 'bullet') {
+            this.rx = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.rx + Math.cos(target.angle) * target.recoil));
+            this.ry = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.ry + Math.sin(target.angle) * target.recoil));
+
+            this.target = target.owner;
+
+            this.tank.health -= target.power;
+            this.tank.healCount = this.tank.regeneration;
+
+            this.tank.transparentCount = this.tank.transparentTimer;
+
+            this.result.hit += target.power;
+        }
+
+        return this.tank.health <= 0;
+    }
+
+    damage(tank, target) {
+        if (target.class === 'bullet') return;
+        if (tank.class === 'object') return;
+
+        if (tank.class === 'tank' && target.class === 'tank') {
+            if (this.invincible <= 0) {
+                this.result.damage += tank.power;
+            }
+        } else if (tank.class === 'bullet' && target.class === 'tank') {
+            this.result.damage += tank.power;
+        } else if(tank.class === 'bullet' && target.class === 'object') {
+            this.result.objectDamage += tank.power;
+        }
+    }
+
     kill(target) {
         let exp = 0;
 
         if (target.class === 'object') {
             exp = target.totalExp + 100;
+            this.result.objectKill++;
         }
 
         if (target.class === 'tank') {
             exp = target.totalExp + 100;
+            this.result.kill++;
+            this.result.tanks.push(target);
         }
 
         exp = Math.min(exp, 38518);
 
         this.exp += exp;
         this.totalExp += exp;
+        this.result.exp += exp;
 
         if (this.target && target.id === this.target.get().id) {
             this.target = null;
@@ -561,6 +609,7 @@ export default class Tank {
 
     levelUp(token = true) {
         this.level++;
+        this.result.level++;
 
         if (this.level <= 50) {
             this.tank.radius = this.baseRadius + this.level * 0.25;
@@ -590,6 +639,7 @@ export default class Tank {
         if (!Config.debug && !this.upgradeToken) return false;
         if (!Config.debug) this.upgradeToken--;
         this.tier++;
+        this.result.upgrade++;
 
         return true;
     }
@@ -605,6 +655,8 @@ export default class Tank {
         const [group, property] = status.key.split(".");
 
         this.applyStatus(item, group, property, 1);
+
+        this.result.update++;
 
         return true;
     }

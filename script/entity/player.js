@@ -40,11 +40,17 @@ export default class Player {
         return this.tank.hit(target);
     }
 
+    damage(tank, target) {
+        return this.tank.damage(tank, target);
+    }
+
     kill(target) {
         return this.tank.kill(target);
     }
 
     death(target) {
+        console.log(this.tank.result);
+
         return this.tank.death(target);
     }
 

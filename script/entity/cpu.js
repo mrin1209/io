@@ -323,6 +323,10 @@ export default class Cpu {
         return this.tank.hit(target);
     }
 
+    damage(tank, target) {
+        return this.tank.damage(tank, target);
+    }
+
     kill(target) {
         return this.tank.kill(target);
     }

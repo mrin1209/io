@@ -87,6 +87,9 @@ export default class TankManager {
                 if (!dataB.active) continue;
 
                 if (this.collision.circleCircle(dataA, dataB)) {
+                    tankB.damage(dataB, dataA);
+                    tankA.damage(dataA, dataB);
+
                     if (tankA.hit(dataB)) {
                         tankB.kill(dataA);
                         if (tankA.death(dataB)) {
@@ -155,6 +158,7 @@ export default class TankManager {
                         bullet.death();
                     }
 
+                    bullet.owner.damage(bulletData, tankData);
                     if (tank.hit(bulletData)) {
                         bullet.owner.kill(tankData);
                         if (tank.death(ownerData)) {
@@ -193,6 +197,7 @@ export default class TankManager {
                 if (!objectData.active) continue;
 
                 if (this.collision.circleCircle(tankData, objectData)) {
+                    tank.damage(tankData, objectData);
                     if (object.hit(tankData)) {
                         tank.kill(objectData);
                         object.death(tankData);
