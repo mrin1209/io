@@ -192,7 +192,7 @@ export default class Game {
         const tank = this.tankManager.player;
 
         if (!tank) return;
-        if (!tank.get().upgradeToken) return;
+        if (!Config.debug && !tank.get().upgradeToken) return;
 
         const TankClass = this.upgradeSystem.pressed(x, y);
         if (TankClass) {
@@ -210,7 +210,7 @@ export default class Game {
         const tank = this.tankManager.player;
 
         if (!tank) return;
-        if (!tank.get().updateToken) return;
+        if (!Config.debug && !tank.get().updateToken) return;
 
         const item = this.updateSystem.pressed(x, y);
         if (item) {

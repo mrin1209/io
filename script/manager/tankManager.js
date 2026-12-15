@@ -253,8 +253,8 @@ export default class TankManager {
         // 機体のアップグレード
         for (const tank of this.tanks) {
             if (tank.get().type !== "cpu") continue;
-            this.update(tank);
-            this.upgrade(tank);
+            if (tank.updateToken) this.update(tank);
+            if (tank.upgradeToken) this.upgrade(tank);
         }
 
         this.remove();
@@ -281,6 +281,7 @@ export default class TankManager {
     remove() {
         if (this.player && !this.player.get().active) {
             this.player = null;
+            this.scoreSystem.set();
         }
 
         this.tanks = this.tanks.filter(
@@ -369,10 +370,6 @@ export default class TankManager {
                     y: position.y,
                     name: name,
                     type: 'player',
-                    ...(Config.debug && {
-                        upgradeToken: 5,
-                        updateToken: 70,
-                    }),
                 })
             );
 

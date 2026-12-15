@@ -587,20 +587,20 @@ export default class Tank {
     }
 
     upgrade(tank) {
-        if (!this.upgradeToken) return false;
-        this.upgradeToken--;
+        if (!Config.debug && !this.upgradeToken) return false;
+        if (!Config.debug) this.upgradeToken--;
         this.tier++;
 
         return true;
     }
 
     update(status) {
-        if (!this.updateToken) return false;
+        if (!Config.debug && !this.upgradeToken) return false;
 
         const item = this.status.update(status.key);
         if (!item) return false;
 
-        this.updateToken--;
+        if (!Config.debug) this.upgradeToken--;
 
         const [group, property] = status.key.split(".");
 

@@ -1,3 +1,4 @@
+import Config from "../config/config.js";
 import Tanks from "../config/tanks.js";
 import Color from "../config/color.js";
 
@@ -68,7 +69,7 @@ export default class Upgrade {
         if (!this.tanks) return;
         if (!tank) return;
         if (tank.get().class !== 'tank') return;
-        if (!tank.get().upgradeToken) return;
+        if (!Config.debug && !tank.get().upgradeToken) return;
 
         const p = this.p;
 
