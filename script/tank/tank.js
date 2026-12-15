@@ -595,12 +595,12 @@ export default class Tank {
     }
 
     update(status) {
-        if (!Config.debug && !this.upgradeToken) return false;
+        if (!Config.debug && !this.updateToken) return false;
 
         const item = this.status.update(status.key);
         if (!item) return false;
 
-        if (!Config.debug) this.upgradeToken--;
+        if (!Config.debug) this.updateToken--;
 
         const [group, property] = status.key.split(".");
 
