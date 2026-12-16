@@ -494,33 +494,6 @@ export default class Tank {
         return this.tank.health <= 0;
     }
 
-    heal() {
-        if (this.tank.health >= this.tank.armor) {
-            this.tank.health = this.tank.armor;
-            return;
-        }
-
-        if (this.tank.healCount > 0) {
-            this.tank.healCount--;
-            return;
-        }
-
-        this.tank.health = Math.min(
-            this.tank.armor,
-            this.tank.health + this.tank.heal
-        );
-    }
-
-    getRequiredExp() {
-        const level = this.level;
-
-        return 100 + Math.round(
-            (40 / 9) *
-            Math.pow(1.06, level - 1) *
-            Math.min(31, level)
-        );
-    }
-
     kill(target) {
         let exp = 0;
 
@@ -557,6 +530,16 @@ export default class Tank {
         if (!target.active) {
             return true;
         }
+    }
+
+    getRequiredExp() {
+        const level = this.level;
+
+        return 100 + Math.round(
+            (40 / 9) *
+            Math.pow(1.06, level - 1) *
+            Math.min(31, level)
+        );
     }
 
     levelUp(token = true) {
@@ -654,6 +637,23 @@ export default class Tank {
             this.totalExp += this.getRequiredExp();
             this.levelUp();
         }
+    }
+
+    heal() {
+        if (this.tank.health >= this.tank.armor) {
+            this.tank.health = this.tank.armor;
+            return;
+        }
+
+        if (this.tank.healCount > 0) {
+            this.tank.healCount--;
+            return;
+        }
+
+        this.tank.health = Math.min(
+            this.tank.armor,
+            this.tank.health + this.tank.heal
+        );
     }
 
     draw(preview = false) {
