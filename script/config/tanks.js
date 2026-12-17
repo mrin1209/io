@@ -1,6 +1,7 @@
-import Single from "../tank/tier1/Single.js";
+import Tank from "../tank/tier1/Single.js";
 import Double from "../tank/tier2/Single/Double.js";
 import Side from "../tank/tier2/Single/Side.js";
+import Single from "../tank/tier2/Single/Single.js";
 import Sniper from "../tank/tier2/Single/Sniper.js";
 import Twin from "../tank/tier2/Single/Twin.js";
 import Wide from "../tank/tier2/Single/Wide.js";
@@ -73,7 +74,7 @@ import Penta from "../tank/tier4/Triple/Penta.js";
 
 const Tanks = {
     1: {
-        Single
+        Tank
     },
     2: {
         Single: {
@@ -102,7 +103,7 @@ const Tanks = {
             Third,
             Burst,
             Diffusion,
-
+            Single: Single,
         },
         Wide: {
             Gunner,
@@ -114,6 +115,7 @@ const Tanks = {
             Assassin,
             HighSpeed,
             Drone,
+            Single2: Single,
         },
         Single: {
             Auto,
@@ -175,18 +177,28 @@ const Tanks = {
         },
         // Double
         Third: {
-            Laser
+            Laser,
+            Single: Single,
+            Single2: Single,
+            Single3: Single,
         },
         Burst: {
-            Blitz
+            Blitz,
+            Single: Single,
+            Single2: Single,
+            Single3: Single,
         },
         Diffusion: {
             CrossFire,
             Trinity,
             Mix,
+            Single: Single,
         },
-        None: {
-
+        Single: {
+            Single: Single,
+            Single2: Single,
+            Single3: Single,
+            Single4: Single,
         },
         // Wide
         Gunner: {
@@ -202,7 +214,10 @@ const Tanks = {
             MicroShot,
         },
         None2: {
-
+            Single: Single,
+            Single2: Single,
+            Single3: Single,
+            Single4: Single,
         },
         Trap: {
             Tritrap,
@@ -221,6 +236,7 @@ const Tanks = {
             Speedstar,
             Deadeye: Deadeye,
             Burst: Burst,
+            Single: Single,
         },
         Cannon: {
             Launcher,
@@ -249,9 +265,9 @@ const Tanks = {
         },
         BeamSaber: {
             Lightsaber,
-
-
-
+            Single2: Single,
+            Single3: Single,
+            Single4: Single,
         },
         Smash: {
             Spike,

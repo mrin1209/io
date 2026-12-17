@@ -26,7 +26,7 @@ export default class Tree {
 
         this.size = {
             2: 10,
-            3: 10,
+            3: 7.5,
             4: 5,
         };
 
@@ -39,6 +39,9 @@ export default class Tree {
 
         this.rotation = 0;
         this.rotationSpeed = 0.001;
+
+        this.progress = 0;
+        this.progressSpeed = 0.015;
 
         this.create();
     }
@@ -76,14 +79,23 @@ export default class Tree {
         }
     }
 
+    reset() {
+        this.progress = 0;
+    }
+
     draw() {
         const p = this.p;
+
+        this.progress = Math.min(1, this.progress + this.progressSpeed);
+        const progress = 1 - Math.pow(1 - this.progress, 3);
 
         p.push();
         p.translate(p.width / 2, p.height / 2);
 
         this.rotation += this.rotationSpeed;
         p.rotate(this.rotation);
+
+        p.scale(progress);
 
         const drawRing = (inner, outer, count = 96) => {
             const colors = this.colors;

@@ -610,6 +610,11 @@ export default class Tank {
     upgrade(tank) {
         if (!this.upgradeToken && (!Config.debug || this.get().type === 'cpu')) return false;
         if (!Config.debug || this.get().type === 'cpu') this.upgradeToken--;
+
+        while (this.level < 10 * this.tier) {
+            this.levelUp();
+        }
+
         this.tier++;
 
         return true;
