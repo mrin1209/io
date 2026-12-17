@@ -1,4 +1,5 @@
 import Config from "../config/config.js";
+import Tree from "../draw/tree.js";
 import Result from "../system/result.js";
 import Camera from "./camera.js";
 import Field from "../draw/field.js";
@@ -88,6 +89,8 @@ export default class Game {
         this.spawnSystem.tankManager = this.tankManager;
         this.spawnSystem.objectManager = this.objectManager;
         this.spawnSystem.wallManager = this.wallManager;
+
+        this.tree = new Tree(this.p);
 
         // this.objectManager.setup();
         // this.tankManager.setup();
@@ -315,6 +318,12 @@ export default class Game {
 
     keyReleased(key) {
         this.move(0, 0);
+    }
+
+    keyIsPressed(key) {
+        if (key === 'e') {
+            this.tree.draw();
+        }
     }
 
     get() {

@@ -73,9 +73,7 @@ import Penta from "../tank/tier4/Triple/Penta.js";
 
 const Tanks = {
     1: {
-        Single: {
-            Single
-        },
+        Single
     },
     2: {
         Single: {

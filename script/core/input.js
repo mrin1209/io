@@ -48,6 +48,8 @@ export default class Input {
         }
 
         this.game.move(dx, dy);
+
+        this.game.keyIsPressed(key);
     }
 
     keyIsReleased() {
