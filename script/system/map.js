@@ -129,7 +129,7 @@ export default class map {
             const watch = this.watchSystem.watch.get();
 
             if (watch.active) {
-                p.fill(Color.map.watch);
+                p.fill(Color.map.cpu);
 
                 p.circle(
                     watch.x,

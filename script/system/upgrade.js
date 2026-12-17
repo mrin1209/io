@@ -13,26 +13,18 @@ export default class Upgrade {
             width: 80,
             height: 80,
             gap: 10,
-            textSize: 10,
+            textSize: 14,
             strokeWeight: 3,
             size: 15,
         };
     }
 
     set(tank) {
-        const p = this.p;
-
-        const tanks = Object.entries(Tanks[`tier${tank.get().tier + 1}`]?.[tank.get().tank] ?? []);
-        const total = tanks.length * (this.layout.width + this.layout.gap) - this.layout.gap;
+        const tanks = Object.entries(Tanks[tank.get().tier + 1]?.[tank.get().tank] ?? []);
 
         this.tanks = tanks.map(([key, value], index) => {
-            const x = ((p.width - total) / 2) + (index * (this.layout.width + this.layout.gap)) + (this.layout.width / 2);
-            const y = this.layout.padding + (this.layout.height / 2);
-
             const preview = new value({
                 p: this.p,
-                x: x,
-                y: y,
                 previewScale: this.layout.size / tank.get().radius,
                 level: tank.get().level,
                 type: 'player',
@@ -68,7 +60,9 @@ export default class Upgrade {
     draw(tank) {
         if (!this.tanks) return;
         if (!tank) return;
-        if (tank.get().class !== 'tank') return;
+        const tankData = tank.get();
+        if (tankData.class !== 'tank') return;
+        if (tankData.type === 'cpu') return;
         if (!Config.debug && !tank.get().upgradeToken) return;
 
         const p = this.p;
@@ -101,19 +95,13 @@ export default class Upgrade {
                 this.layout.height,
             );
 
-            p.stroke(Color.name.stroke);
-            p.strokeWeight(this.layout.strokeWeight);
-            p.fill(Color.name.color);
-            p.textSize(this.layout.textSize);
-            p.textAlign(p.CENTER, p.CENTER);
-            p.textStyle(p.BOLD);
-            p.text(
-                `${tank.name}`,
-                x + this.layout.width / 2,
-                y + this.layout.height - this.layout.padding,
-            );
+            p.push();
+            p.translate(x + this.layout.width / 2, y + this.layout.height / 2);
+            tank.previewScale = this.layout.size / tank.get().radius,
+            tank.draw(true);
+            tank.drawName(true);
 
-            tank.draw();
+            p.pop();
         });
 
         p.pop();

@@ -1,4 +1,5 @@
 import Config from "../config/config.js";
+import Result from "../system/result.js";
 import Camera from "./camera.js";
 import Field from "../draw/field.js";
 import BulletManager from "../manager/bulletManager.js";
@@ -31,6 +32,7 @@ export default class Game {
         this.watchSystem = new Watch(this.p);
         this.targetSystem = new Target(this.p)
         this.spawnSystem = new Spawn(this.p)
+        this.resultSystem = new Result(this.p)
 
         this.wallManager = new WallManager(this.p);
 
@@ -62,6 +64,7 @@ export default class Game {
             this.watchSystem,
             this.targetSystem,
             this.spawnSystem,
+            this.resultSystem,
         );
 
         this.mapSystem = new Map(
@@ -127,6 +130,7 @@ export default class Game {
             if (this.tankManager.player) return;
             if (event.key !== "Enter") return;
             if (this.tankManager.spawn(input.value.trim())) {
+                this.resultSystem.remove();
                 input.style.display = "none";
             } else {
                 this.logSystem.error();
@@ -147,6 +151,9 @@ export default class Game {
             this.nameInput.style.display = "none";
         } else {
             this.nameInput.style.display = "block";
+            if (this.resultSystem.player) {
+                this.nameInput.value = this.resultSystem.player.name ?? 'player';
+            }
         }
 
         p.push();
@@ -163,6 +170,8 @@ export default class Game {
         this.tankManager.draw(view);
         this.bulletManager.draw(view);
 
+        p.pop();
+
         this.updateSystem.draw(tank);
         this.upgradeSystem.draw(tank);
         this.mapSystem.draw();
@@ -173,7 +182,7 @@ export default class Game {
         this.drawHealth.draw(tank);
         this.drawName.draw(tank);
 
-        p.pop();
+        this.resultSystem.draw();
     }
 
     move(dx, dy) {
@@ -219,6 +228,7 @@ export default class Game {
     }
 
     watch(x, y) {
+        if (!Config.debug) return;
         if (this.tankManager.player) return;
 
         const id = this.scoreSystem.pressed(x, y);
@@ -235,9 +245,13 @@ export default class Game {
     }
 
     death() {
+        if (!Config.debug) return;
+
         const tank = this.tankManager.player;
 
         const object = this.objectManager.spawn(tank.get());
+        this.watchSystem.changeWatch(object);
+        this.resultSystem.update(tank.get());
         tank.death(this.get());
 
         if (object.shapeIndex === object.shapes.length - 1) {
@@ -270,6 +284,37 @@ export default class Game {
     resetMouse() {
         if (!this.tankManager.player) return;
         this.tankManager.player.resetMouse();
+    }
+
+    released() {
+        this.resetMouse();
+    }
+
+    pressed(x, y) {
+        this.upgrade(x, y);
+        this.update(x, y);
+        this.watch(x, y);
+    }
+
+    mouseIsPressed(mx, my) {
+        this.shot(mx, my);
+        this.setMouse(mx, my);
+    }
+
+    mouseIsReleased(mx, my) {
+        this.shot(mx, my);
+    }
+
+    mouseWheel(delta) {
+        this.setZoom(delta);
+    }
+
+    keyPressed(key) {
+        if (key === 'Escape') this.death();
+    }
+
+    keyReleased(key) {
+        this.move(0, 0);
     }
 
     get() {

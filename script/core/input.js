@@ -5,34 +5,31 @@ export default class Input {
     }
 
     pressed(x, y) {
-        this.game.upgrade(x, y);
-        this.game.update(x, y);
-        this.game.watch(x, y);
+        this.game.pressed(x, y)
     }
 
     released(x, y) {
-        this.game.resetMouse();
+        this.game.released();
     }
 
     mouseIsPressed(mx, my) {
-        this.game.shot(mx, my);
-        this.game.setMouse(mx, my);
+        this.game.mouseIsPressed(mx, my);
     }
 
     mouseIsReleased(mx, my) {
-        this.game.shot(mx, my);
+        this.game.mouseIsReleased(mx, my);
     }
 
     mouseWheel(delta) {
-        this.game.setZoom(delta);
+        this.game.mouseWheel(delta);
     }
 
     keyPressed(key) {
-        if (key === 'Escape') this.game.death();
+        this.game.keyPressed(key);
     }
 
     keyReleased(key) {
-        this.game.move(0, 0);
+        this.game.keyReleased(key);
     }
 
     keyIsPressed(key) {

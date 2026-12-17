@@ -72,10 +72,12 @@ import WidePellet from "../tank/tier4/Trio/WidePellet.js";
 import Penta from "../tank/tier4/Triple/Penta.js";
 
 const Tanks = {
-    tier1: {
-        Single,
+    1: {
+        Single: {
+            Single
+        },
     },
-    tier2: {
+    2: {
         Single: {
             Twin,
             Side,
@@ -85,7 +87,7 @@ const Tanks = {
             Single,
         },
     },
-    tier3: {
+    3: {
         Twin: {
             Triple,
             Trio,
@@ -122,7 +124,7 @@ const Tanks = {
             Smash,
         },
     },
-    tier4: {
+    4: {
         // Twin
         Triple : {
             Penta,

@@ -17,6 +17,7 @@ export default class TankManager {
         watchSystem,
         targetSystem,
         spawnSystem,
+        resultSystem,
     ) {
         this.p = p;
         this.tanks = [];
@@ -30,6 +31,7 @@ export default class TankManager {
         this.watchSystem = watchSystem;
         this.targetSystem = targetSystem;
         this.spawnSystem = spawnSystem;
+        this.resultSystem = resultSystem;
 
         this.collision = new Collision();
         this.random = new Random();
@@ -79,9 +81,9 @@ export default class TankManager {
         // 機体同士の衝突判定
         for (let i = 0; i < this.tanks.length; i++) {
             const tankA = this.tanks[i];
-            const dataA = tankA.get();
-            if (!dataA.active) continue;
             for (let j = i + 1; j < this.tanks.length; j++) {
+                const dataA = tankA.get();
+                if (!dataA.active) continue;
                 const tankB = this.tanks[j];
                 const dataB = tankB.get();
                 if (!dataB.active) continue;
@@ -102,6 +104,7 @@ export default class TankManager {
                         }
 
                         if (dataA.type === 'player') {
+                            this.resultSystem.update(dataA);
                             this.watchSystem.changeWatch(tankB);
                             this.logSystem.watch(dataB);
                         }
@@ -126,6 +129,7 @@ export default class TankManager {
                         }
 
                         if (dataB.type === 'player') {
+                            this.resultSystem.update(dataB);
                             this.watchSystem.changeWatch(tankA);
                             this.logSystem.watch(tankA);
                         }
@@ -140,9 +144,9 @@ export default class TankManager {
 
         // 機体と弾丸の衝突処理
         for (const tank of this.tanks) {
-            const tankData = tank.get();
-            if (!tankData.active) continue;
             for (const bullet of this.bulletManager.bullets) {
+                const tankData = tank.get();
+                if (!tankData.active) continue;
                 const bulletData = bullet.get();
                 const ownerData = bullet.owner.get();
                 if (!bulletData.active) continue;
@@ -170,6 +174,7 @@ export default class TankManager {
                         }
 
                         if (tankData.type === 'player') {
+                            this.resultSystem.update(tankData);
                             this.watchSystem.changeWatch(bullet.owner);
                             this.logSystem.watch(ownerData);
                         }
@@ -213,6 +218,8 @@ export default class TankManager {
                         }
 
                         if (tankData.type === 'player') {
+                            this.resultSystem.update(tankData);
+
                             if (objectData.active) {
                                 this.watchSystem.changeWatch(object);
                             } else {
@@ -252,9 +259,10 @@ export default class TankManager {
 
         // 機体のアップグレード
         for (const tank of this.tanks) {
-            if (tank.get().type !== "cpu") continue;
-            if (tank.updateToken) this.update(tank);
-            if (tank.upgradeToken) this.upgrade(tank);
+            const tankData = tank.get();
+            if (tankData.type !== "cpu") continue;
+            if (tankData.updateToken) this.update(tank);
+            if (tankData.upgradeToken) this.upgrade(tank);
         }
 
         this.remove();
@@ -273,6 +281,11 @@ export default class TankManager {
                     if (tank) {
                         this.logSystem.watch(tank.get());
                     }
+                }
+            } else {
+                const tank = this.watchSystem.setWatch(this.tanks);
+                if (tank) {
+                    this.logSystem.watch(tank.get());
                 }
             }
         }

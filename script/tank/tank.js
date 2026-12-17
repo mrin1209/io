@@ -1,3 +1,4 @@
+import Tanks from "../config/tanks.js";
 import Status from "../model/status.js";
 import Color from "../config/color.js";
 import Collision from "../core/collision.js";
@@ -23,6 +24,16 @@ export default class Tank {
 
         this.status = new Status();
         this.baseRadius = 15;
+
+        this.result = {
+            name: param.name ?? this.name,
+            time: 0,
+            exp: 0,
+            kill: 0,
+            tank: null,
+            tanks: [],
+        }
+
 
         this.tank = {
             speed  : 4,   // 移動速度
@@ -155,6 +166,8 @@ export default class Tank {
         if (this.search > 0) {
             this.search--;
         }
+
+        this.result.time++;
 
         if (this.tank.type === 'transparent') {
             if (this.tank.transparentCount > 0) {
@@ -503,12 +516,27 @@ export default class Tank {
 
         if (target.class === 'tank') {
             exp = target.totalExp + 100;
+            this.result.kill++;
+
+            const preview = new (target.owner.constructor) ({
+                p: this.p,
+                level: target.level,
+                type: 'player',
+                name: target.name,
+                tier: target.tier,
+            });
+
+            this.result.tanks.unshift(preview);
+            if (this.result.tanks.length > 16) {
+                this.result.tanks.pop();
+            }
         }
 
         exp = Math.min(exp, 38518);
 
         this.exp += exp;
         this.totalExp += exp;
+        this.result.exp += exp;
 
         if (this.target && target.id === this.target.get().id) {
             this.target = null;
@@ -521,6 +549,16 @@ export default class Tank {
     }
 
     death(target) {
+        const preview = new (this.constructor) ({
+            p: this.p,
+            level: this.level,
+            type: 'player',
+            name: this.name,
+            tier: this.tier,
+        });
+
+        this.result.tank = preview;
+
         this.active = false;
 
         if (this.type === 'player') {
@@ -570,20 +608,20 @@ export default class Tank {
     }
 
     upgrade(tank) {
-        if (!Config.debug && !this.upgradeToken) return false;
-        if (!Config.debug) this.upgradeToken--;
+        if (!this.upgradeToken && (!Config.debug || this.get().type === 'cpu')) return false;
+        if (!Config.debug || this.get().type === 'cpu') this.upgradeToken--;
         this.tier++;
 
         return true;
     }
 
     update(status) {
-        if (!Config.debug && !this.updateToken) return false;
+        if (!this.updateToken && (!Config.debug || this.get().type === 'cpu')) return false;
 
         const item = this.status.update(status.key);
         if (!item) return false;
 
-        if (!Config.debug) this.updateToken--;
+        if (!Config.debug || this.get().type === 'cpu') this.updateToken--;
 
         const [group, property] = status.key.split(".");
 
@@ -1013,30 +1051,36 @@ export default class Tank {
 
         p.noStroke();
         p.fill(...Color.health.back, this.tank.transparent);
-        p.rect(-width / 2, this.tank.radius + 6, width, height);
+        p.rect(-width / 2, this.tank.radius + 7.5, width, height);
 
         p.fill(...Color.health.fill, this.tank.transparent);
-        p.rect(-width / 2, this.tank.radius + 6, width * healthRate, height);
+        p.rect(-width / 2, this.tank.radius + 7.5, width * healthRate, height);
 
         p.pop();
     }
 
-    drawName() {
+    drawName(preview = false) {
         const p = this.p;
-
         const name = this.name ?? "Unknown";
+        const scale = preview ? this.previewScale : 1;
+        const size = preview ? 10 : 14;
 
         p.push();
         p.translate(this.x, this.y);
 
         p.textAlign(p.CENTER, p.CENTER);
-        p.textSize(14);
+        p.textSize(size);
         p.textStyle(p.BOLD);
 
         p.stroke(...Color.name.stroke, this.tank.transparent);
         p.strokeWeight(3);
         p.fill(...Color.name.color, this.tank.transparent);
-        p.text(this.name, 0, -this.tank.radius - 12);
+
+        const y = preview
+            ? (this.tank.radius * scale + 15)
+            : -(this.tank.radius + 15);
+
+        p.text(name, 0, y);
 
         p.pop();
     }
@@ -1077,6 +1121,7 @@ export default class Tank {
             targets: this.targets,
             owner: this,
             transparent: this.tank.transparent,
+            result: this.result,
         }
     }
 }

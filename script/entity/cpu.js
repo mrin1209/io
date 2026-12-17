@@ -79,6 +79,7 @@ export default class Cpu {
     }
 
     move(wallManager) {
+        if (Config.debug && !Config.cpu.move) return
         const target = this.tank.target?.get() ?? this.tank.object?.get();
 
         if (this.goal) {
@@ -270,6 +271,7 @@ export default class Cpu {
     }
 
     shot() {
+        if (Config.debug && !Config.cpu.shot) return
         const target = this.tank.target?.get() ?? this.tank.object?.get();
 
         if (target && target.active && target.transparent > 0) {
@@ -312,6 +314,7 @@ export default class Cpu {
     }
 
     rotate(angle, speed) {
+        if (Config.debug && !Config.cpu.rotate) return
         let diff = angle - this.tank.angle;
 
         diff = Math.atan2(Math.sin(diff), Math.cos(diff));
@@ -332,7 +335,7 @@ export default class Cpu {
     }
 
     upgrade() {
-        const tier = `tier${this.tank.get().tier + 1}`;
+        const tier = this.tank.get().tier + 1;
         const name = this.tank.get().tank;
         const candidates = Tanks[tier]?.[name];
         if (!candidates || !Object.keys(candidates).length) return false;

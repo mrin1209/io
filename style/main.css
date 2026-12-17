@@ -7,13 +7,28 @@ body {
     padding: 0;
 }
 
+* {
+    color: rgb(255, 255, 255);
+    font-weight: bold;
+    font-size: 14px;
+    text-shadow:
+            -3px -3px 0 rgb(153, 153, 153),
+            3px -3px 0 rgb(153, 153, 153),
+            -3px  3px 0 rgb(153, 153, 153),
+            3px  3px 0 rgb(153, 153, 153),
+            0   -3px 0 rgb(153, 153, 153),
+            0    3px 0 rgb(153, 153, 153),
+            -3px  0   0 rgb(153, 153, 153),
+            3px  0   0 rgb(153, 153, 153);
+}
+
 #name-input {
     position: fixed;
     left: 50%;
-    top: 70%;
-    transform: translate(-50%, -50%);
-    width: 200px;
-    padding: 12px;
+    bottom: 220px;
+    transform: translateX(-50%);
+    width: 300px;
+    padding: 10px;
     font-size: 18px;
     text-align: center;
     z-index: 1000;
