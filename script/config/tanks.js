@@ -5,7 +5,7 @@ import Single from "../tank/tier2/Single/Single.js";
 import Sniper from "../tank/tier2/Single/Sniper.js";
 import Twin from "../tank/tier2/Single/Twin.js";
 import Wide from "../tank/tier2/Single/Wide.js";
-import BeamSaber from "../tank/tier3/Single/BeamSaber.js";
+import BeamSaber from "../tank/tier3/Double/BeamSaber.js";
 import Burst from "../tank/tier3/Double/Burst.js";
 import Third from "../tank/tier3/Double/Third.js";
 import Quad from "../tank/tier3/Side/Quad.js";
@@ -13,6 +13,7 @@ import Rocket from "../tank/tier3/Side/Rocket.js";
 import SideGunner from "../tank/tier3/Side/SideGunner.js";
 import SideTwin from "../tank/tier3/Side/SideTwin.js";
 import Auto from "../tank/tier3/Single/Auto.js";
+import Charge from "../tank/tier3/Single/Charge.js";
 import Drone from "../tank/tier3/Sniper/Drone.js";
 import Homing from "../tank/tier3/Single/Homing.js";
 import Smash from "../tank/tier3/Single/Smash.js";
@@ -103,7 +104,7 @@ const Tanks = {
             Third,
             Burst,
             Diffusion,
-            Single: Single,
+            BeamSaber,
         },
         Wide: {
             Gunner,
@@ -115,12 +116,12 @@ const Tanks = {
             Assassin,
             HighSpeed,
             Drone,
-            Single2: Single,
+            Single: Single,
         },
         Single: {
             Auto,
             Homing,
-            BeamSaber,
+            Charge,
             Smash,
         },
     },
@@ -194,8 +195,8 @@ const Tanks = {
             Mix,
             Single: Single,
         },
-        Single: {
-            Single: Single,
+        BeamSaber: {
+            Lightsaber,
             Single2: Single,
             Single3: Single,
             Single4: Single,
@@ -263,11 +264,8 @@ const Tanks = {
             Seeker: Seeker,
             Radar: Radar,
         },
-        BeamSaber: {
-            Lightsaber,
-            Single2: Single,
-            Single3: Single,
-            Single4: Single,
+        Charge: {
+
         },
         Smash: {
             Spike,
@@ -277,5 +275,12 @@ const Tanks = {
         }
     },
 };
+
+/**
+ * 迫撃砲　時間経過で消滅するドローン
+ * チャージ　チャージするほど強力
+ * オーバーヒート　撃ち続けるとオーバーヒートする
+ *
+ */
 
 export default Tanks;
