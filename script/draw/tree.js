@@ -40,8 +40,9 @@ export default class Tree {
         this.rotation = 0;
         this.rotationSpeed = 0.001;
 
+        this.isVisible = false;
         this.progress = 0;
-        this.progressSpeed = 0.015;
+        this.progressSpeed = 0.025;
 
         this.create();
     }
@@ -79,14 +80,18 @@ export default class Tree {
         }
     }
 
-    reset() {
-        this.progress = 0;
-    }
-
     draw() {
         const p = this.p;
 
-        this.progress = Math.min(1, this.progress + this.progressSpeed);
+        // 拡大・縮小
+        this.progress = Math.max(0, Math.min(
+            1,
+            this.progress + (this.isVisible ? this.progressSpeed : -this.progressSpeed)
+        ));
+
+        // 完全に非表示なら描画しない
+        if (this.progress <= 0) return;
+
         const progress = 1 - Math.pow(1 - this.progress, 3);
 
         p.push();

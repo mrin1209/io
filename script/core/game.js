@@ -90,7 +90,7 @@ export default class Game {
         this.spawnSystem.objectManager = this.objectManager;
         this.spawnSystem.wallManager = this.wallManager;
 
-        this.tree = new Tree(this.p);
+        this.drawTree = new Tree(this.p);
 
         // this.objectManager.setup();
         // this.tankManager.setup();
@@ -184,6 +184,7 @@ export default class Game {
         this.drawLevel.draw(tank);
         this.drawHealth.draw(tank);
         this.drawName.draw(tank);
+        this.drawTree.draw();
 
         this.resultSystem.draw();
     }
@@ -314,18 +315,16 @@ export default class Game {
 
     keyPressed(key) {
         if (key === 'Escape') this.death();
+        if (this.p.key === ' ') {
+            if (this.tankManager.player) this.drawTree.isVisible = true;
+        }
     }
 
     keyReleased(key) {
         this.move(0, 0);
-    }
-
-    treeDraw(key) {
-        if (this.tankManager.player) this.tree.draw();
-    }
-
-    treeReset() {
-        this.tree.reset();
+        if (this.p.key === ' ') {
+            this.drawTree.isVisible = false;
+        }
     }
 
     get() {
