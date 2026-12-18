@@ -318,13 +318,14 @@ export default class Game {
 
     keyReleased(key) {
         this.move(0, 0);
-        this.tree.reset();
     }
 
-    keyIsPressed(key) {
-        if (key === 'e') {
-            if (this.tankManager.player) this.tree.draw();
-        }
+    treeDraw(key) {
+        if (this.tankManager.player) this.tree.draw();
+    }
+
+    treeReset() {
+        this.tree.reset();
     }
 
     get() {

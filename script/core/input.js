@@ -49,7 +49,11 @@ export default class Input {
 
         this.game.move(dx, dy);
 
-        this.game.keyIsPressed(key);
+        if (this.p.keyIsDown('Space')) {
+            this.game.treeDraw(key)
+        } else {
+            this.game.treeReset(key)
+        }
     }
 
     keyIsReleased() {
