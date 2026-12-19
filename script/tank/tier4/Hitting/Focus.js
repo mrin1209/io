@@ -37,7 +37,7 @@ export default class Focus extends Tank {
     }
 
     shot(mx, my) {
-        if (mx, my) {
+        if (mx && my) {
             const zoom = Math.max(
                 this.p.width / (Config.view.width / this.tank.zoom),
                 this.p.height / (Config.view.height / this.tank.zoom)

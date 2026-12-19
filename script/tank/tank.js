@@ -72,6 +72,15 @@ export default class Tank {
                 drones : [],
                 max : 8, // 最大ドローン
                 recoil : 0.1, // 発射反動
+                charge: 300,
+                chargeShot: 0,
+                chargeCount: 150,
+                rapidCharge: true,
+                overHeat: 600,
+                overHeatShot: 0,
+                rate: 0,
+                shotRate: 1,
+                active: true,
             }
         ]
 
@@ -361,6 +370,49 @@ export default class Tank {
     shot(mx, my) {
         const bullets = [];
 
+        for (const gun of this.gun) {
+            if (gun.type === 'charge') {
+                if (mx && my && !gun.active && gun.chargeShot < gun.charge) {
+                    gun.chargeShot++;
+                    gun.rate = gun.chargeShot / gun.charge;
+                } else {
+                    gun.active = true;
+                    gun.chargeShot = Math.max(0, gun.chargeShot - gun.charge / gun.chargeCount);
+                    gun.rate = gun.chargeShot / gun.charge;
+
+                    if (!gun.chargeShot) {
+                        gun.active = false;
+                        gun.rate = 0;
+                    }
+                }
+
+                if (mx && my && gun.chargeShot >= gun.charge) {
+                    gun.active = true;
+                }
+            } else if (gun.type === 'overHeat') {
+                if (mx && my && gun.active) {
+                    gun.overHeatShot++;
+                    gun.rate = gun.overHeatShot / gun.overHeat;
+
+                    if (gun.overHeatShot > gun.overHeat) {
+                        gun.active = false;
+                    }
+                } else {
+                    if (gun.overHeatShot <= 0) {
+                        gun.active = true;
+                    } else {
+                        // if (gun.active) {
+                        //     gun.overHeatShot -= gun.overHeat / 300;
+                        // } else {
+                        //     gun.overHeatShot--;
+                        // }
+                        gun.overHeatShot--;
+                        gun.rate = gun.overHeatShot / gun.overHeat;
+                    }
+                }
+            }
+        }
+
         if (!mx && !my) {
             const guns = this.gun.filter(gun =>
                 gun.type !== 'auto' && gun.type !== 'drone'
@@ -375,7 +427,12 @@ export default class Tank {
         }
 
         for (const gun of this.gun) {
-            if (gun.shot <= 0  && this.active) {
+            if (gun.shot <= 0  && this.active && gun.active) {
+                if (!gun.rapidCharge) {
+                    gun.active = false;
+                    gun.chargeShot = 0;
+                }
+
                 const bullet = this.bullet.find(item => item.id === gun.id);
 
                 let angle;
@@ -396,6 +453,8 @@ export default class Tank {
                         gun.shot++;
                         continue;
                     }
+                } else if (gun.type === 'charge') {
+                    angle = this.angle + gun.angle * Math.PI / 180;
                 } else {
                     if (mx && my) {
                         angle = this.angle + gun.angle * Math.PI / 180;
@@ -418,7 +477,11 @@ export default class Tank {
                         + Math.sin(angle) * gun.x;
 
                     const aim = gun.aim / 2 * Math.PI / 180;
-                    const spread = this.random.get(-aim, aim);
+                    let spread = this.random.get(-aim, aim);
+
+                    if (gun.type === 'overHeat') {
+                        spread = spread * (1 + gun.rate * gun.shotRate);
+                    }
 
                     const add = this.add(x, y, angle + spread, bullet);
 
@@ -433,7 +496,7 @@ export default class Tank {
                 this.ry = Math.max(-this.tank.maxSpeed, Math.min(this.tank.maxSpeed, this.ry - Math.sin(angle) * gun.recoil));
             }
 
-            gun.shot -= this.tank.shotCount;
+            gun.shot -= this.tank.shotCount * (1 + gun.rate * gun.shotRate);
         }
 
         return bullets;
@@ -573,7 +636,7 @@ export default class Tank {
     getRequiredExp() {
         const level = this.level;
 
-        return 100 + Math.round(
+        return Math.round(
             (40 / 9) *
             Math.pow(1.06, level - 1) *
             Math.min(31, level)
@@ -597,10 +660,10 @@ export default class Tank {
             this.tank.regeneration = Math.round((this.tank.regeneration - 2.4) * 100) / 100;
             this.tank.heal = Math.round((this.tank.heal + 0.002) * 1000) / 1000;
 
-            if (token && this.level <= 45) {
+            if (token && this.level <= 50) {
                 this.updateToken++;
 
-                if (this.level % 10 === 0) {
+                if (this.level % 15 === 0) {
                     this.upgradeToken++;
                 }
             }
@@ -952,18 +1015,40 @@ export default class Tank {
                 p.circle(0, 0, (this.tank.radius * 2) + (gun.length * 2) + 3);
                 break;
             case 'beamSaber':
-                p.rect(
-                    0,
-                    -gun.radius,
-                    gun.length + this.tank.radius,
-                    gun.radius * 2
+                p.rect(0, -gun.radius, gun.length + this.tank.radius, gun.radius * 2);
+                p.rect(this.tank.radius, -gun.length, gun.radius / 2, gun.length * 2);
+                break;
+            case 'charge':
+                p.stroke(Color.gun.border.map((v, i) => p.lerp(v, Color.red.border[i], gun.rate)));
+                p.fill(Color.gun.fill.map((v, i) => p.lerp(v, Color.red.fill[i], gun.rate)));
+                p.rect(0, -gun.radius, gun.length + this.tank.radius, gun.radius * 2);
+                p.beginShape();
+                p.vertex(0, -gun.radius * 2);
+                p.vertex(this.tank.radius + gun.length / 3, -gun.radius);
+                p.vertex(this.tank.radius + gun.length / 3, gun.radius);
+                p.vertex(0, gun.radius * 2);
+                p.endShape(p.CLOSE);
+                break;
+            case 'overHeat':
+                p.stroke(
+                    Color.gun.border.map((v, i) =>
+                        p.lerp(v, Color.red.border[i], gun.rate)
+                    )
                 );
-                p.rect(
-                    this.tank.radius,
-                    -gun.length,
-                    gun.radius / 2,
-                    gun.length * 2
+                p.fill(
+                    Color.gun.fill.map((v, i) =>
+                        p.lerp(v, Color.red.fill[i], gun.rate)
+                    )
                 );
+                p.beginShape();
+                p.vertex(0, -gun.radius);
+                p.vertex(this.tank.radius, -gun.radius);
+                p.vertex(this.tank.radius + gun.length, -gun.radius - gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                p.vertex(this.tank.radius + gun.length, gun.radius + gun.length * Math.tan(gun.aim / 2 * Math.PI / 180));
+                p.vertex(this.tank.radius, gun.radius);
+                p.vertex(0, gun.radius);
+                p.endShape(p.CLOSE);
+                break;
         }
     }
 

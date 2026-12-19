@@ -7,17 +7,14 @@ export default class Charge extends Tank {
         this.gun = [
             {
                 ...this.gun[0],
-                type: 'normal',
-                charge: 
+                length: 25,
+                type: 'charge',
+                charge: 300,
+                shotRate: 5,
+                rapidCharge: true,
             },
         ]
 
         super.setup(param);
-    }
-
-    shot(mx, my) {
-        if (mx, my) {
-            console.log('test');
-        }
     }
 }

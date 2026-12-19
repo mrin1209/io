@@ -16,7 +16,7 @@ import Auto from "../tank/tier3/Single/Auto.js";
 import Charge from "../tank/tier3/Single/Charge.js";
 import Drone from "../tank/tier3/Sniper/Drone.js";
 import Homing from "../tank/tier3/Single/Homing.js";
-import Smash from "../tank/tier3/Single/Smash.js";
+import Smash from "../tank/tier3/Wide/Smash.js";
 import Assassin from "../tank/tier3/Sniper/Assassin.js";
 import HighSpeed from "../tank/tier3/Sniper/HighSpeed.js";
 import Hitting from "../tank/tier3/Twin/Hitting.js";
@@ -24,16 +24,20 @@ import Machinegun from "../tank/tier3/Twin/Machinegun.js";
 import Trio from "../tank/tier3/Twin/Trio.js";
 import Triple from "../tank/tier3/Twin/Triple.js";
 import Diffusion from "../tank/tier3/Double/Diffusion.js";
-import Cannon from "../tank/tier3/Wide/Cannon.js";
+import Cannon from "../tank/tier3/Sniper/Cannon.js";
 import Gunner from "../tank/tier3/Wide/Gunner.js";
+import OverHeat from "../tank/tier3/Single/OverHeat.js";
 import Shotgun from "../tank/tier3/Wide/Shotgun.js";
 import Trap from "../tank/tier3/Wide/Trap.js";
 import AutoSniper from "../tank/tier4/Assassin/AutoSniper.js";
+import ChargeSniper from "../tank/tier4/Assassin/ChargeSniper.js";
 import Deadeye from "../tank/tier4/Assassin/Deadeye.js";
 import Hunter from "../tank/tier4/Assassin/Hunter.js";
 import Stealth from "../tank/tier4/Assassin/Stealth.js";
 import Lightsaber from "../tank/tier4/BeamSaber/Lightsaber.js";
 import Blitz from "../tank/tier4/Burst/Blitz.js";
+import OverBurst from "../tank/tier4/Burst/OverBurst.js";
+import ChargeCannon from "../tank/tier4/Cannon/ChargeCannon.js";
 import Launcher from "../tank/tier4/Cannon/Launcher.js";
 import CrossFire from "../tank/tier4/Diffusion/CrossFire.js";
 import Mix from "../tank/tier4/Diffusion/Mix.js";
@@ -43,6 +47,8 @@ import DroneCannon from "../tank/tier4/Drone/DroneCannon.js";
 import Handler from "../tank/tier4/Drone/Handler.js";
 import Phantom from "../tank/tier4/Drone/Phantom.js";
 import Broken from "../tank/tier4/Gunner/Broken.js";
+import OverGunner from "../tank/tier4/Gunner/OverGunner.js";
+import OverSpeed from "../tank/tier4/HighSpeed/OverSpeed.js";
 import Speedstar from "../tank/tier4/HighSpeed/Speedstar.js";
 import Focus from "../tank/tier4/Hitting/Focus.js";
 import AutoMachinegun from "../tank/tier4/Machinegun/AutoMachinegun.js";
@@ -52,6 +58,7 @@ import Octopus from "../tank/tier4/Quad/Octopus.js";
 import Radar from "../tank/tier4/Quad/Radar.js";
 import Booster from "../tank/tier4/Rocket/Booster.js";
 import Missile from "../tank/tier4/Rocket/Missile.js";
+import ChargeShotgun from "../tank/tier4/Shotgun/ChargeShotgun.js";
 import DoubleBarrel from "../tank/tier4/Shotgun/DoubleBarrel.js";
 import Gardener from "../tank/tier4/Shotgun/Gardener.js";
 import MicroShot from "../tank/tier4/Shotgun/MicroShot.js";
@@ -63,6 +70,8 @@ import Seeker from "../tank/tier4/SideTwin/Seeker.js";
 import AutoSmash from "../tank/tier4/Smash/AutoSmash.js";
 import Landmine from "../tank/tier4/Smash/Landmine.js";
 import Spike from "../tank/tier4/Smash/Spike.js";
+import ChargeThird from "../tank/tier4/Third/ChargeThird.js";
+import ChargeDouble from "../tank/tier4/Third/ChargeThird.js";
 import Laser from "../tank/tier4/Third/Laser.js";
 import Hybrid from "../tank/tier4/Trap/Hybrid.js";
 import MegaTrap from "../tank/tier4/Trap/MegaTrap.js";
@@ -71,6 +80,7 @@ import Tritrap from "../tank/tier4/Trap/Tritrap.js";
 import Sakura from "../tank/tier4/Trio/Sakura.js";
 import Spread from "../tank/tier4/Trio/Spread.js";
 import WidePellet from "../tank/tier4/Trio/WidePellet.js";
+import OverTwin from "../tank/tier4/Triple/OverTwin.js";
 import Penta from "../tank/tier4/Triple/Penta.js";
 
 const Tanks = {
@@ -109,20 +119,20 @@ const Tanks = {
         Wide: {
             Gunner,
             Shotgun,
-            Cannon,
             Trap,
+            Smash,
         },
         Sniper: {
             Assassin,
             HighSpeed,
+            Cannon,
             Drone,
-            Single: Single,
         },
         Single: {
             Auto,
-            Homing,
+            OverHeat,
             Charge,
-            Smash,
+            Homing,
         },
     },
     4: {
@@ -131,7 +141,7 @@ const Tanks = {
             Penta,
             WidePellet: WidePellet,
             Spread: Spread,
-            Sakura: Sakura,
+            OverTwin,
         },
         Trio: {
             Spread,
@@ -179,46 +189,40 @@ const Tanks = {
         // Double
         Third: {
             Laser,
-            Single: Single,
-            Single2: Single,
-            Single3: Single,
+            Mix: Mix,
+            ChargeThird,
+            OverBurst: OverBurst,
         },
         Burst: {
             Blitz,
-            Single: Single,
-            Single2: Single,
-            Single3: Single,
+            Trinity: Trinity,
+            ChargeThird: ChargeThird,
+            OverBurst,
         },
         Diffusion: {
             CrossFire,
             Trinity,
             Mix,
-            Single: Single,
+            Laser: Laser,
         },
         BeamSaber: {
             Lightsaber,
-            Single2: Single,
-            Single3: Single,
-            Single4: Single,
+            Laser: Laser,
+            Blitz: Blitz,
+            Mix: Mix,
         },
         // Wide
         Gunner: {
             Broken,
             Trinity: Trinity,
             CrossFire: CrossFire,
-            Gardener: Gardener,
+            OverGunner,
         },
         Shotgun: {
             DoubleBarrel,
             Gardener,
             ShotRifle,
-            MicroShot,
-        },
-        None2: {
-            Single: Single,
-            Single2: Single,
-            Single3: Single,
-            Single4: Single,
+            ChargeShotgun,
         },
         Trap: {
             Tritrap,
@@ -226,23 +230,29 @@ const Tanks = {
             MegaTrap,
             Hybrid,
         },
+        Smash: {
+            Spike,
+            Landmine,
+            AutoSmash,
+            Missile: Missile,
+        },
         // Sniper
         Assassin: {
             Deadeye,
+            ChargeSniper,
             Hunter,
-            AutoSniper,
             Stealth,
         },
         HighSpeed: {
             Speedstar,
-            Deadeye: Deadeye,
-            Burst: Burst,
-            Single: Single,
+            OverSpeed,
+            Laser: Laser,
+            Blitz: Blitz,
         },
         Cannon: {
             Launcher,
             Mix: Mix,
-            MegaTrap: MegaTrap,
+            ChargeCannon,
             DroneCannon: DroneCannon,
         },
         Drone: {
@@ -258,21 +268,24 @@ const Tanks = {
             AutoDrone: AutoDrone,
             AutoSmash: AutoSmash,
         },
+        OverHeat: {
+            OverTwin: OverTwin,
+            OverGunner: OverGunner,
+            OverBurst: OverBurst,
+            OverSpeed: OverSpeed,
+        },
+        Charge: {
+            ChargeDouble: ChargeDouble,
+            ChargeCannon: ChargeCannon,
+            ChargeSniper: ChargeSniper,
+            ChargeShotgun: ChargeShotgun,
+        },
         Homing: {
             Hunter: Hunter,
             LockOn: LockOn,
             Seeker: Seeker,
             Radar: Radar,
         },
-        Charge: {
-
-        },
-        Smash: {
-            Spike,
-            Landmine,
-            AutoSmash,
-            Missile: Missile,
-        }
     },
 };
 
