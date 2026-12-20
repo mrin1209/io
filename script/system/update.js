@@ -38,7 +38,7 @@ export default class Update {
         if (!tank) return;
         const tankData = tank.get();
         if (tankData.class !== 'tank') return;
-        if (tankData.type === 'player' && !this.player) {
+        if (tankData.type === 'player') {
             this.player = tank;
         }
 
