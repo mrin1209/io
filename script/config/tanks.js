@@ -94,6 +94,7 @@ const Tanks = {
             Double,
             Wide,
             Sniper,
+            Cannon,
             Single,
         },
     },
@@ -125,8 +126,10 @@ const Tanks = {
         Sniper: {
             Assassin,
             HighSpeed,
-            Cannon,
             Drone,
+        },
+        Cannon: {
+            Launcher,
         },
         Single: {
             Auto,
@@ -249,8 +252,7 @@ const Tanks = {
             Laser: Laser,
             Blitz: Blitz,
         },
-        Cannon: {
-            Launcher,
+        Launcher: {
             Mix: Mix,
             ChargeCannon,
             DroneCannon: DroneCannon,
@@ -291,8 +293,6 @@ const Tanks = {
 
 /**
  * 迫撃砲　時間経過で消滅するドローン
- * チャージ　チャージするほど強力
- * オーバーヒート　撃ち続けるとオーバーヒートする
  *
  */
 

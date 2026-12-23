@@ -19,6 +19,7 @@ export default class Level {
         const tank = target.get();
 
         const p = this.p;
+        const y = this.layout.padding;
 
         const rate = Math.max(
             0,
@@ -33,7 +34,7 @@ export default class Level {
         p.fill(Color.level.back);
         p.rect(
             (p.width - this.layout.width) / 2,
-            p.height - this.layout.padding - this.layout.height,
+            y,
             this.layout.width,
             this.layout.height
         );
@@ -41,7 +42,7 @@ export default class Level {
         p.fill(Color.level.fill);
         p.rect(
             (p.width - this.layout.width) / 2,
-            p.height - this.layout.padding - this.layout.height,
+            y,
             this.layout.width * rate,
             this.layout.height
         );
@@ -54,7 +55,7 @@ export default class Level {
         p.text(
             `Lv. ${tank.level} - ${tank.totalExp >= 1000 ? (tank.totalExp / 1000).toFixed(1).replace(/\.0$/, '') + 'K' : tank.totalExp}`,
             p.width / 2,
-            p.height - this.layout.padding - this.layout.height / 2,
+            y + (this.layout.height / 2),
         );
 
         p.pop();

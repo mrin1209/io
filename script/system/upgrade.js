@@ -44,7 +44,7 @@ export default class Upgrade {
 
         const index = this.tanks.findIndex((tank, index) => {
             const itemX = (p.width - total) / 2 + index * (this.layout.width + this.layout.gap);
-            const itemY = this.layout.padding;
+            const itemY = p.height - this.layout.height - this.layout.padding;
 
             return (
                 x >= itemX &&
@@ -81,7 +81,7 @@ export default class Upgrade {
 
         this.tanks.forEach((tank, index) => {
             const x = (p.width - total) / 2 + index * (this.layout.width + this.layout.gap);
-            const y = this.layout.padding;
+            const y = p.height - this.layout.height - this.layout.padding;
 
             const color = colors[index % 4];
 

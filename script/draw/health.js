@@ -19,6 +19,7 @@ export default class Health {
         const tank = target.get();
 
         const p = this.p;
+        const y = this.layout.padding;
 
         const max = tank.armor;
         const rate = Math.max(
@@ -34,7 +35,7 @@ export default class Health {
         p.fill(Color.health.back);
         p.rect(
             (p.width - max * 1.5) / 2,
-            p.height - this.layout.padding - this.layout.height,
+            y,
             max * 1.5,
             this.layout.height
         );
@@ -42,7 +43,7 @@ export default class Health {
         p.fill(Color.health.fill);
         p.rect(
             (p.width - max * 1.5) / 2,
-            p.height - this.layout.padding - this.layout.height,
+            y,
             max * 1.5 * rate,
             this.layout.height
         );
@@ -55,7 +56,7 @@ export default class Health {
         p.text(
             `${Math.round(tank.armor)} / ${Math.round(tank.health)}`,
             p.width / 2,
-            p.height - this.layout.padding - this.layout.height / 2,
+            y + (this.layout.height / 2),
         );
 
         p.pop();

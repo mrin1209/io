@@ -18,7 +18,7 @@ export default class map {
 
         this.layout = {
             padding: 10,
-            size: 150,
+            size: 180,
             textSize: 14,
             strokeWeight: 3,
             marker: 4,

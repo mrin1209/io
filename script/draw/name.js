@@ -6,6 +6,7 @@ export default class Name {
 
         this.layout = {
             padding: 70,
+            gap: 10,
             height: 20,
             textSize: 14,
             strokeWeight: 3,
@@ -18,6 +19,7 @@ export default class Name {
         const tank = target.get();
 
         const p = this.p;
+        const y = this.layout.padding;
 
         p.push();
         p.resetMatrix();
@@ -31,7 +33,7 @@ export default class Name {
         p.text(
             `${tank.name}`,
             p.width / 2,
-            p.height - this.layout.padding - this.layout.height / 2,
+            y + this.layout.gap,
         );
 
         p.pop();
